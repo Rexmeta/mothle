@@ -31,12 +31,31 @@ function calendarFile(r){
  'CLASS:PRIVATE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
 }
 
-export async function ownerInbox(request,env){
+export async function ownerInbox(request,env,readiness){
  const url=new URL(request.url);
  const headers={'Cache-Control':'private, no-store','Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"};
  const output=(status,body)=>new Response(body,{status,headers});
  const owner=env.INBOX_OWNER_EMAIL?.trim().toLowerCase();
  if(!owner||!request.headers.get('oai-authenticated-user-id')||request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()!==owner)return output(404,'Not found');
+ if(url.searchParams.get('view')==='launch'){
+  if(request.method!=='GET')return output(405,'Method not allowed');
+  if(!readiness)return output(503,'연동 정보를 읽을 수 없습니다.');
+  const {catalog,pilots,briefs}=await readiness();
+  const languages={ko:'한국어',en:'영어',zh:'중국어',ja:'일본어'};
+  const reasons={unconfigured:'운영 앱 주소 미설정 또는 형식 오류',unreachable:'운영 앱 응답 없음',invalid:'응답 형식 오류',empty:'승인된 실습 없음',ok:'공개 승인 목록 수신 완료'};
+  const table=(rows,link)=>`<div style="overflow:auto"><table style="width:100%;background:white;border-spacing:12px;text-align:left;white-space:nowrap"><thead><tr><th>항목</th>${Object.values(languages).map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${escapeText(r.title)}</th>${Object.keys(languages).map(lang=>`<td>${link(r,lang)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cell=(ready,path,lang)=>`<a href="/${lang==='en'?'':lang+'/'}${escapeText(path)}/">${ready?'연결 설정됨':'문의만 가능'}</a>`;
+  const count=catalog.cases.reduce((sum,c)=>sum+c.languages.length,0);
+  const totals=Object.values(pilots).reduce((n,v)=>n+v.length,0);
+  return output(200,`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>출시 점검 | RoleplayX</title><style>${style}</style>
+  <header><div><strong>RoleplayX</strong><a href="/inbox/">문의 관리</a></div></header><main>
+  <h1>출시 점검</h1><p>각 항목을 누르면 해당 언어의 고객 화면이 열립니다. 연결 설정 후 실제 로그인, 실습, 평가와 테스트 결제를 별도로 확인하세요.</p>
+  <h2>실습 · ${count} / ${briefs.length*4}</h2><p>${reasons[catalog.reason]}</p>
+  ${table(briefs,(r,l)=>cell(catalog.cases.some(c=>c.key===r.key&&c.languages.includes(l)),r.route,l))}
+  <h2>파일럿 결제 · ${totals} / 12</h2><p>운영 앱 주소와 판매 승인, USD 가격, 언어별 제공 범위, 상품별 결제 경로가 필요합니다. 이 화면은 결제 요청을 보내지 않습니다.</p>
+  ${table([{id:'starter',title:'Starter Pilot'},{id:'business',title:'Business Pilot'},{id:'partner',title:'Founding Partner'}],(r,l)=>cell(pilots[l].some(p=>p.id===r.id),'pricing',l))}
+  <p><a href="/inbox/?view=launch">다시 확인</a></p></main></html>`);
+ }
  const db=env.DB;
  if(request.method==='GET'&&url.searchParams.has('calendar')){
   const id=url.searchParams.get('calendar');
@@ -90,7 +109,7 @@ export async function ownerInbox(request,env){
  const action='/inbox/?scope='+scope;
  const paging=(n,label)=>`<form method="post" action="${action}&amp;page=${n}"><input type="hidden" name="search" value="${e(search)}"><button>${label}</button></form>`;
  return output(200,`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문의 관리 | RoleplayX</title><style>${style}</style>
- <header><div><strong>RoleplayX</strong><a href="/ko/">사이트 보기</a></div></header><main><h1>문의 관리</h1>
+ <header><div><strong>RoleplayX</strong><a href="/inbox/?view=launch">출시 점검</a><a href="/ko/">사이트 보기</a></div></header><main><h1>문의 관리</h1>
  <div>전체 ${counts.total}건 · 신규 ${counts.fresh||0}건 · 오늘까지 후속 연락 ${counts.due||0}건</div><small>한국 시간 기준 · 테스트 제외</small>
  ${url.searchParams.get('saved')==='1'?'<p class="notice" role="status">변경 내용을 저장했습니다.</p>':''}
  <nav>${Object.entries({all:'전체',due:'연락 필요',...stages,test:'테스트'}).map(([k,v])=>`<a href="/inbox/?scope=${k}" ${scope===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav>

@@ -35,10 +35,5 @@ export const plans = [
   return {
     ...plan,
     price: Number.isFinite(price) && price > 0 ? price : plan.defaultPrice,
-    entitlement: process.env['PILOT_'+key+'_ENTITLEMENT'],
-    checkout: process.env.PILOTS_VERIFIED === '1' && process.env['PILOT_'+key+'_ENTITLEMENT']
-      ? appLink(process.env['PILOT_'+key+'_CHECKOUT_PATH']) : undefined,
   };
 });
-
-export const pilotsVerified = process.env.PILOTS_VERIFIED === '1' && plans.every(plan => Boolean(plan.entitlement));

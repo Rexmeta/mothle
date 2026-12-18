@@ -4,26 +4,29 @@ import {approvedLaunch} from '@/lib/launch';
 import type {Locale} from '@/lib/locales';
 import {TrackedLink} from './integrations';
 
-export function LiveSolution({page,caseKey,lang,label,children}:{
- page?:string;caseKey:string;lang:Locale;label:string;children:ReactNode
+export function LiveSolution({page,live,caseKey,lang,label,children}:{
+ page?:string;live:boolean;caseKey:string;lang:Locale;label:string;children:ReactNode
 }){
  const [href,setHref]=useState<string>();
  useEffect(()=>{
-  if(!page)return;
+  if(!page&&!live)return;
   let controller:AbortController|undefined;
   async function refresh(){
    controller?.abort();
    setHref(undefined);
-   if(!page||document.hidden)return;
+   if((!page&&!live)||document.hidden)return;
    controller=new AbortController();
    const pending=controller;
    const timeout=setTimeout(()=>pending.abort(),5000);
    try{
-    const response=await fetch(new URL('/api/scenarios/solution-catalog',page),{
-     credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:pending.signal
+    const response=await fetch(live?'/api/availability/':new URL('/api/scenarios/solution-catalog',page),{
+     credentials:live?'same-origin':'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:pending.signal
     });
     if(!response.ok)return;
-    const target=approvedLaunch(page,await response.json(),caseKey,lang);
+    const data=await response.json();
+    const home=live?data?.page:page;
+    if(typeof home!=='string')return;
+    const target=approvedLaunch(home,data,caseKey,lang);
     if(!pending.signal.aborted)setHref(target);
    }catch{/* Keep the inquiry available. */}
    finally{clearTimeout(timeout)}
@@ -32,6 +35,6 @@ export function LiveSolution({page,caseKey,lang,label,children}:{
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('pageshow',refresh);
   return ()=>{controller?.abort();document.removeEventListener('visibilitychange',refresh);window.removeEventListener('pageshow',refresh)};
- },[page,caseKey,lang]);
+ },[page,live,caseKey,lang]);
  return href?<div className="local-links"><TrackedLink href={href} eventId={'launch-'+caseKey}>{label}</TrackedLink></div>:children;
 }

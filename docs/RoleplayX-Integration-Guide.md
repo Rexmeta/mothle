@@ -91,3 +91,10 @@
 - 벤치마크 [Second Nature 홈페이지](https://secondnature.ai/) · [AI Role Play](https://secondnature.ai/ai-role-play/) · [제품](https://secondnature.ai/product/) · [무료 체험](https://secondnature.ai/resources/free-simulations/) · [리소스](https://secondnature.ai/resources/)
 - 구현 근거 [Next.js 정적 내보내기](https://nextjs.org/docs/app/guides/static-exports) · [next-intl App Router](https://next-intl.dev/docs/getting-started/app-router)
 - 사용 이미지 [Unsplash 라이선스](https://unsplash.com/license). 사이트의 예시 인물 사진은 `public/portraits/`에 포함되어 있다.
+
+## 솔루션과 파일럿 출시 점검
+
+1. Next.js 서버 또는 Sites 워커의 ROLEPLAYX_APP_URL에 실제 앱의 HTTPS 원본을 지정한다. 브라우저는 같은 출처의 GET `/api/availability/`를 호출한다. 서버는 앱의 `/api/scenarios/solution-catalog`에서 공개 승인된 목록을 읽는다. 앱에서 게시 상태와 접근 권한을 검증해야 한다. 마케팅 서버는 등록한 키에 대해 key, scenarioId, versionId, languages만 전달한다.
+2. 상품별 PRICE_USD, 서로 다른 CHECKOUT_PATH와 승인된 제공 범위를 입력한다. 영어는 PILOT_STARTER_ENTITLEMENT, 한국어는 PILOT_STARTER_ENTITLEMENT_KO처럼 쓴다. 중국어와 일본어는 _ZH와 _JA를 붙인다. BUSINESS와 PARTNER에도 같은 규칙을 적용한다. 결제 테스트 환경에서 가격과 권한 부여를 검증한 후 운영 PILOTS_VERIFIED를 1로 설정한다. 중단하려면 0으로 되돌린다.
+3. `/api/availability/?offers=ko` 등에서 언어별로 승인 설정이 완비된 상품만 반환한다. 결제 금액과 권한은 앱에서 결정한다. 앱 주소 또는 상품 정보가 빠지면 상담 경로를 유지한다.
+4. Sites에서 INBOX_OWNER_EMAIL 계정으로 로그인한 뒤 `/inbox/?view=launch`를 연다. 14개 시나리오와 3개 상품을 언어별로 확인한다. 표시된 수는 설정과 카탈로그 일치 건수다. 실제 로그인, 연습 완료, 평가 조회, 결제 확정 및 중복 결제 방지는 각각 별도 검증한다.

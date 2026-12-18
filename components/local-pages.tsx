@@ -1,3 +1,4 @@
+import {PilotGrid} from './pilot-grid';
 import {SolutionStory} from './solution-story';
 import {AudioLines,Play,ClipboardCheck} from 'lucide-react';
 import {notFound} from 'next/navigation';
@@ -43,7 +44,7 @@ export async function Local({lang,params}:{lang:Lang}&Params){
  const actions=<div className="cta-row"><TrackedLink href={base+'experiences/'} eventId="local-catalog"><Play size={16}/>{d.experiences[0]}</TrackedLink><TrackedLink variant="outline" href={base+'contact/'} eventId="local-contact">{t('데모 문의|咨询演示|デモ相談')}</TrackedLink></div>;
  const title=t('실전 같은 대화.,현실적인 도전.,확실한 성장.|真实对话。,直面挑战。,切实成长。|リアルな対話。,現場の課題。,確かな成長。').split(',');
  const section=(name:string,node:React.ReactNode,tint=false)=><section className={'section'+(tint?' tinted':'')}><div className="wrap"><div className="section-heading"><h2>{name}</h2></div>{node}</div></section>;
- const price=<><div className="price-grid">{plans.map((p,i)=><article className={'price-card '+(i===1?'price-featured':'')} key={p.id}><h3>{p.name}</h3><h2>{'$'+p.price.toLocaleString('en-US')}</h2><p>{d.pricing[i+2]}</p><a className="button button-ink" href={base+'contact/?interest=pilot&plan='+p.id}>{d.contact[0]}</a></article>)}</div><p className="local-note">{d.pricing[1]}</p></>;
+ const price=<PilotGrid lang={lang} descriptions={d.pricing.slice(2,5)}/>;
  const visit=<Visit kind="landing_visit" subject={lang+'-'+(key||'home').replaceAll('/','-')}/>;
  const final=<section className="section ink-section"><div className="wrap"><h2>{title.join(' ')}</h2>{actions}</div></section>;
  if(!key)return <>{visit}<section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="hero-kicker"><AudioLines size={16}/>{row[0]}</div><h1>{title[0]}<br/>{title[1]}<br/><span>{title[2]}</span></h1><p>{row[1]}</p>{actions}</div><div className="hero-demo"><Scene hero lang={lang} row={d['experiences/underperforming-star']} photo="/portraits/maya.jpg"/><div className="hero-feedback"><span className="feature-icon"><ClipboardCheck size={21}/></span><div><strong>{d['product/behavioral-assessment'][0]}</strong><span>{t('다음 행동을 정하세요|确定下一步行动|次の行動を決める')}</span></div></div></div></div></section>

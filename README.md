@@ -20,7 +20,7 @@ Use `.env.example` as the configuration reference. See [the integration guide](d
 
 The public brief in `messages/cases.json` joins to `components/solution-stories.json` by key. The 14 pages use English, Korean, Simplified Chinese and Japanese. The before and after counts are fictional examples out of 20, displayed with a disclosure. Keep private packages, prompts and assessment keys outside this repository.
 
-With `ROLEPLAYX_APP_URL` configured, the browser requests `/api/scenarios/solution-catalog` from the HTTPS app origin. An approved key, version ID, scenario ID and matching language enable the persona picker. Unavailable entries retain a demo request link. Application permissions remain authoritative.
+Next.js and the Sites inbox worker serve `/api/availability/` from the marketing origin. The server reads `/api/scenarios/solution-catalog` from `ROLEPLAYX_APP_URL` without forwarding cookies or credentials. Standalone static exports query the app directly. An approved key, version ID, scenario ID and matching language enable the persona picker. Unavailable entries retain a demo request link. Application permissions remain authoritative.
 
 Run `npm run verify` with the default unindexed settings for the static export, link checks, localization and solution examples. A server deployment uses `npm run build`. Hosting credentials and the managed site identity are excluded from GitHub.
 
@@ -45,3 +45,7 @@ The optional preferred time on the contact form uses the visitor's device timezo
 After agreeing a time with the customer, use the private inbox to set the stage to 미팅 예정 and enter the meeting time in Korea time. The inbox checks for overlapping 30-minute meetings across its own live records. Test entries use a separate schedule. Clear the meeting time when changing stages. External calendar availability and cancellations are managed separately.
 
 The reply link opens a localized draft in the operator's mail client for review. The private .ics download uses UTC times and excludes customer contact details and internal notes. Importing the file or sending a reply is a separate action.
+
+## Release checks
+
+On Sites, sign in as the inbox owner and open `/inbox/?view=launch`. Check each scenario and pilot by language. This view checks catalog and configuration only. Complete an authorized test session and verify the receipt in the app before launch. Set pilot settings on the running server, including a distinct checkout path and approved scope for each advertised language. Missing offers fall back to inquiries.

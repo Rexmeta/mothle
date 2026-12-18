@@ -105,3 +105,42 @@ test('prevent overlapping appointments, enforce owner access and export UTC cale
  assert.equal((await post({id,stage:'closed',rev:'1',meeting:''})).status,303);
  assert.equal((await view('?calendar='+id)).status,404);
 });
+
+import {readCatalog,offersFor,publicAvailability,appOrigin} from '../lib/availability.mjs';
+const setup={ROLEPLAYX_APP_URL:'https://app.example.org',PILOTS_VERIFIED:'1',
+ PILOT_STARTER_ENTITLEMENT:'Sample scope',PILOT_STARTER_PRICE_USD:'499',PILOT_STARTER_CHECKOUT_PATH:'/checkout/starter'};
+test('only approved product and localized scope produce a checkout',()=>{
+ assert.equal(offersFor(setup,'ko').length,0);
+ assert.equal(offersFor(setup,'en')[0].checkout,'https://app.example.org/checkout/starter?lang=en');
+ for(const lang of ['ko','zh','ja']){
+  assert.equal(offersFor({...setup,['PILOT_STARTER_ENTITLEMENT_'+lang.toUpperCase()]:'test'},lang)[0].price,499);
+ }
+ for(const bad of [{PILOTS_VERIFIED:'0'},{PILOT_STARTER_ENTITLEMENT:' '},{PILOT_STARTER_PRICE_USD:'-1'},
+ {PILOT_STARTER_CHECKOUT_PATH:'//evil.example'},{PILOT_STARTER_CHECKOUT_PATH:'/pay?token=secret'},
+ {PILOT_PARTNER_CHECKOUT_PATH:'/checkout/starter/'}])assert.deepEqual(offersFor({...setup,...bad},'en'),[]);
+});
+test('missing configuration and invalid origins keep inquiries enabled',async()=>{
+ for(const url of ['http://app.example.org','https://name:pass@example.org','https://127.0.0.1','https://localhost','https://app.example.org/?token=x'])assert.equal(appOrigin(url),null);
+ assert.deepEqual(await publicAvailability({},['demo'],null),{cases:[],page:null});
+ assert.deepEqual(await publicAvailability({},['demo'],'ja'),{offers:[]});
+});
+test('strip extra upstream fields, reject repeated rows and malformed languages',async()=>{
+ const valid={key:'demo',languages:['ko','ja'],scenarioId:'abc',versionId:'xyz'};
+ const read=cases=>readCatalog(setup,['demo'],async(url,init)=>{
+  assert.equal(url,'https://app.example.org/api/scenarios/solution-catalog');
+  assert.equal(init.redirect,'error');assert.equal(init.credentials,'omit');
+  return Response.json({cases});
+ });
+ assert.deepEqual((await read([{...valid,hidden:'private'},{...valid,key:'unknown'}])).cases,[valid]);
+ for(const bad of [[valid,valid],[{...valid,languages:['de']}],[{...valid,versionId:'../x'}],null])assert.deepEqual((await read(bad)).cases,[]);
+ assert.equal((await readCatalog(setup,['demo'],async()=>{throw Error()})).reason,'unreachable');
+});
+test('launch matrix is owner only and never prints upstream credentials',async()=>{
+ const data=async()=>({briefs:[{key:'demo',route:'solutions/demo',title:'Example'}],catalog:{reason:'empty',cases:[]},
+  pilots:{en:offersFor(setup,'en'),ko:[],ja:[],zh:[]}});
+ const route=origin+'/inbox/?view=launch';
+ assert.equal((await ownerInbox(new Request(route),env,data)).status,404);
+ const html=await (await ownerInbox(new Request(route,{headers:identity}),env,data)).text();
+ assert(html.includes('1 / 12')&&html.includes('0 / 4')&&html.includes('/ko/solutions/demo/'));
+ assert(!html.includes('app.example.org'));
+});

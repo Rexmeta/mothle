@@ -24,8 +24,9 @@ for(const name of paths){
  group.parts.push(bytes);
 }
 for(const group of groups.values())blocks.push(gzipSync(Buffer.concat(group.parts),{level:9}).toString('base64'));
-const solutions=JSON.parse(readFileSync('messages/cases.json')).map(c=>c.key);
-const bundle='const files='+JSON.stringify(files)+',blocks='+JSON.stringify(blocks)+',solutions='+JSON.stringify(solutions)+';\n'+readFileSync('worker/inbox.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/owner.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/routes.mjs','utf8');
+const briefs=JSON.parse(readFileSync('messages/cases.json')).map(c=>({key:c.key,route:c.route,title:c.locales.ko[0]}));
+const solutions=briefs.map(c=>c.key);
+const bundle=readFileSync('lib/availability.mjs','utf8').replaceAll('export ','')+'\nconst files='+JSON.stringify(files)+',blocks='+JSON.stringify(blocks)+',briefs='+JSON.stringify(briefs)+',solutions='+JSON.stringify(solutions)+';\n'+readFileSync('worker/inbox.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/owner.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/routes.mjs','utf8');
 mkdirSync('dist/server',{recursive:true});
 writeFileSync('dist/server/index.js',bundle);
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64'));
@@ -38,3 +39,12 @@ for(const name of paths){
 assert.equal((await worker.fetch(new Request('https://qa.example.org/api/lead/'),{})).status,405);
 assert.equal((await worker.fetch(new Request('https://qa.example.org/unknown/'),{})).status,404);
 console.log(paths.length+' files verified against Next.js export, Worker gzip bytes '+gzipSync(bundle).length);
+const privateEnv={INBOX_OWNER_EMAIL:'owner@example.org'};
+const check=new Request('https://qa.example.org/inbox/?view=launch',{headers:{'oai-authenticated-user-id':'qa-user','oai-authenticated-user-email':privateEnv.INBOX_OWNER_EMAIL}});
+const dashboard=await (await worker.fetch(check,privateEnv)).text();
+assert(dashboard.includes('0 / 56')&&dashboard.includes('0 / 12'));
+for(const path of ['/api/availability/','/api/availability/?offers=ko']){
+ const res=await worker.fetch(new Request('https://qa.example.org'+path),privateEnv);
+ assert.equal(res.status,200);
+ assert.deepEqual(await res.json(),path.includes('?')?{offers:[]}:{page:null,cases:[]});
+}
