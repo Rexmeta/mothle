@@ -19,7 +19,7 @@ export function appLink(path?: string) {
 
 export const bookingUrl = httpsUrl(process.env.ROLEPLAYX_BOOKING_URL)?.href;
 export const leadEndpoint = process.env.SITES_STATIC === '1'
-  ? httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href
+  ? (process.env.SITES_INBOX==='1' ? '/api/lead/' : httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href)
   : (httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href || (httpsUrl(process.env.CRM_WEBHOOK_URL) ? '/api/lead/' : undefined));
 
 export const leadIntents = ['demo','pilot','partner','custom','contact'] as const;

@@ -8,8 +8,8 @@ import {Scene,Sheet,LibraryGrid,SearchLinks} from './local-tools';
 import {dictionary,localCards,localNav,portrait} from '@/lib/intl';
 import {tag,words,type Lang} from '@/lib/locales';
 import {metadata} from '@/lib/seo';
-import {Visit,TrackedLink} from './integrations';
-import {appLink,plans,bookingUrl} from '@/lib/config';
+import {Visit,TrackedLink,LeadForm} from './integrations';
+import {appLink,plans,bookingUrl,leadEndpoint} from '@/lib/config';
 import {Roi} from './roi';
 import {SolutionLaunch} from './solution-launch';
 import {getCatalog} from '@/lib/catalog';
@@ -64,7 +64,7 @@ export async function Local({lang,params}:{lang:Lang}&Params){
  {catalog&&<>{published.map(e=><a className="solution-card" key={e.slug} href={base+'experiences/'+e.slug+'/'}>{e.title} · {e.languages.join(', ')}</a>)}<LibraryGrid key={key} lang={lang} items={cards} category={key.split('/')[1]}/></>}
  {key==='resources'&&<SearchLinks lang={lang} rows={['experiences',...items.filter(k=>k.startsWith('resources/'))].map(r=>[r,...d[r].slice(0,2)])}/>}
  {key==='pricing'&&<>{price}<Roi lang={lang}/></>}
- {key==='contact'&&(bookingUrl?<TrackedLink href={bookingUrl} eventId="booking">{t('일정 선택|预约时间|日程選択')}</TrackedLink>:<p className="availability">{t('현재 온라인 접수는 준비 중입니다. 아래 요청서를 저장할 수 있습니다.|暂未开放在线提交。您可以保存下方需求。|オンライン受付は準備中です。以下の依頼書を保存できます。')}</p>)}
- {row.length===8?<><Scene key={key} lang={lang} row={row} photo={portrait(key)}/><SolutionLaunch route={key} lang={lang}/></>:<div className="local-block"><Sheet key={key} row={row} lang={lang} contact={key==="contact"} build={key==='experiences/build'}/></div>}
+ {key==='contact'&&<div className="detail-grid"><div className="detail-copy"><h2>{t('팀에 필요한 실습을 알려주세요|告诉我们团队的演练需求|チームの演習についてお聞かせください')}</h2><p>{t('교육 대상과 원하는 일정, 연습할 대화를 적어 주세요. 문의 접수 후 일정과 범위를 협의합니다.|请说明参训对象、时间和场景。提交后再确认日程和范围。|対象者、ご希望の時期、演習内容をご記入ください。受付後に日程と範囲を調整します。')}</p></div><LeadForm lang={lang} endpoint={leadEndpoint} booking={bookingUrl} eligiblePlans={plans.map(p=>p.id)}/></div>}
+ {key==='contact'&&leadEndpoint?null:row.length===8?<><Scene key={key} lang={lang} row={row} photo={portrait(key)}/><SolutionLaunch route={key} lang={lang}/></>:<div className="local-block"><Sheet key={key} row={row} lang={lang} contact={key==="contact"} build={key==='experiences/build'}/></div>}
  </>}</div></section>{key!=='contact'&&final}</>
 }

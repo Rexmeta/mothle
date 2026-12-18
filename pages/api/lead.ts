@@ -1,3 +1,4 @@
+import cases from '@/messages/cases.json';
 import type {NextApiRequest, NextApiResponse} from 'next';
 import {httpsUrl,leadIntents,siteUrl} from '@/lib/config';
 
@@ -45,7 +46,9 @@ export default async function handler(req:NextApiRequest,res:NextApiResponse) {
   try {
     const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':requestId,
       ...(process.env.CRM_WEBHOOK_TOKEN ? {Authorization:'Bearer '+process.env.CRM_WEBHOOK_TOKEN} : {})},
-      body:JSON.stringify({requestId,name,email,company,intent,teamSize,plan:['starter','business','partner'].includes(plan)?plan:undefined,
+      body:JSON.stringify({requestId,name,email,company,intent,teamSize,
+        solution:cases.find(c=>c.key===body.solution)?.key,
+        locale:['en','ko','zh','ja'].includes(body.locale)?body.locale:'en',plan:['starter','business','partner'].includes(plan)?plan:undefined,
         message:field(body.message,1800),consent:true,campaign}),signal:AbortSignal.timeout(8000),redirect:'error'});
     return res.status(response.ok ? 201 : 502).json({accepted:response.ok});
   } catch {

@@ -413,3 +413,7 @@ html:not(:lang(en)) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)
 html:not(:lang(en)) .hero-demo .rx-options h3{color:var(--ink)}
 html:not(:lang(en)) .price-card h2{font-size:2rem}
 @media(max-width:680px){html:not(:lang(en)) .hero h1{font-size:clamp(2rem,8vw,3rem)}}
+.inquiry-note{font-size:.9rem;line-height:1.55;margin-top:16px;color:#43556c}
+.form-panel .consent{line-height:1.5}
+.form-panel select,.form-panel textarea,.form-panel input:not([type=checkbox]){min-width:0;width:100%;font-size:1rem}
+.form-panel textarea{resize:vertical}

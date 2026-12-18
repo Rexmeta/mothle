@@ -7,7 +7,10 @@
     "build": "next build --webpack",
     "build:sites": "SITES_STATIC=1 next build --webpack",
     "check": "tsc --noEmit",
-    "verify": "npm run check && npm run build:sites && node scripts/check-export.mjs && node scripts/check-locales.mjs"
+    "verify": "npm run check && npm run build:sites && node scripts/check-export.mjs && node scripts/check-locales.mjs",
+    "db:generate": "drizzle-kit generate",
+    "build:inbox": "SITES_INBOX=1 npm run verify && node scripts/package-inbox.mjs",
+    "test:inbox": "node --test scripts/inbox.test.mjs"
   },
   "keywords": [],
   "author": "",
@@ -36,6 +39,8 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.10",
+    "drizzle-orm": "^0.45.2",
     "typescript": "^7.0.2"
   }
 }
