@@ -1,0 +1,16 @@
+import type {Locale} from './locales';
+
+export function approvedLaunch(page:string, data:unknown, key:string, lang:Locale) {
+ const cases=(data as {cases?:unknown})?.cases;
+ if(!Array.isArray(cases)||cases.length>100)return;
+ const matching=cases.filter(c=>c?.key===key);
+ if(matching.length!==1)return;
+ const row=matching[0];
+ if(!Array.isArray(row.languages)||!row.languages.includes(lang))return;
+ if(![row.scenarioId,row.versionId].every(id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{3,128}$/.test(id)))return;
+ const url=new URL('/home',page);
+ if(url.protocol!=='https:'||url.username||url.password)return;
+ url.searchParams.set('scenarioId',row.scenarioId);
+ url.searchParams.set('lang',lang);
+ return url.href;
+}
