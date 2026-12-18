@@ -31,3 +31,9 @@ Use Node 22.13+ or Node 24 for the SQLite tests. Run `npm run test:inbox` and `n
 The owner can review inquiries in the Sites database table `inquiries`. There is no public read endpoint. A new row is an inquiry, not a calendar booking or a payment. The inbox stores the submitted details, consent flag, language, selected case, selected plan, and allowlisted attribution. No automatic emails, deletion schedule, or CRM forwarding run in inbox mode. Review access, retention and handling before opening to external traffic.
 
 The managed project ID and deployment credentials stay outside this repository. For a Sites deployment preserve the existing project ID and use d1 set to DB, r2 set to null, with no static field. A conventional static export requires an external intake URL and does not enable the inbox.
+
+## Managing inquiries
+
+Open `/inbox/` while signed into Sites as the designated owner. Configure `INBOX_OWNER_EMAIL` as a private runtime secret. Keep the managed identity boundary in place. The Worker requires both identity headers supplied by the hosting platform and checks the verified email against this setting. Missing identity, an unset secret, and service-only access return 404. Do not serve this route behind a proxy accepting caller-supplied identity headers.
+
+The Korean inbox supports search, pipeline stages, internal notes and follow-up dates in Korea time. Search terms use POST to stay out of URLs. The test tab contains reserved .invalid email submissions and excludes them from pipeline totals. Saving a stage records an internal action only. It does not notify a customer, create a calendar event, charge a payment method, or establish verified revenue. Conflicting edits must be reopened before saving. The follow-up migration adds columns without rewriting the previous migration.

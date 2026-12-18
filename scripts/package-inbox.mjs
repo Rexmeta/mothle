@@ -25,7 +25,7 @@ for(const name of paths){
 }
 for(const group of groups.values())blocks.push(gzipSync(Buffer.concat(group.parts),{level:9}).toString('base64'));
 const solutions=JSON.parse(readFileSync('messages/cases.json')).map(c=>c.key);
-const bundle='const files='+JSON.stringify(files)+',blocks='+JSON.stringify(blocks)+',solutions='+JSON.stringify(solutions)+';\n'+readFileSync('worker/inbox.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/routes.mjs','utf8');
+const bundle='const files='+JSON.stringify(files)+',blocks='+JSON.stringify(blocks)+',solutions='+JSON.stringify(solutions)+';\n'+readFileSync('worker/inbox.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/owner.mjs','utf8').replace('export async function','async function')+'\n'+readFileSync('worker/routes.mjs','utf8');
 mkdirSync('dist/server',{recursive:true});
 writeFileSync('dist/server/index.js',bundle);
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64'));

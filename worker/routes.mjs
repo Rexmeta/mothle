@@ -5,6 +5,7 @@ export default {
   const url=new URL(request.url);
   let path;
   try{path=decodeURIComponent(url.pathname)}catch{return new Response(null,{status:400})}
+  if(path==='/inbox/'||path==='/inbox')return ownerInbox(request,env);
   if(path==='/api/lead/'||path==='/api/lead')return acceptInquiry(request,env.DB,solutions);
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
   if(!path.endsWith('/') && Object.hasOwn(files,path+'/index.html')){
