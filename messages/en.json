@@ -1,0 +1,20 @@
+{
+  "Navigation": {
+    "solutions": "Solutions",
+    "experiences": "Experiences",
+    "resources": "Resources",
+    "pricing": "Pricing",
+    "company": "Company",
+    "login": "Log in",
+    "demo": "Book a Demo",
+    "platform": "Platform",
+    "comingSoon": "Coming soon",
+    "tryRoleplay": "Try a Roleplay"
+  },
+  "Hero": {
+    "line1": "Real conversations.",
+    "line2": "Real challenges.",
+    "line3": "Real growth.",
+    "description": "Prepare your people for the conversations that matter with realistic AI simulations and actionable behavioral feedback."
+  }
+}
