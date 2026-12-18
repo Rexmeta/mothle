@@ -69,6 +69,10 @@ export function LeadForm({endpoint, preset='demo', booking, eligiblePlans,lang='
     custom:t(intents.custom,'맞춤형 롤플레이|定制情景演练|カスタム演習'),
     contact:t(intents.contact,'일반 문의|一般咨询|その他のお問い合わせ')
   };
+  const [zone,setZone]=useState('');
+  const [timeError,setTimeError]=useState(false);
+  const [requestedTime,setRequestedTime]=useState('');
+  useEffect(()=>setZone(Intl.DateTimeFormat().resolvedOptions().timeZone),[]);
   const [solution,setSolution]=useState('');
   const [intent,setIntent] = useState<LeadIntent>(preset);
   const [plan,setPlan] = useState('');
@@ -93,7 +97,18 @@ export function LeadForm({endpoint, preset='demo', booking, eligiblePlans,lang='
     event.preventDefault();
     if (!endpoint || state === 'busy') return;
     const details=Object.fromEntries(new FormData(event.currentTarget));
-    const body=JSON.stringify({...details,locale:lang,solution,campaign:Object.fromEntries(attribution())});
+    const local=String(details.localTime||'');
+    delete details.localTime;
+    const date=new Date(local);
+    const roundtrip=Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+    if(local && (local!==roundtrip || date.getTime()<=Date.now() || !zone)){
+      setTimeError(true);
+      return;
+    }
+    setTimeError(false);
+    setRequestedTime(local?local.replace('T',' ')+' ('+zone+')':'');
+    const preference=local?{preferredAt:Math.floor(date.getTime()/1000),timezone:zone}:{};
+    const body=JSON.stringify({...details,...preference,locale:lang,solution,campaign:Object.fromEntries(attribution())});
     if (lastSubmission.current?.body!==body) lastSubmission.current={body,key:crypto.randomUUID()};
     setState('busy');
     try {
@@ -108,7 +123,7 @@ export function LeadForm({endpoint, preset='demo', booking, eligiblePlans,lang='
     }
   }
 
-  if (state === 'sent') return <div className="form-panel" role="status"><h2>{t('Request received','문의가 접수되었습니다|已收到您的咨询|お問い合わせを受け付けました')}</h2><p>{t('Thank you for sharing your team’s priorities.','입력하신 이메일로 답변드리겠습니다. 일정은 아직 확정되지 않았습니다.|我们将通过邮件回复，预约时间尚未确定。|ご入力のメール宛てにご連絡します。日時は未確定です。')}</p>{booking && <TrackedLink href={booking} eventId="meeting-booking">{t('Choose a time','일정 선택|选择时间|日時を選択')}</TrackedLink>}</div>;
+  if (state === 'sent') return <div className="form-panel" role="status"><h2>{t('Request received','문의가 접수되었습니다|已收到您的咨询|お問い合わせを受け付けました')}</h2><p>{t('We’ll follow up by email. Your meeting is not confirmed yet.','입력하신 이메일로 답변드리겠습니다. 일정은 아직 확정되지 않았습니다.|我们将通过邮件回复，预约时间尚未确定。|ご入力のメール宛てにご連絡します。日時は未確定です。')}</p>{requestedTime&&<p>{t('Requested time','희망 일시|希望时间|希望日時')} · {requestedTime}</p>}{booking && <TrackedLink href={booking} eventId="meeting-booking">{t('Choose a time','일정 선택|选择时间|日時を選択')}</TrackedLink>}</div>;
 
   return <form className="form-panel" onSubmit={submit}>
     {!endpoint && <p className="form-notice" role="status">{t('Online submission is currently unavailable.','현재 온라인 접수를 이용할 수 없습니다.|在线提交暂不可用。|現在オンライン受付を停止しています。')}</p>}
@@ -121,6 +136,12 @@ export function LeadForm({endpoint, preset='demo', booking, eligiblePlans,lang='
       <label className="full">{t('I’m interested in','문의 유형|咨询类型|お問い合わせの種類')}<select name="intent" value={intent} onChange={event=>setIntent(event.target.value as LeadIntent)}>{Object.entries(names).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
       {intent==='pilot' && <label className="full">{t('Pilot','파일럿|试点方案|プラン')}<select name="plan" value={plan} onChange={event=>setPlan(event.target.value)}><option value="">{t('Help me choose','상담 후 결정|请帮我选择|相談して決める')}</option>{eligiblePlans.map(id=><option key={id} value={id}>{({starter:'Starter Pilot',business:'Business Pilot',partner:'Founding Partner'} as Record<string,string>)[id] || id}</option>)}</select></label>}
       <label className="full">{t('What would you like your team to practice?','어떤 대화를 연습하고 싶으신가요?|希望团队演练什么场景？|練習したい会話をお聞かせください。')}<textarea ref={messageRef} name="message" rows={4} maxLength={1800}/></label>
+    </div>
+    <div className="meeting-pref">
+      <label htmlFor="meeting-time">{t('Preferred meeting time (optional)','상담 희망 일시 (선택)|希望会谈时间（选填）|ご希望の相談日時（任意）')}</label>
+      <input id="meeting-time" type="datetime-local" name="localTime" step="60" aria-describedby="time-hint" aria-invalid={timeError} onChange={()=>setTimeError(false)}/>
+      <small id="time-hint">{zone&&<b>{zone} · </b>}{t('Your device’s local time. We will confirm availability by email.','기기 현지 시간 기준입니다. 가능한 일정은 이메일로 안내합니다.|按设备当地时间填写，具体安排将通过邮件确认。|端末の現地時間です。日程はメールで調整します。')}</small>
+      {timeError&&<p role="alert">{t('Choose a valid future time or leave this field blank.','현재 이후의 유효한 시간을 선택하거나 비워 주세요.|请选择有效的未来时间或留空。|現在より後の有効な日時を選ぶか、空欄にしてください。')}</p>}
     </div>
     <p className="inquiry-note">{t('We store your contact details, request and campaign information to respond. Leave out sensitive details and real participant records.','답변을 위해 연락처와 요청 내용, 유입 경로를 저장합니다. 민감한 정보나 실제 교육생 기록은 입력하지 마세요.|我们会保存联系方式、咨询内容及来源信息以便回复。请勿填写敏感信息或真实学员记录。|回答のため連絡先、依頼内容、流入元を保存します。機密情報や実際の受講記録は入力しないでください。')}</p>
     <label className="consent"><input type="checkbox" name="consent" value="yes" required/> {t('I agree to the storage of my information and follow-up on this request.','문의 응대를 위한 입력 정보 저장 및 연락에 동의합니다.|我同意保存所填信息并就本次咨询与我联系。|回答のための入力情報の保存と連絡に同意します。')} <a href={lang==='en'?'/trust-security/':'/'+lang+'/trust-security/'}>{t('Data handling','정보 처리 안내|数据处理说明|データの取り扱い')}</a></label>

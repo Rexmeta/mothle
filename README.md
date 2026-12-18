@@ -37,3 +37,11 @@ The managed project ID and deployment credentials stay outside this repository. 
 Open `/inbox/` while signed into Sites as the designated owner. Configure `INBOX_OWNER_EMAIL` as a private runtime secret. Keep the managed identity boundary in place. The Worker requires both identity headers supplied by the hosting platform and checks the verified email against this setting. Missing identity, an unset secret, and service-only access return 404. Do not serve this route behind a proxy accepting caller-supplied identity headers.
 
 The Korean inbox supports search, pipeline stages, internal notes and follow-up dates in Korea time. Search terms use POST to stay out of URLs. The test tab contains reserved .invalid email submissions and excludes them from pipeline totals. Saving a stage records an internal action only. It does not notify a customer, create a calendar event, charge a payment method, or establish verified revenue. Conflicting edits must be reopened before saving. The follow-up migration adds columns without rewriting the previous migration.
+
+## Meeting coordination
+
+The optional preferred time on the contact form uses the visitor's device timezone. The API accepts Unix seconds in `preferredAt` together with the IANA `timezone`. It records a preference only. No customer email, paid booking or calendar event is triggered by submission.
+
+After agreeing a time with the customer, use the private inbox to set the stage to 미팅 예정 and enter the meeting time in Korea time. The inbox checks for overlapping 30-minute meetings across its own live records. Test entries use a separate schedule. Clear the meeting time when changing stages. External calendar availability and cancellations are managed separately.
+
+The reply link opens a localized draft in the operator's mail client for review. The private .ics download uses UTC times and excludes customer contact details and internal notes. Importing the file or sending a reply is a separate action.

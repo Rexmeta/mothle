@@ -4,6 +4,33 @@ const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 const style=`
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#122344;font:16px/1.6 system-ui,sans-serif}header{background:#071735;color:white}main,header div{max-width:1060px;margin:auto;padding:24px}header div,nav,.line,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header div{justify-content:space-between}header strong{font-size:23px;letter-spacing:-1px}a{color:#154ed7}header a{color:#c8dcff}h1{font-size:32px;margin:8px 0}nav{margin:18px 0}nav a,.tag{display:inline-block;font-size:14px;background:white;color:#274670;padding:7px 12px;border-radius:6px;text-decoration:none}nav a[aria-current],button{background:#174fdb;color:white}button{font-weight:650;cursor:pointer}input,select,textarea,button{font:inherit;padding:9px 12px;border:1px solid #c9d4e2;border-radius:7px;max-width:100%}button{border-color:transparent}input[type=search]{flex:1;min-width:0}details,.empty{background:white;border:1px solid #d8e3f0;border-radius:14px;margin:14px 0;padding:18px;overflow-wrap:anywhere}summary{cursor:pointer}summary strong{font-size:19px}summary small{display:block;padding-top:8px}small,label{color:#45617d;font-size:14px}.tag{background:#edf4ff;color:#1343ac;margin-right:10px}.late{color:#a73410}article{border-top:1px solid #e4eaf3;margin-top:16px;padding-top:12px}blockquote{white-space:pre-wrap;margin:14px 0;background:#f3f7ff;padding:14px}textarea,label{display:block;width:100%}.line label{flex:1;min-width:180px}.line input,.line select{display:block;width:100%}label{margin:8px 0}.notice{color:#116737}.tools{margin:16px 0}@media(max-width:560px){main,header div{padding:15px}nav{gap:6px}details{padding:12px}.tools input{width:100%}summary strong{font-size:17px}}`;
 
+
+function kst(seconds){
+ return new Date(seconds*1000+32400000).toISOString().slice(0,16);
+}
+function clientTime(seconds,zone){
+ return new Intl.DateTimeFormat('en-GB',{timeZone:zone||'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}).format(seconds*1000)+' ('+(zone||'Asia/Seoul')+')';
+}
+function correspondence(r){
+ const when=r.meeting_at?clientTime(r.meeting_at,r.timezone):'';
+ const lines={
+  ko:['RoleplayX 상담 일정',when?'다음 일정으로 30분간 상담을 진행할 예정입니다.':'문의해 주셔서 감사합니다. 상담 가능한 일정을 알려 주세요.'],
+  en:['RoleplayX meeting',when?'Our 30-minute meeting is scheduled for the time below.':'Thank you for your inquiry. When would you be available for a call?'],
+  zh:['RoleplayX 咨询安排',when?'我们安排了以下时间进行30分钟的会谈。':'感谢您的咨询。请告知方便会谈的时间。'],
+  ja:['RoleplayX ご相談の日程',when?'以下の日時で30分間のご相談を予定しています。':'お問い合わせありがとうございます。ご都合の良い日時をお知らせください。']
+ };
+ const [subject,body]=lines[r.locale]||lines.en;
+ const mail='mailto:'+encodeURIComponent(r.email).replace('%40','@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body+'\r\n'+when);
+ return `<div class="tools"><a href="${escapeText(mail)}">답장 초안 열기</a>${r.meeting_at?`<a href="/inbox/?calendar=${encodeURIComponent(r.request_id)}">캘린더 파일 저장 (.ics)</a>`:''}</div>`;
+}
+function calendarFile(r){
+ const stamp=t=>new Date(t*1000).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoleplayX//Consultations//EN','BEGIN:VEVENT',
+ 'UID:'+r.request_id+'@roleplayx.ai','SEQUENCE:'+r.revision,'DTSTAMP:'+stamp(Date.now()/1000),
+ 'DTSTART:'+stamp(r.meeting_at),'DTEND:'+stamp(r.meeting_at+1800),'SUMMARY:RoleplayX meeting',
+ 'CLASS:PRIVATE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+}
+
 export async function ownerInbox(request,env){
  const url=new URL(request.url);
  const headers={'Cache-Control':'private, no-store','Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"};
@@ -11,6 +38,13 @@ export async function ownerInbox(request,env){
  const owner=env.INBOX_OWNER_EMAIL?.trim().toLowerCase();
  if(!owner||!request.headers.get('oai-authenticated-user-id')||request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()!==owner)return output(404,'Not found');
  const db=env.DB;
+ if(request.method==='GET'&&url.searchParams.has('calendar')){
+  const id=url.searchParams.get('calendar');
+  if(!/^[a-f0-9-]{36}$/i.test(id))return output(404,'Not found');
+  const record=await db.prepare('SELECT request_id,meeting_at,revision FROM inquiries WHERE request_id=?').bind(id).first();
+  if(!record?.meeting_at)return output(404,'Not found');
+  return new Response(calendarFile(record),{headers:{...headers,'Content-Type':'text/calendar; charset=utf-8','Content-Disposition':'attachment; filename="roleplayx.ics"'}});
+ }
  const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  let search='',page=Number(url.searchParams.get('page')||0);
  if(!Number.isSafeInteger(page)||page<0||page>10000)page=0;
@@ -26,9 +60,21 @@ export async function ownerInbox(request,env){
    const key=form.get('id'),stage=form.get('stage'),date=form.get('date')||'',note=form.get('note')?.trim()||'',rev=form.get('rev');
    if(!key||!Object.hasOwn(stages,stage)||!/^\d+$/.test(rev)||note.length>1000||
      (date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)))return output(400,'입력값을 확인하세요.');
-   const updated=await db.prepare('UPDATE inquiries SET status=?, follow_up=?, note=?, revision=revision+1 WHERE request_id=? AND revision=?')
-     .bind(stage,date||null,note||null,key,Number(rev)).run();
-   if(updated.meta.changes!==1)return output(409,'다른 화면에서 변경된 문의입니다. <a href="/inbox/">다시 열기</a>');
+   const input=form.get('meeting')||'';
+   const meeting=input?Date.parse(input+':00+09:00')/1000:null;
+   if(input&&(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input)||!Number.isFinite(meeting)||kst(meeting)!==input))return output(400,'상담 일시를 확인하세요.');
+   if(stage==='meeting'&&!meeting)return output(400,'미팅 예정 상태에는 합의한 상담 일시가 필요합니다.');
+   if(meeting&&stage!=='meeting')return output(400,'일정을 등록하려면 미팅 예정 상태를 선택하세요. 다른 상태로 전환하려면 상담 일시를 비워 주세요.');
+   const current=await db.prepare('SELECT meeting_at,email FROM inquiries WHERE request_id=? AND revision=?').bind(key,Number(rev)).first();
+   if(!current)return output(409,'다른 화면에서 변경된 문의입니다. <a href="/inbox/">다시 열기</a>');
+   if(meeting&&meeting!==current.meeting_at&&meeting<=Date.now()/1000)return output(400,'현재 이후의 일시를 입력하세요.');
+   const test=current.email.toLowerCase().endsWith('.invalid');
+   const updated=await db.prepare(`UPDATE inquiries SET status=?, follow_up=?, note=?, meeting_at=?, revision=revision+1
+    WHERE request_id=? AND revision=? AND NOT EXISTS (
+    SELECT 1 FROM inquiries AS other WHERE other.request_id<>? AND abs(other.meeting_at-?)<1800
+    AND (lower(other.email) LIKE '%.invalid')=?)`)
+    .bind(stage,date||null,note||null,meeting,key,Number(rev),key,meeting,test?1:0).run();
+   if(updated.meta.changes!==1)return output(409,'다른 30분 상담과 겹치거나 문의가 변경되었습니다. <a href="/inbox/?scope=meeting">미팅 일정 보기</a>');
    return new Response(null,{status:303,headers:{...headers,Location:'/inbox/?saved=1'}});
   }
  }else if(request.method!=='GET')return output(405,'Method not allowed');
@@ -39,7 +85,7 @@ export async function ownerInbox(request,env){
  if(scope==='due'){conditions.push(due);args.push(today)}
  if(Object.hasOwn(stages,scope)){conditions.push('status=?');args.push(scope)}
  if(search){conditions.push("instr(lower(company||' '||email||' '||name||' '||coalesce(solution,'')), lower(?))>0");args.push(search)}
- const {results}=await db.prepare(`SELECT request_id,received_at,status,company,name,email,intent,team_size,solution,locale,plan,message,note,follow_up,revision FROM inquiries WHERE ${conditions.join(' AND ')} ORDER BY received_at DESC,request_id DESC LIMIT 21 OFFSET ?`).bind(...args,page*20).all();
+ const {results}=await db.prepare(`SELECT request_id,received_at,status,company,name,email,intent,team_size,solution,locale,plan,message,note,follow_up,revision,preferred_at,timezone,meeting_at FROM inquiries WHERE ${conditions.join(' AND ')} ORDER BY ${scope==='meeting'?'meeting_at ASC,':''}received_at DESC,request_id DESC LIMIT 21 OFFSET ?`).bind(...args,page*20).all();
  const e=escapeText;
  const action='/inbox/?scope='+scope;
  const paging=(n,label)=>`<form method="post" action="${action}&amp;page=${n}"><input type="hidden" name="search" value="${e(search)}"><button>${label}</button></form>`;
@@ -51,11 +97,15 @@ export async function ownerInbox(request,env){
  <form class="tools" method="post" action="${action}"><input type="search" aria-label="문의 검색" placeholder="회사, 이름, 이메일, 솔루션" name="search" maxlength="120" value="${e(search)}"><button>검색</button><a href="${action}">초기화</a></form>
  ${!results.length?'<p class="empty">해당하는 문의가 없습니다.</p>':''}
  ${results.slice(0,20).map(r=>`<details><summary><span class="tag">${e(stages[r.status])}</span><strong>${e(r.company)} · ${e(r.name)}</strong> · ${e(topics[r.intent])}
- <small>${new Date(r.received_at*1000+32400000).toISOString().slice(0,16).replace('T',' ')} · ${e(r.locale)} · ${e(r.team_size)}명 ${r.follow_up?`<span class="${r.follow_up<=today?'late':''}"> · 후속 연락 ${e(r.follow_up)}</span>`:''}</small></summary>
+ <small>${new Date(r.received_at*1000+32400000).toISOString().slice(0,16).replace('T',' ')} · ${e(r.locale)} · ${e(r.team_size)}명 ${r.follow_up?`<span class="${r.follow_up<=today?'late':''}"> · 후속 연락 ${e(r.follow_up)}</span>`:''} ${r.meeting_at?' · 미팅 '+kst(r.meeting_at).replace('T',' ')+' KST':r.preferred_at?' · 희망 시간 있음':''}</small></summary>
  <article>${e(r.email)} · ${e(r.solution||r.plan||'일반 상담')}<blockquote>${e(r.message||'추가 요청 없음')}</blockquote>
+ ${r.preferred_at?`<p>고객 희망 일시 · ${e(clientTime(r.preferred_at,r.timezone))}<br>한국 시간 · ${kst(r.preferred_at).replace('T',' ')}</p>`:''}
+ ${correspondence(r)}
  <form method="post" action="/inbox/"><input type="hidden" name="id" value="${e(r.request_id)}"><input type="hidden" name="rev" value="${r.revision}">
  <div class="line"><label>진행 상태<select name="stage">${Object.entries(stages).map(([k,v])=>`<option value="${k}" ${k===r.status?'selected':''}>${v}</option>`).join('')}</select></label>
  <label>후속 연락일<input type="date" name="date" value="${e(r.follow_up)}"></label></div>
+ <label>합의한 상담 일시 (한국 시간, 30분)<input type="datetime-local" name="meeting" value="${r.meeting_at?kst(r.meeting_at):''}"></label>
+ <small>고객과 합의 후 미팅 예정으로 저장하세요. 다른 단계로 변경하려면 일시를 지우세요. 외부 캘린더는 동기화되지 않습니다.</small>
  <label>내부 메모<textarea name="note" rows="3" maxlength="1000">${e(r.note)}</textarea></label>
  <button>변경 저장</button> <small>고객에게 알림이 전송되지 않습니다.</small></form></article></details>`).join('')}
  <div class="line">${page?paging(page-1,'이전'):''}${results.length>20?paging(page+1,'다음'):''}</div></main></html>`);

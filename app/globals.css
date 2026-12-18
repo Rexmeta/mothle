@@ -417,3 +417,8 @@ html:not(:lang(en)) .price-card h2{font-size:2rem}
 .form-panel .consent{line-height:1.5}
 .form-panel select,.form-panel textarea,.form-panel input:not([type=checkbox]){min-width:0;width:100%;font-size:1rem}
 .form-panel textarea{resize:vertical}
+.meeting-pref{display:grid;gap:8px;margin:20px 0 12px;background:#f1f6ff;border-radius:12px;padding:16px;min-width:0}
+.meeting-pref label{font-weight:650;font-size:.95rem}
+.meeting-pref small{color:#364f72;font-size:.875rem;line-height:1.5}
+.meeting-pref p{color:#9c2c19;font-size:.94rem}
+.meeting-pref input{background:#fff;max-width:100%;box-sizing:border-box}
