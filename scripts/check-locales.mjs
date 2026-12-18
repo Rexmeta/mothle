@@ -43,3 +43,20 @@ for(const lang of ['en','ko','zh','ja']){
  }
 }
 console.log('Verified 56 ordered solution stories, links, disclosures and illustrative counts.');
+
+const openings=JSON.parse(readFileSync('messages/openings.json','utf8'));
+for(const lang of ['en','ko','zh','ja']){
+ const seen=new Set();
+ for(const [route,story] of Object.entries(openings)){
+  const path=(lang==='en'?'':lang+'/')+(route==='home'?'':route+'/')+'index.html';
+  const html=readFileSync('out/'+path,'utf8').split('<script>self.__next_f')[0];
+  if(!html.includes('data-opening=')&&route.startsWith('experiences/')&&process.env.ROLEPLAYX_CATALOG_URL)continue;
+  assert.equal(html.split('data-opening="'+route+'"').length,2,path);
+  assert.equal(story[lang].length,2,path);
+  for(const line of story[lang]){
+   assert(line.trim()&&!seen.has(line)&&html.includes(line),path+' opening text');
+   seen.add(line);
+  }
+ }
+}
+console.log('Verified localized openings for '+Object.keys(openings).length+' routes.');

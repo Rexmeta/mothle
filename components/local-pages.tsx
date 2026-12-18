@@ -1,3 +1,4 @@
+import {HomeStory,PageHero} from './story-hero';
 import {PilotGrid} from './pilot-grid';
 import {SolutionStory} from './solution-story';
 import {AudioLines,Play,ClipboardCheck} from 'lucide-react';
@@ -48,7 +49,7 @@ export async function Local({lang,params}:{lang:Lang}&Params){
  const visit=<Visit kind="landing_visit" subject={lang+'-'+(key||'home').replaceAll('/','-')}/>;
  const final=<section className="section ink-section"><div className="wrap"><h2>{title.join(' ')}</h2>{actions}</div></section>;
  if(!key)return <>{visit}<section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="hero-kicker"><AudioLines size={16}/>{row[0]}</div><h1>{title[0]}<br/>{title[1]}<br/><span>{title[2]}</span></h1><p>{row[1]}</p>{actions}</div><div className="hero-demo"><Scene hero lang={lang} row={d['experiences/underperforming-star']} photo="/portraits/maya.jpg"/><div className="hero-feedback"><span className="feature-icon"><ClipboardCheck size={21}/></span><div><strong>{d['product/behavioral-assessment'][0]}</strong><span>{t('다음 행동을 정하세요|确定下一步行动|次の行動を決める')}</span></div></div></div></div></section>
- {section(d.experiences[0],<><LibraryGrid lang={lang} items={[cards[1],cards[0],cards[3]]} featured/><div className="local-links">{['experiences','experiences/build'].map(k=><a key={k} href={base+k+'/'} className="button button-ink">{d[k][0]}</a>)}</div></>)}
+ <HomeStory lang={lang}/>{section(d.experiences[0],<><LibraryGrid lang={lang} items={[cards[1],cards[0],cards[3]]} featured/><div className="local-links">{['experiences','experiences/build'].map(k=><a key={k} href={base+k+'/'} className="button button-ink">{d[k][0]}</a>)}</div></>)}
  {section(d.product[0],grid(prod.slice(0,6)),true)}{section(d.solutions[0],grid(sol.slice(0,6)))}
  {section(t('도입 효과 계산|投资回报估算|導入効果の試算'),<Roi lang={lang}/>,true)}{section(d.pricing[0],price)}
  {section(d.resources[0],grid(['resources/reports','trust-security','faq']),true)}{final}</>;
@@ -56,7 +57,7 @@ export async function Local({lang,params}:{lang:Lang}&Params){
  const catalog=['experiences','experiences/sales','experiences/career','experiences/leadership'].includes(key);
  const preview=prod.indexOf(key)>=5;
  const published=catalog?(await getCatalog()).filter(e=>e.published):[];
- return <>{visit}<section className="page-hero"><div className="wrap">{preview&&<span className="eyebrow">{t('개발 예정 기능 예시|规划功能预览|開発予定機能の例')}</span>}<h1>{row[0]}</h1><p>{row[1]}</p></div></section>
+ return <>{visit}<PageHero route={live?"live":key} title={row[0]} copy={row[1]} label={preview?t('개발 예정 기능 예시|规划功能预览|開発予定機能の例'):undefined} lang={lang}/>
  <SolutionStory route={key} lang={lang}/>
  <section className="section"><div className="wrap">
  {live?<><Visit kind="scenario_view" subject={live.slug}/><p>{live.situation}</p><p>{live.objective}</p><p>{live.languages.join(', ')}</p><TrackedLink eventId="live-launch" href={appLink(live.launchPath)!}>{t('실습 시작|开始练习|演習開始')}</TrackedLink></>:<>
