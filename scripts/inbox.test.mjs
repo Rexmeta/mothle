@@ -144,3 +144,25 @@ test('launch matrix is owner only and never prints upstream credentials',async()
  assert(html.includes('1 / 12')&&html.includes('0 / 4')&&html.includes('/ko/solutions/demo/'));
  assert(!html.includes('app.example.org'));
 });
+
+import {handoff} from '../lib/availability.mjs';
+test('Mothle checks version, ID and locale on click and strips private parameters',async()=>{
+ const env={ROLEPLAYX_APP_URL:'https://augur.kr'};
+ const q=new URLSearchParams('case=insurance&lang=ko&scenarioId=sc1&versionId=ver1&utm_source=test&token=secret&next=https://other.org');
+ const mock=async()=>Response.json({cases:[{key:'insurance',scenarioId:'sc1',versionId:'ver1',languages:['ko']}]});
+ const go=()=>handoff(env,['insurance'],q,mock);
+ assert.equal(await go(),'https://augur.kr/home?scenarioId=sc1&versionId=ver1&solutionKey=insurance&lang=ko&utm_source=test');
+ env.ROLEPLAYX_APP_URL='https://role.mothle.com';
+ assert.equal(new URL(await go()).hostname,'role.mothle.com');
+ for(const [field,value] of [['lang','ja'],['versionId','ver2'],['scenarioId','sc2']]){
+  const old=q.get(field);q.set(field,value);
+  assert.match(await go(),/^\/(ja|ko)\/contact\/\?interest=custom&case=insurance&utm_source=test$/);
+  q.set(field,old);
+ }
+ q.append('case','insurance');assert.equal(await go(),null);
+});
+test('Login accepts only a configured app origin',async()=>{
+ const q=new URLSearchParams('action=login&lang=ko&next=bad');
+ assert.equal(await handoff({ROLEPLAYX_APP_URL:'https://augur.kr'},[],q),'https://augur.kr/auth?lang=ko');
+ assert.equal(await handoff({},[],q),'/ko/contact/');
+});

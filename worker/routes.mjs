@@ -5,6 +5,12 @@ export default {
   const url=new URL(request.url);
   let path;
   try{path=decodeURIComponent(url.pathname)}catch{return new Response(null,{status:400})}
+  if(path==='/api/launch/'||path==='/api/launch'){
+   if(request.method!=='GET')return new Response(null,{status:405});
+   const target=await handoff(env,solutions,url.searchParams);
+   if(!target)return new Response(null,{status:400});
+   return new Response(null,{status:302,headers:{Location:target,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex'}});
+  }
   if(path==='/api/availability/'||path==='/api/availability'){
    if(request.method!=='GET')return new Response(null,{status:405});
    const result=await publicAvailability(env,solutions,url.searchParams.get('offers'));

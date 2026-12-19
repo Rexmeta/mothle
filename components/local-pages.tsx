@@ -1,3 +1,4 @@
+import {PracticeDirectory} from '@/components/practice-directory';
 import {FieldNote} from '@/components/field-note';
 import {HomeStory,PageHero} from './story-hero';
 import {PilotGrid} from './pilot-grid';
@@ -18,9 +19,9 @@ import {SolutionLaunch} from './solution-launch';
 import {getCatalog} from '@/lib/catalog';
 
 export function Frame({lang,children}:{lang:Lang;children:React.ReactNode}){
- const t=(x:string)=>words(lang,x),base='/'+lang,d=dictionary(lang),groups=localNav(lang),soon=t('준비 중|即将推出|近日公開'),account={label:t('로그인|登录|ログイン'),href:appLink(process.env.ROLEPLAYX_LOGIN_PATH)};
+ const t=(x:string)=>words(lang,x),base='/'+lang,d=dictionary(lang),groups=localNav(lang),soon=t('준비 중|即将推出|近日公開'),account={label:t('로그인|登录|ログイン'),href:process.env.SITES_INBOX==='1'?'/api/launch/?action=login&lang='+lang:appLink(process.env.ROLEPLAYX_LOGIN_PATH)};
  return <html lang={tag[lang]}><body><header className="site-header"><div className="wrap header-inner"><Logo base={base}/><SiteNavigation groups={groups} account={account} comingSoon={soon} pricing={d.pricing[0]} base={base} menu={t('메뉴|菜单|メニュー')} tryRoleplay={d.experiences[0]}/><div className="header-actions"><Language lang={lang}/><NavEntry item={account} comingSoon={soon}/><a className="button button-primary" href={base+'/contact/'}>{t('데모 문의|咨询演示|デモ相談')}</a></div></div></header>
- <main id="main">{children}</main><footer className="footer"><div className="wrap"><div className="footer-brand"><Logo base={base}/><Language lang={lang}/></div><nav className="footer-grid">{groups.map(g=><section key={g.id}><h2>{g.label}</h2>{g.sections.map(s=><ul key={s.heading}>{s.items.map(a=><li key={a.label}><NavEntry item={a} comingSoon={soon}/></li>)}</ul>)}{g.featured&&<NavEntry item={g.featured} comingSoon={soon}/>}</section>)}</nav><div className="footer-bottom">© RoleplayX <a href={base+'/technical-requirements/'}>{d['technical-requirements'][0]}</a><a href={base+'/pricing/'}>{d.pricing[0]}</a></div></div></footer></body></html>
+ <main id="main">{children}</main><footer className="footer"><div className="wrap"><div className="footer-brand"><Logo base={base}/><Language lang={lang}/></div><nav className="footer-grid">{groups.map(g=><section key={g.id}><h2>{g.label}</h2>{g.sections.map(s=><ul key={s.heading}>{s.items.map(a=><li key={a.label}><NavEntry item={a} comingSoon={soon}/></li>)}</ul>)}{g.featured&&<NavEntry item={g.featured} comingSoon={soon}/>}</section>)}</nav><div className="footer-bottom">© Mothle · RoleplayX <a href={base+'/technical-requirements/'}>{d['technical-requirements'][0]}</a><a href={base+'/pricing/'}>{d.pricing[0]}</a></div></div></footer></body></html>
 }
 export type Params={params:Promise<{path?:string[]}>};
 const intro=(lang:Lang)=>words(lang,'실전 같은 AI 시뮬레이션과 구체적인 행동 피드백으로 중요한 업무 대화를 준비하세요.|通过逼真的 AI 模拟和具体的行为反馈，帮助团队为关键对话做好准备。|リアルなAIシミュレーションと行動に基づくフィードバックで、重要な対話に備えましょう。');
@@ -59,7 +60,7 @@ export async function Local({lang,params}:{lang:Lang}&Params){
  const preview=prod.indexOf(key)>=5;
  const published=catalog?(await getCatalog()).filter(e=>e.published):[];
  return <>{visit}<PageHero route={live?"live":key} title={row[0]} copy={row[1]} label={preview?t('개발 예정 기능 예시|规划功能预览|開発予定機能の例'):undefined} lang={lang}/>
- <SolutionStory route={key} lang={lang}/>
+ <SolutionStory route={key} lang={lang}/>{key==="experiences"&&<PracticeDirectory lang={lang} live={process.env.SITES_INBOX==="1"||process.env.SITES_STATIC!=="1"}/>}
  <section className="section"><div className="wrap">
  {live?<><Visit kind="scenario_view" subject={live.slug}/><p>{live.situation}</p><p>{live.objective}</p><p>{live.languages.join(', ')}</p><TrackedLink eventId="live-launch" href={appLink(live.launchPath)!}>{t('실습 시작|开始练习|演習開始')}</TrackedLink></>:<>
  {experience&&<><Visit kind="scenario_view" subject={key.split('/')[1]}/><p className="local-note">{experience.group} · {experience.level} · {experience.minutes}{t('분|分钟|分')} · {t('학습용 예시|教学示例|演習例')}</p></>}

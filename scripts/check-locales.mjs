@@ -8,7 +8,7 @@ for(const lang of ['en','ko','ja','zh']){
  const html=readFileSync('out/'+pre+path,'utf8');
  assert(html.includes('<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"'),pre+path);
  for(const tag of ['ko','zh-Hans','ja','en','x-default'])assert(html.toLowerCase().includes('hreflang="'+tag.toLowerCase()+'"'),path);
- if(pre)for(const [,dest] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g))assert(dest.startsWith('/'+pre),path+' '+dest)
+ if(pre)for(const [,dest] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g))assert(dest.startsWith('/'+pre)||dest==='/api/launch/?action=login&amp;lang='+lang,path+' '+dest)
  assert(!/triggerHints|npcBehavior|evaluationPrompt|personaRef|negotiationBounds/.test(html));
  }
  for(const b of briefs){

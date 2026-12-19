@@ -9,7 +9,7 @@ export function httpsUrl(input?: string) {
 }
 
 export const appBase = httpsUrl(process.env.ROLEPLAYX_APP_URL);
-export const siteUrl = (httpsUrl(process.env.SITE_URL) || new URL('https://roleplayx.ai')).origin;
+export const siteUrl = (httpsUrl(process.env.SITE_URL) || new URL('https://mothle.com')).origin;
 export const indexing = process.env.SITE_INDEXABLE === '1';
 
 export function appLink(path?: string) {

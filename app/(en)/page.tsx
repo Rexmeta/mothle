@@ -20,7 +20,7 @@ export default async function Home() {
   const featured = published.length ? published.slice(0,3) : [exampleExperiences[1],exampleExperiences[0],exampleExperiences[3]];
   return <>
     <Visit kind="landing_visit"/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData({'@type':'Organization',name:'RoleplayX',url:siteUrl})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData({'@type':'Organization',name:'Mothle',slogan:'More than learning',brand:{'@type':'Brand',name:'RoleplayX'},url:siteUrl})}}/>
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">

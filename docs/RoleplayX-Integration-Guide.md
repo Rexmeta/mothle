@@ -79,10 +79,10 @@
 
 ## 5. 공개 전 검증할 운영 정보
 
-1. 마케팅 원본 `roleplayx.ai`와 앱 원본 `app.roleplayx.ai`의 DNS, TLS, 운영자, 리디렉션을 확인한다. 앱 호스트는 앱 자체 robots 정책과 비공개 페이지의 접근 제어를 적용한다.
+1. 마케팅 원본 `mothle.com`와 앱 원본 `role.mothle.com`의 DNS, TLS, 운영자, 리디렉션을 확인한다. 앱 호스트는 앱 자체 robots 정책과 비공개 페이지의 접근 제어를 적용한다.
 2. 승인된 개인정보 처리 방침과 데이터 처리 정보, 책임 연락처, 보존·삭제 정책을 게시한다. 고객 사례나 로고, 인증, SLA는 증빙과 게시 권한을 확인한 뒤 추가한다.
 3. RoleplayBot 저장소의 공개 라이선스는 CC BY-NC 4.0이다. 상용 운영에 필요한 권리는 프로젝트 권리자와 확인한다. 마케팅 사이트에는 RoleplayBot 소스나 벤치마크 자산을 복제하지 않았다.
-4. Sites에서는 `SITE_URL=https://roleplayx.ai`와 필요한 빌드 변수를 설정하고 재빌드한다. 최종 DNS와 QA를 통과한 후에만 `SITE_INDEXABLE=1`로 공개 검색을 허용한다.
+4. Sites에서는 `SITE_URL=https://mothle.com`와 필요한 빌드 변수를 설정하고 재빌드한다. 최종 DNS와 QA를 통과한 후에만 `SITE_INDEXABLE=1`로 공개 검색을 허용한다.
 5. 공개 환경에서 실제 무료 체험 시작 → 완료 → 평가 확인, CRM 접수 → 예약, 테스트 체크아웃 → 결제 확인까지 데스크톱과 모바일에서 확인한다.
 
 ## 참고 자료
@@ -98,3 +98,13 @@
 2. 상품별 PRICE_USD, 서로 다른 CHECKOUT_PATH와 승인된 제공 범위를 입력한다. 영어는 PILOT_STARTER_ENTITLEMENT, 한국어는 PILOT_STARTER_ENTITLEMENT_KO처럼 쓴다. 중국어와 일본어는 _ZH와 _JA를 붙인다. BUSINESS와 PARTNER에도 같은 규칙을 적용한다. 결제 테스트 환경에서 가격과 권한 부여를 검증한 후 운영 PILOTS_VERIFIED를 1로 설정한다. 중단하려면 0으로 되돌린다.
 3. `/api/availability/?offers=ko` 등에서 언어별로 승인 설정이 완비된 상품만 반환한다. 결제 금액과 권한은 앱에서 결정한다. 앱 주소 또는 상품 정보가 빠지면 상담 경로를 유지한다.
 4. Sites에서 INBOX_OWNER_EMAIL 계정으로 로그인한 뒤 `/inbox/?view=launch`를 연다. 14개 시나리오와 3개 상품을 언어별로 확인한다. 표시된 수는 설정과 카탈로그 일치 건수다. 실제 로그인, 연습 완료, 평가 조회, 결제 확정 및 중복 결제 방지는 각각 별도 검증한다.
+
+## Mothle commercial launch
+
+Mothle (More than learning) hosts the marketing site at https://mothle.com. RoleplayX is the practice product. Keep the marketing site private and SITE_INDEXABLE=0 during review.
+
+1. Configure ROLEPLAYX_APP_URL=https://augur.kr on the running server. For a Next.js server, also set ROLEPLAYX_LOGIN_PATH=/auth. For Sites use build:inbox and redeploy after a runtime variable change. The separate ROLEPLAYX_CATALOG_URL expects an experiences array. Do not point it at the solution-catalog endpoint.
+2. Import each solution package into RoleplayBot, check learner access and translations, publish a version and bind its key, scenarioId, versionId and languages using ROLEPLAYX_SOLUTION_APPROVALS in the app environment. Run npm run validate:solution-catalog in RoleplayBot with the target database. Never commit private prompts, credentials or production approvals here.
+3. Check /api/availability/ and /inbox/?view=launch. A missing, empty or invalid catalog must leave inquiry links active. Test /ko/experiences/ with one approved case and a second case in an unapproved locale. The launch endpoint rechecks the catalog before redirect. Verify login, persona selection, practice, feedback and a second attempt in the actual app. Repeat on desktop and mobile.
+4. Before moving to https://role.mothle.com, provision TLS, origin settings and authentication callbacks, test the same published IDs and keep the old host available for active sessions. Change ROLEPLAYX_APP_URL and redeploy. Revert it to https://augur.kr if checks fail. A private network host requires an approved public gateway for learners and catalog requests.
+5. Verify owner inbox, privacy terms, billing receipts, fulfillment and refunds before enabling paid offers. Confirm DNS verification, A records and TLS before changing audience and enabling indexing. Keep /inbox and /api out of search. Verify the existing operator can access the inbox after any audience change.

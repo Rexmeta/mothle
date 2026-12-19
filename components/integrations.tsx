@@ -55,6 +55,7 @@ export function TrackedLink({href, eventId, ...props}: Omit<ComponentProps<typeo
     attribution().forEach((value,key) => next.searchParams.set(key,value));
     setTarget(next.origin === location.origin ? next.pathname+next.search+next.hash : next.href);
   },[href]);
+  if(href.startsWith('/api/launch/'))return <a href={target} className={'button button-'+(props.variant||'primary')+' '+(props.className||'')} onClick={()=>track('cta_click',eventId)}>{props.children}</a>;
   return <CTA href={target} {...props} onClick={() => track('cta_click',eventId)} />;
 }
 

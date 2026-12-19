@@ -26,7 +26,7 @@ export function LiveSolution({page,live,caseKey,lang,label,children}:{
     const data=await response.json();
     const home=live?data?.page:page;
     if(typeof home!=='string')return;
-    const target=approvedLaunch(home,data,caseKey,lang);
+    const target=approvedLaunch(home,data,caseKey,lang,live);
     if(!pending.signal.aborted)setHref(target);
    }catch{/* Keep the inquiry available. */}
    finally{clearTimeout(timeout)}
