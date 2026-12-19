@@ -60,3 +60,30 @@ for(const lang of ['en','ko','zh','ja']){
  }
 }
 console.log('Verified localized openings for '+Object.keys(openings).length+' routes.');
+
+const notes=JSON.parse(readFileSync('messages/field-notes.json','utf8'));
+assert.deepEqual(Object.keys(notes).sort(),Object.keys(openings).sort());
+for(const lang of ['en','ko','zh','ja']){
+ const unique=new Set();
+ for(const [route,note] of Object.entries(notes)){
+  const path=(lang==='en'?'':lang+'/')+(route==='home'?'':route+'/')+'index.html';
+  const html=readFileSync('out/'+path,'utf8').split('<script>self.__next_f')[0];
+  if(!html.includes('data-opening=')&&route.startsWith('experiences/')&&process.env.ROLEPLAYX_CATALOG_URL){
+   assert(!html.includes('data-note='),path);
+   continue;
+  }
+  assert.equal(html.split('data-note="'+route+'"').length,2,path);
+  const brief=briefs.find(b=>b.route===route);
+  assert.equal(note[lang].length,brief?3:2,path);
+  for(const line of note[lang]){
+   const encoded=line.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
+   assert(line.trim()&&!unique.has(line)&&html.includes(encoded),path+' note '+line);
+   unique.add(line);
+  }
+  if(brief){
+   const middle=html.split('id="'+brief.key+'-1"')[1].split('id="'+brief.key+'-2"')[0];
+   assert(middle.includes('<details')&&middle.includes('<summary'),path);
+  }
+ }
+}
+console.log('Checked 236 field notes and 56 evidence disclosures.');

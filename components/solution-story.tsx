@@ -1,3 +1,4 @@
+import {FieldNote} from '@/components/field-note';
 import type {Locale} from '@/lib/locales';
 import cases from '@/messages/cases.json';
 import stories from './solution-stories.json';
@@ -10,7 +11,7 @@ export function SolutionStory({route,lang='en'}:{route:string;lang?:Locale}) {
   if (!Object.hasOwn(stories.cases,caseKey)) return null;
   const item=stories.cases[caseKey as keyof typeof stories.cases];
   const [problem,practice,metric]=item[lang];
-  const [a,aa,b,bb,c,cc,notice,first,retry,note,repeat]=stories.labels[lang];
+  const [a,aa,b,bb,c,cc,notice,first,retry,note]=stories.labels[lang];
   const topics=[[a,aa],[b,bb],[c,cc]];
   return <div className={`wrap ${styles.story}`}>
     <nav aria-label={aa+' / '+bb+' / '+cc}>
@@ -18,7 +19,7 @@ export function SolutionStory({route,lang='en'}:{route:string;lang?:Locale}) {
     </nav>
     {topics.map(([title,detail],i)=><section key={i} id={caseKey+'-'+i}>
       <header><span>0{i+1} / {lang==='en'?detail:title}</span><h2>{lang==='en'?title:detail}</h2></header>
-      {i===0?<div className={styles.challenge}><h3>{entry.locales[lang][0]}</h3><p>{problem}</p></div>:i===1?<ol><li>{practice}</li><li>{repeat}</li></ol>:
+      {i===0?<div className={styles.challenge}><h3>{entry.locales[lang][0]}</h3><p>{problem}</p></div>:i===1?<div><p className={styles.instructions}>{practice}</p><FieldNote route={route} lang={lang} inline/></div>:
         <figure data-nosnippet="">
           <figcaption>{notice}</figcaption>
           <h3>{metric}</h3>

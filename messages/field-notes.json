@@ -1,0 +1,1120 @@
+{
+  "industries/insurance": {
+    "en": [
+      "The installer needs a deposit by noon. Can I count on the difference?",
+      "I can’t confirm the ₩350,000. Can we compare the two estimates at eleven?",
+      "Eleven is a review time. Check that the owner hasn’t taken it as a promise of payment."
+    ],
+    "ko": [
+      "시공사가 정오까지 계약금을 달래요. 차액도 나온다고 보면 되죠?",
+      "35만 원 지급은 아직 확답하기 어렵습니다. 11시에 두 내역을 한 항목씩 같이 보실까요?",
+      "11시는 내역을 확인할 시각입니다. 고객이 지급 확정으로 이해하지 않았는지 확인합니다."
+    ],
+    "zh": [
+      "施工方中午前要定金，差额能拿到吧？",
+      "35万韩元还不能确认赔付。11点一起逐项核对两份清单好吗？",
+      "11点是核对时间。确认店主没有把它当作付款承诺。"
+    ],
+    "ja": [
+      "正午までに手付金が必要です。差額は出ますよね。",
+      "35万ウォンの支払いはまだ確約できません。11時に一緒に明細を照合しませんか。",
+      "11時は確認の時刻です。支払いの確約と受け取っていないか確かめます。"
+    ]
+  },
+  "industries/technology": {
+    "en": [
+      "What if a balance is wrong on Saturday?",
+      "If balances differ, the migration lead blocks edits. Monday stays read-only until we reconcile them.",
+      "The team knows who can stop the switch, what triggers it and what customers can still do."
+    ],
+    "ko": [
+      "토요일에 잔액 하나라도 안 맞으면요?",
+      "잔액이 다르면 전환 책임자가 쓰기 기능을 막습니다. 대조가 끝날 때까지 월요일에도 조회만 허용하죠.",
+      "중단 조건과 결정권자가 드러납니다. 고객에게 계속 제공할 기능도 분명합니다."
+    ],
+    "zh": [
+      "周六有余额不符怎么办？",
+      "余额不符就由迁移负责人停用写入。核对完之前，周一只开放查询。",
+      "明确了触发条件、负责人和可用范围。"
+    ],
+    "ja": [
+      "土曜に残高が違えば？",
+      "不一致なら移行責任者が更新を止め、照合が済むまで月曜も閲覧限定にします。",
+      "停止の条件と権限、利用可能な範囲が明確です。"
+    ]
+  },
+  "industries/telecommunications": {
+    "en": [
+      "Should I send everyone home?",
+      "Are all terminals down at both stores? I’ll call at 12:25 even if we’re still investigating.",
+      "The agent clarifies scope and commits to an update they control. A recovery time would be a guess."
+    ],
+    "ko": [
+      "직원들 다 돌려보낼까요?",
+      "두 지점 모두 모든 단말기가 멈췄나요? 원인 파악 중이어도 12시 25분에 제가 전화드리겠습니다.",
+      "지점과 단말기를 구분해 범위를 확인합니다. 확답한 시각은 다음 연락에만 해당합니다."
+    ],
+    "zh": [
+      "要让员工都回家吗？",
+      "两家店的所有终端都停了吗？即使还在排查，我也会在12点25分回电。",
+      "先核实影响范围。能保证的是回电时间，恢复时间仍未知。"
+    ],
+    "ja": [
+      "全員帰していいですか。",
+      "両店舗の全端末が止まっていますか。調査中でも12時25分に私から連絡します。",
+      "影響範囲を確かめ、確約できる連絡時刻を示しています。"
+    ]
+  },
+  "industries/financial-services": {
+    "en": [
+      "Which entry can I show my director?",
+      "Yesterday’s entry is a review request for the ₩180,000 fee. I’ll check with the reviewer and call by three.",
+      "The entry supports a request. Approval needs a separate record."
+    ],
+    "ko": [
+      "부장님한테 어느 기록을 보여드리죠?",
+      "어제 기록은 수수료 18만 원에 대한 검토 요청입니다. 제가 심사 담당자에게 확인해 3시까지 알려드리겠습니다.",
+      "기록으로 확인되는 단계만 설명했습니다. 환급 승인에는 별도 근거가 필요합니다."
+    ],
+    "zh": [
+      "给主管看哪条记录？",
+      "昨天登记的是18万韩元手续费复核申请。我会向审核员确认，三点前回复。",
+      "记录只能证明已提交申请。批准退款需要另外的凭据。"
+    ],
+    "ja": [
+      "部長にはどの記録を見せれば？",
+      "昨日の記録は手数料18万ウォンの審査依頼です。担当者に確認し3時までにご連絡します。",
+      "記録が示すのは依頼までです。返金承認には別の根拠が必要です。"
+    ]
+  },
+  "industries/education": {
+    "en": [
+      "Did the slides count for nothing?",
+      "They counted toward output. I couldn’t find peer review in either meeting note. Did it happen elsewhere?",
+      "Missing notes leave a question open. Ask for the draft history before changing the grade."
+    ],
+    "ko": [
+      "그럼 제가 만든 자료는 소용없다는 거예요?",
+      "결과물 점수에 반영했어요. 두 회의록에는 동료 검토가 안 보이는데 다른 곳에서 의견을 나눴나요?",
+      "기록이 없다고 협업이 없었다고 단정할 수 없습니다. 수정 이력도 살펴보고 다음 검토 방식을 정합니다."
+    ],
+    "zh": [
+      "那我做的材料白费了？",
+      "材料已计入成果分。两份纪要中没看到互评，你们在别处交流过吗？",
+      "缺少记录不能证明没有合作。先核对修改历史。"
+    ],
+    "ja": [
+      "資料作りは無駄でしたか。",
+      "成果に含めました。議事録2件には相互確認が見当たりません。別の場所で相談しましたか。",
+      "記載がなくても協働した可能性があります。修正履歴も確認します。"
+    ]
+  },
+  "solutions/human-resources": {
+    "en": [
+      "We all agreed to skip a step.",
+      "Which step did you personally propose removing? What made you think it was safe?",
+      "Record the candidate’s decision separately. Two weeks saved by a team cannot establish individual impact."
+    ],
+    "ko": [
+      "다 같이 한 단계를 생략하기로 했어요.",
+      "직접 없애자고 제안한 단계는 무엇인가요? 생략해도 괜찮다고 판단한 근거가 궁금합니다.",
+      "개인의 제안과 판단 근거를 따로 기록합니다. 팀이 단축한 2주 전부를 한 사람의 성과로 돌릴 수는 없습니다."
+    ],
+    "zh": [
+      "大家一致同意省略一步。",
+      "您本人提议取消哪一步？凭什么判断风险可控？",
+      "分开记录个人选择和依据。团队节省的两周不能全部归因于个人。"
+    ],
+    "ja": [
+      "全員で一工程省きました。",
+      "ご本人が削減を提案したのはどの工程ですか。何を根拠に判断しましたか。",
+      "提案と根拠を記録し、チームの短縮分を個人に帰属させません。"
+    ]
+  },
+  "solutions/contact-centers": {
+    "en": [
+      "Will I have to reinstall again?",
+      "I’ve logged the reinstall and second sign-in. I’ll stay on until the payments agent confirms both notes.",
+      "A transfer starts a handoff. The receiving agent’s confirmation closes it."
+    ],
+    "ko": [
+      "또 앱부터 깔라고 하는 거 아니죠?",
+      "재설치와 재로그인은 기록에 남겼습니다. 결제 담당자가 두 내용을 확인할 때까지 제가 통화에 남겠습니다.",
+      "연결 버튼을 누른 시점과 인계가 끝난 시점을 구분합니다. 다음 담당자의 확인이 마지막 근거입니다."
+    ],
+    "zh": [
+      "又要我重新安装吗？",
+      "重装和重新登录都记下了。我会等支付专员确认看到这两条再挂断。",
+      "转接只是开始，接手人的确认才完成交接。"
+    ],
+    "ja": [
+      "またインストールからですか。",
+      "再インストールと再ログインは記録しました。決済担当が両方確認するまで電話に残ります。",
+      "転送で始まり、引き継ぎ先の確認で完了します。"
+    ]
+  },
+  "solutions/enterprise": {
+    "en": [
+      "Can we average both regions’ scores?",
+      "If the same reply passes in one region and fails in the other, pause rollout and examine the disputed phrase.",
+      "Averages hide reversed decisions. Retest on a fresh reply in both languages."
+    ],
+    "ko": [
+      "두 지역 점수의 평균을 쓰면 안 될까요?",
+      "같은 답변이 한쪽에서만 합격하면 확대를 멈추고 판단이 엇갈린 표현을 함께 검토하죠.",
+      "평균은 합격과 불합격이 뒤집힌 사실을 가립니다. 새 답변을 두 언어로 채점해 기준을 검증합니다."
+    ],
+    "zh": [
+      "取两地平均分可以吗？",
+      "同一回答如果只有一地通过，就暂停推广，一起复核原话。",
+      "均分会掩盖通过与否的分歧。用双语新样本复测。"
+    ],
+    "ja": [
+      "両地域の平均を使えませんか。",
+      "同じ回答で合否が割れたら展開を保留し、表現を確認します。",
+      "平均では合否の逆転が隠れます。別の回答を両言語で採点します。"
+    ]
+  },
+  "solutions/leadership-development": {
+    "en": [
+      "If you change scope again, am I still on the hook?",
+      "I changed it twice and we lost a review day. Can you bring a draft Wednesday? I’ll decide what slips if another request comes in.",
+      "The manager owns trade-offs and the employee owns the draft. Wednesday is a proposal until the employee accepts."
+    ],
+    "ko": [
+      "또 범위가 바뀌어도 제가 책임지나요?",
+      "제가 두 번 바꿨고 검토할 하루를 잃었어요. 수요일에 초안을 같이 볼까요? 요청이 더 오면 뭘 미룰지는 제가 결정할게요.",
+      "초안은 팀원, 우선순위 조정은 팀장이 맡습니다. 수요일은 아직 제안입니다. 상대가 수락해야 합의로 기록할 수 있습니다."
+    ],
+    "zh": [
+      "再改范围也要我负责吗？",
+      "我改了两次，少了一天评审时间。周三一起看你的初稿好吗？有新要求我来决定推迟哪项。",
+      "员工负责初稿，主管负责取舍。对方确认后，周三才算约定。"
+    ],
+    "ja": [
+      "また範囲が変わっても私の責任ですか。",
+      "私が二度変更し、確認の日が一日減りました。水曜に初稿を見せてもらえますか。追加依頼の優先順位は私が決めます。",
+      "初稿は部下、優先順位は上司の担当です。水曜は相手の承諾を得て初めて約束になります。"
+    ]
+  },
+  "solutions/sales-enablement": {
+    "en": [
+      "Finance won’t take a vendor call.",
+      "Understood. Is their concern first-year cost or disruption during the switch? Could we review their reaction Friday?",
+      "The buyer controls access. If they name a third concern, adjust the material before asking for a meeting."
+    ],
+    "ko": [
+      "재무팀은 외부 업체와 통화하지 않아요.",
+      "알겠습니다. 첫해 비용이 걱정인가요, 전환 중 업무 차질인가요? 금요일에 반응을 같이 살펴볼 수 있을까요?",
+      "고객의 내부 절차를 존중하면서 판단 기준을 좁혔습니다. 제3의 이유가 나오면 자료를 바꿔야 합니다."
+    ],
+    "zh": [
+      "财务不和供应商通话。",
+      "明白。财务担心首年成本还是切换时的业务中断？周五能一起看反馈吗？",
+      "尊重内部流程。如果出现第三个顾虑，应先调整材料。"
+    ],
+    "ja": [
+      "財務は業者とは話しません。",
+      "初年度の費用と移行時の業務停止、どちらが懸念ですか。金曜に反応を伺えますか。",
+      "社内手続きを尊重しています。別の懸念が出たら資料を変えます。"
+    ]
+  },
+  "solutions/customer-service": {
+    "en": [
+      "Why should I believe you this time?",
+      "I missed yesterday’s call. I’ll check with dispatch now and call at four, even if a truck hasn’t been assigned.",
+      "The customer can verify the call at four. Delivery still depends on dispatch. Ask about the deadline for ordering a backup display."
+    ],
+    "ko": [
+      "이번엔 정말 연락이 올까요?",
+      "어제 약속을 못 지켰습니다. 지금 배차팀에 확인하고 차가 배정되지 않아도 4시에 제가 전화드리겠습니다.",
+      "고객은 4시에 약속 이행을 확인할 수 있습니다. 배송은 배차에 달려 있으니 대체 진열대의 주문 마감도 물어보세요."
+    ],
+    "zh": [
+      "这次真的会打来吗？",
+      "昨天我失约了。我现在查调度，即使还没派车，四点也会回电。",
+      "四点可以核实回电。配送仍取决于调度，还要问备用展架最晚何时下单。"
+    ],
+    "ja": [
+      "本当に電話が来ますか。",
+      "昨日は約束を守れませんでした。配車が決まらなくても4時に私から電話します。",
+      "4時に約束を確認できます。代替の展示台の発注期限も聞きます。"
+    ]
+  },
+  "solutions/talent-development": {
+    "en": [
+      "Can we tell the board that calls improved?",
+      "We have paired practice scores for 16 people. Have supervisors check the next five calls that require a callback for a specific time.",
+      "Without comparable earlier calls, these observations establish a baseline."
+    ],
+    "ko": [
+      "이사회에 응대가 개선됐다고 보고해도 되나요?",
+      "16명의 실습 전후 점수는 있습니다. 다음에 회신이 필요한 통화 다섯 건에서 시각을 밝혔는지 팀장이 확인해 보죠.",
+      "아직은 관찰 계획입니다. 같은 기준으로 본 과거 통화가 없다면 이번 다섯 건이 비교의 출발점입니다."
+    ],
+    "zh": [
+      "能向董事会说通话改善了吗？",
+      "16人有配对练习分数。请主管检查接下来五通需要回电的电话有没有明确时间。",
+      "若没有可比的历史通话，这五通只能作为基线。"
+    ],
+    "ja": [
+      "応対が改善したと報告できますか。",
+      "16人分の演習の前後点があります。折り返しが必要な次の5件で時刻を伝えたか上司が確認します。",
+      "過去の記録がなければこの5件が基準になります。"
+    ]
+  },
+  "solutions/employee-onboarding": {
+    "en": [
+      "Can I tell the team it’s ready?",
+      "The draft is ready. The last edit is awaiting review. If there’s no reply by eleven, I’ll ask the duty lead to assign a backup.",
+      "Only the draft is finished. Escalating at eleven leaves an hour for review."
+    ],
+    "ko": [
+      "팀에 다 됐다고 전해도 돼요?",
+      "초안은 완성됐지만 마지막 수정은 검토 전입니다. 11시까지 답이 없으면 당번 책임자에게 대체 검토자를 요청하겠습니다.",
+      "초안과 승인 상태를 분리했습니다. 11시라는 기준을 두어 정오까지 한 시간의 검토 여유를 남겼습니다."
+    ],
+    "zh": [
+      "能告诉大家已经好了吗？",
+      "初稿已完，最后修改待审。11点前没回复，我就请值班负责人另派审核人。",
+      "区分完稿和批准。11点升级，距正午还有一小时。"
+    ],
+    "ja": [
+      "完成と伝えていいですか。",
+      "初稿は完成ですが最後の修正が未確認です。11時までに返答がなければ当番責任者に代理を頼みます。",
+      "完成と承認を分け、正午までの1時間を確認に残しています。"
+    ]
+  },
+  "solutions/training-providers": {
+    "en": [
+      "Can we just agree on six?",
+      "We both heard “I’ll call.” Did either of us hear a time? Let’s score ownership and timing separately on a fresh reply.",
+      "A midpoint masks disagreement. Keep both original scores and compare the new reasons before totals."
+    ],
+    "ko": [
+      "그냥 6점으로 맞추면 안 될까요?",
+      "‘제가 전화드릴게요’는 둘 다 들었죠. 시각도 들으셨나요? 새 답변에서 담당자와 시각을 따로 채점해 보죠.",
+      "중간값은 이견을 가립니다. 처음 점수는 남겨 두고 총점보다 새로 채점한 근거부터 비교합니다."
+    ],
+    "zh": [
+      "取6分不行吗？",
+      "都听到“我来回电”，有听到时间吗？换个回答，把负责人和时间分开打分吧。",
+      "中间值掩盖分歧。保留原分，先比较新评分的依据。"
+    ],
+    "ja": [
+      "間を取って6点では？",
+      "「私が電話します」は聞きましたね。時刻もありましたか。別の回答で担当と時刻を分けましょう。",
+      "中間点では違いが隠れます。元の点を残し、新しい理由から比べます。"
+    ]
+  },
+  "product": {
+    "en": [
+      "Three people agree to send a proposal. Each thinks someone else is writing it.",
+      "Replay the close. Ask each person to write the owner and deadline independently, then compare notes."
+    ],
+    "ko": [
+      "세 사람 모두 제안서를 보내기로 했지만 다른 사람이 쓸 거라고 생각했습니다.",
+      "회의 마지막을 다시 연습하세요. 각자 담당자와 기한을 적고 세 메모가 일치하는지 봅니다."
+    ],
+    "zh": [
+      "三人同意发提案，却都以为别人会写。",
+      "重演结尾，各自写下负责人和期限，比较三张便条。"
+    ],
+    "ja": [
+      "提案書を送ると決めた3人が皆、誰かが書くと思っていました。",
+      "最後を再演し、各自で担当と期限をメモして照合します。"
+    ]
+  },
+  "product/ai-roleplay": {
+    "en": [
+      "“Last time, the night shift missed training.”",
+      "Ask who could cover the line. Now take away the backup crew. Can you still run a small test?"
+    ],
+    "ko": [
+      "“지난번엔 야간조가 교육에서 빠졌어요.”",
+      "교육 중 라인을 대신 맡을 사람이 있는지 물어보세요. 이번에는 대체 인력이 없어도 가능한 시험 운영안을 찾아봅니다."
+    ],
+    "zh": [
+      "“上次夜班没参加培训。”",
+      "问谁能顶班。假设无人顶班，还能小范围试行吗？"
+    ],
+    "ja": [
+      "「前回は夜勤が研修に出られませんでした」",
+      "交代要員を確認し、次は交代できない条件で試行案を考えます。"
+    ]
+  },
+  "product/scenario-builder": {
+    "en": [
+      "At 4:52 the client asks for an unsigned file. Only a director can release the final copy.",
+      "Allow two endings. Send a marked draft or agree on a new deadline. In both, explain who approves release."
+    ],
+    "ko": [
+      "4시 52분, 고객은 서명 전 파일이라도 달라고 합니다. 최종본은 임원 승인 사항입니다.",
+      "초안임을 명시해 보내거나 새 기한을 합의하는 두 결말을 써보세요. 어느 쪽이든 승인 범위를 설명했는지 봅니다."
+    ],
+    "zh": [
+      "4点52分客户要未签文件，正式版须主管批准。",
+      "可发标明草稿的文件或另约期限。两种都要说明审批权限。"
+    ],
+    "ja": [
+      "16時52分に署名前の資料を依頼されました。確定版には役員承認が必要です。",
+      "草案と明示して送る案と期限を再調整する案。どちらも承認範囲の説明を評価します。"
+    ]
+  },
+  "product/behavioral-assessment": {
+    "en": [
+      "“I’ll check” names an owner. “By three” adds a deadline. How will the customer hear back?",
+      "Give a point each for owner, deadline and channel. “I’ll email you by three” earns three here. Actual delivery needs separate evidence."
+    ],
+    "ko": [
+      "“제가 확인할게요”에는 담당자가, “3시까지”에는 기한이 있습니다. 연락 수단은 아직 빠져 있습니다.",
+      "담당자·기한·수단에 각 1점씩 줍니다. “제가 3시까지 메일 드릴게요”는 이 예시에서 3점입니다. 실제 발송 여부는 따로 확인해야 합니다."
+    ],
+    "zh": [
+      "“我来确认”有负责人，“三点前”有期限，仍缺渠道。",
+      "负责人、期限、渠道各一分。“我三点前发邮件”在本例得三分。是否发送另行核实。"
+    ],
+    "ja": [
+      "「私が確認します」で担当、「3時までに」で期限。手段は不明です。",
+      "担当・期限・手段を各1点とすると「私が3時までにメールします」は3点。送信は別途確認します。"
+    ]
+  },
+  "product/ai-personas": {
+    "en": [
+      "One buyer has a train to catch. Another has ruled you out. Both give you ten minutes.",
+      "Ask both what would make the time useful. Compare your second question to each buyer."
+    ],
+    "ko": [
+      "한 사람은 기차 시간이 급하고 다른 사람은 이미 구매 후보에서 우리를 뺐습니다. 둘 다 10분을 줍니다.",
+      "“10분 동안 무엇을 확인하면 좋을까요?”로 똑같이 시작하세요. 두 번째 질문이 어떻게 달라지는지 비교합니다."
+    ],
+    "zh": [
+      "一位赶火车，另一位已把你排除在外。两人都给十分钟。",
+      "都问“这十分钟想确认什么？”再比较第二个问题。"
+    ],
+    "ja": [
+      "一人は電車に急ぎ、もう一人は既に候補から外しています。どちらも10分です。",
+      "同じ質問で目的を聞いた後、二つ目の問いを比べます。"
+    ]
+  },
+  "product/learning-analytics": {
+    "en": [
+      "In a sample group, 20 of 24 finish and 16 have paired scores. Completion is 83% but comparison covers 67%.",
+      "Find the four finishers without a pair. A missing baseline and a record mismatch need different fixes."
+    ],
+    "ko": [
+      "가상 집단 24명 중 20명이 수료하고 16명만 전후 점수가 있습니다. 수료율은 83%지만 비교 가능한 비율은 67%입니다.",
+      "수료자 네 명의 점수가 왜 연결되지 않았는지 확인하세요. 사전 평가 누락과 기록 연결 오류는 해결 방법이 다릅니다."
+    ],
+    "zh": [
+      "示例中24人有20人结业，16人有配对成绩。结业率83%，可比率67%。",
+      "检查四名结业者缺少配对的原因。缺少前测和匹配错误的处理不同。"
+    ],
+    "ja": [
+      "例では24人中20人修了、16人に前後点。修了率83%、比較可能な割合67%です。",
+      "修了者4人を調べます。事前評価の欠落と照合ミスでは対策が違います。"
+    ]
+  },
+  "product/ai-sales-coach": {
+    "en": [
+      "“We can pay for licenses. We lack migration staff.”",
+      "Replay without discounting. Ask which task needs staffing and whether a smaller first group would help."
+    ],
+    "ko": [
+      "“사용료 예산은 있어요. 이전 작업을 맡을 사람이 없죠.”",
+      "할인 없이 다시 통화하세요. 어느 작업에 인력이 필요한지 묻고 첫 도입 인원을 줄이면 결정이 달라질지 확인합니다."
+    ],
+    "zh": [
+      "“有许可费，没人做迁移。”",
+      "先别降价。问清哪一步缺人，再试探缩小首批范围是否有用。"
+    ],
+    "ja": [
+      "「利用料はありますが移行の人手が足りません」",
+      "値引きせず、不足する工程を聞き、初回の人数を減らせるか相談します。"
+    ]
+  },
+  "product/ai-skills-coach": {
+    "en": [
+      "“I barely spoke.” Silence tells us little about what someone understood.",
+      "Try “Is weekend cover your concern?” Let them correct you. Look for that correction in your next proposal."
+    ],
+    "ko": [
+      "“저는 계속 듣고만 있었는데요.” 침묵만으로는 무엇을 이해했는지 알기 어렵습니다.",
+      "“주말 대체 인력이 걱정이신 거죠?”라고 되짚으세요. 상대가 바로잡은 내용을 다음 제안에 반영했는지 봅니다."
+    ],
+    "zh": [
+      "“我一直没说话。”沉默无法说明理解了什么。",
+      "问“您担心周末没人顶班吗？”再看建议是否反映了对方的纠正。"
+    ],
+    "ja": [
+      "「ずっと黙っていました」沈黙から理解の内容は分かりません。",
+      "「週末の交代要員が心配ですか」と確認し、訂正が次の提案に反映されたか見ます。"
+    ]
+  },
+  "product/ai-personal-assistant": {
+    "en": [
+      "The calendar says Friday. The notes say “Friday if QA signs off.” The summary drops the condition.",
+      "Mark Friday as tentative. Find the approver and decision record before sharing."
+    ],
+    "ko": [
+      "일정표에는 금요일, 회의록에는 ‘품질 승인 시 금요일’이라고 적혀 있습니다. 요약 과정에서 조건이 빠졌습니다.",
+      "금요일을 목표일로 표시하고 승인자와 결정 기록을 확인한 뒤 공유하세요."
+    ],
+    "zh": [
+      "日历写周五，纪要写“质检通过后周五发布”。摘要漏掉条件。",
+      "标明目标日期，分享前确认审批人和决定记录。"
+    ],
+    "ja": [
+      "予定表は金曜、議事録は「品質承認があれば金曜」。要約で条件が消えました。",
+      "目標日と記し、承認者と決定記録を確認してから共有します。"
+    ]
+  },
+  "integrations/crm": {
+    "en": [
+      "The practice buyer accepts. The real deal still awaits procurement review.",
+      "Compare the test deal stage before and after rehearsal. Block rollout if practice changes a real opportunity."
+    ],
+    "ko": [
+      "가상 구매자는 견적을 수락했지만 실제 거래는 구매팀 검토 중입니다.",
+      "테스트 환경에서 실습 전후 영업 단계를 대조하세요. 연습 결과가 실제 거래를 변경하면 연동을 보류합니다."
+    ],
+    "zh": [
+      "模拟买家接受报价，真实商机仍待采购审核。",
+      "对照演练前后的阶段。若演练改变真实商机，就暂停上线。"
+    ],
+    "ja": [
+      "練習の買い手は承諾。実際の商談は購買審査中です。",
+      "演習前後の段階を比較し、実案件が変われば導入を保留します。"
+    ]
+  },
+  "integrations/mcp": {
+    "en": [
+      "Practice needs a renewal month and objection type. The record also contains names and transcripts.",
+      "Use synthetic records. Test a denied request and check that no records come back."
+    ],
+    "ko": [
+      "실습에는 갱신 월과 반론 유형만 필요합니다. 원본에는 이름과 통화 전문도 들어 있습니다.",
+      "가상 기록으로 권한 없는 계정의 응답을 확인하세요. 거부된 요청에 기록이 담기면 도입을 중단합니다."
+    ],
+    "zh": [
+      "练习只需续约月份和异议类型，原始记录还有姓名和通话全文。",
+      "用合成记录测试无权限账户，确认拒绝请求时没有返回记录。"
+    ],
+    "ja": [
+      "必要なのは更新月と異議の種類だけ。元データには氏名と通話記録も含まれます。",
+      "架空の記録で権限のない要求を試し、記録が返らないことを確認します。"
+    ]
+  },
+  "solutions": {
+    "en": [
+      "Two teams get repeat calls. One never states a time. The other loses ownership at transfer.",
+      "Review five calls. Rehearse a callback if the promise is missing and a handoff if the owner is missing."
+    ],
+    "ko": [
+      "두 팀 모두 재문의가 많습니다. 한쪽은 회신 시각을 말하지 않고 다른 쪽은 이관 중 담당자가 사라집니다.",
+      "다섯 건을 살펴보세요. 약속이 빠졌다면 회신을, 약속은 있는데 담당자가 없다면 인계를 연습합니다."
+    ],
+    "zh": [
+      "两组都遇到重复来电。一组没约时间，另一组转接后无人负责。",
+      "抽查五例。没约定就练回电，无人负责就练交接。"
+    ],
+    "ja": [
+      "再入電の多い2チーム。片方は時刻を伝えず、片方は転送時に担当が消えます。",
+      "5件確認し、約束がなければ折り返し、担当がいなければ引き継ぎを練習します。"
+    ]
+  },
+  "experiences": {
+    "en": [
+      "Choose a conversation due this week. Write your opener before reading the examples.",
+      "Ask a colleague to interrupt halfway. Keep the goal but rephrase it. Which detail survived?"
+    ],
+    "ko": [
+      "이번 주에 실제로 할 대화를 고르고 예시를 보기 전에 첫 문장을 적으세요.",
+      "동료에게 중간에 말을 끊어 달라고 하세요. 표현을 바꿔도 남은 핵심은 무엇인가요?"
+    ],
+    "zh": [
+      "选本周要谈的事，看示例前写下开场白。",
+      "请同事中途打断。换种说法，哪个要点仍然传达了？"
+    ],
+    "ja": [
+      "今週の対話を選び、例を見る前に第一声を書きます。",
+      "同僚に途中で遮ってもらい、言い換えます。何が伝わりましたか。"
+    ]
+  },
+  "experiences/sales": {
+    "en": [
+      "The email asks for a discount. The call reveals a training freeze until July.",
+      "Offer a July start at the original price. If they hesitate, ask which cost remains."
+    ],
+    "ko": [
+      "메일에서는 할인을 요구하던 고객이 통화에서는 7월까지 교육이 동결됐다고 말합니다.",
+      "가격은 유지하고 7월 시작을 제안하세요. 그래도 망설이면 어떤 비용이 남았는지 묻습니다."
+    ],
+    "zh": [
+      "邮件要求降价，电话里才说七月前暂停培训。",
+      "按原价提议七月启动，若仍犹豫就追问还有哪项成本。"
+    ],
+    "ja": [
+      "メールでは値下げ要求。電話で7月まで研修停止と判明。",
+      "価格を維持して7月開始を提案し、まだ迷うなら費用を尋ねます。"
+    ]
+  },
+  "experiences/leadership": {
+    "en": [
+      "You raise missed deadlines. Your colleague asks for earlier warnings of changes.",
+      "Each person completes “Next time I will…” Check that the employee isn’t carrying both commitments."
+    ],
+    "ko": [
+      "마감 지연을 짚으려는데 팀원이 업무 변경을 일찍 알려 달라고 합니다.",
+      "각자 “다음에는 제가…”를 완성하세요. 두 약속이 모두 팀원의 책임으로 끝나지 않았는지 확인합니다."
+    ],
+    "zh": [
+      "原想谈延期，员工却希望更早收到变更通知。",
+      "各自补完“下次我会……”，确认两项责任没有都落在员工身上。"
+    ],
+    "ja": [
+      "遅延を話すと部下から早めの連絡を求められました。",
+      "双方で「次は私が」を完成し、両方とも部下の負担になっていないか確認します。"
+    ]
+  },
+  "experiences/career": {
+    "en": [
+      "First you hear “not now.” Next time you hear “I can’t authorize that.”",
+      "Ask for a date in round one and a decision maker in round two."
+    ],
+    "ko": [
+      "첫 연습에서는 “지금은 어렵다”, 두 번째는 “제 권한 밖이다”라는 답이 돌아옵니다.",
+      "첫 번째는 날짜를, 두 번째는 결정권자를 물어보세요. 같은 대본이 어디서 막히는지 드러납니다."
+    ],
+    "zh": [
+      "第一次是“现在不行”，第二次是“我无权批准”。",
+      "分别问时间和决策人，看看同一套话术在哪里失效。"
+    ],
+    "ja": [
+      "最初は「今は無理」、次は「私には権限がない」。",
+      "一度目は日程、二度目は決裁者を聞きます。"
+    ]
+  },
+  "experiences/build": {
+    "en": [
+      "A warehouse can ship 80 of 100 units today. The buyer opens a store tomorrow.",
+      "Let the buyer prioritize items. Check whether the learner asks before offering split delivery."
+    ],
+    "ko": [
+      "물류팀은 오늘 100개 중 80개를 보낼 수 있고 구매자는 내일 새 매장을 엽니다.",
+      "먼저 받아야 할 품목은 구매자가 정하게 하세요. 분할 배송을 제안하기 전 우선순위를 물었는지 평가합니다."
+    ],
+    "zh": [
+      "仓库今天能发100件中的80件，客户明天开店。",
+      "让客户决定先收哪些。观察学员是否在提议分批发货前询问优先级。"
+    ],
+    "ja": [
+      "倉庫は今日100個中80個を出荷可能。開店は明日です。",
+      "優先品目は顧客が決めます。分納の提案前に希望を聞けたか見ます。"
+    ]
+  },
+  "experiences/impossible-buyer": {
+    "en": [
+      "“Twelve people will lose half a day each learning it.” That’s six staff-days before the first invoice.",
+      "Could two people try it first? Agree on the task that would justify training ten more."
+    ],
+    "ko": [
+      "“열두 명이 반나절씩 배워야 해요.” 첫 청구 전에 이미 6인일이 듭니다.",
+      "두 명이 먼저 쓴다면 어떤 작업을 해내야 나머지 열 명에게 확대할지 합의하세요."
+    ],
+    "zh": [
+      "“十二人各需半天培训。”首张账单前已有六个人日。",
+      "若先试两人，约定完成什么任务后再扩至其余十人。"
+    ],
+    "ja": [
+      "「12人が半日ずつ学びます」初回請求前に6人日です。",
+      "2人で試すなら残り10人へ広げる判断材料を決めます。"
+    ]
+  },
+  "experiences/underperforming-star": {
+    "en": [
+      "“I waited for your approval on Tuesday.” Your calendar shows a trip until Thursday.",
+      "Find out when work first stalled. Agree on a backup approver and an escalation time."
+    ],
+    "ko": [
+      "“화요일부터 팀장님 결재를 기다렸어요.” 일정을 보니 목요일까지 출장 중이었습니다.",
+      "처음 막힌 시점을 묻고 다음 출장 때의 대결자와 상위 보고 시점을 정하세요."
+    ],
+    "zh": [
+      "“从周二就等您签字。”你出差到周四。",
+      "确认何时受阻，约定代理审批人和升级时间。"
+    ],
+    "ja": [
+      "「火曜から承認待ちでした」木曜まで出張でした。",
+      "止まった時点を確認し、次の出張時の代理承認者と報告時刻を決めます。"
+    ]
+  },
+  "experiences/ceo-challenge": {
+    "en": [
+      "“Delaying the redesign frees two engineers. You need three.”",
+      "Shrink the pilot to one region. Explain what two can test and which decision must wait."
+    ],
+    "ko": [
+      "“개편을 미루면 두 명이 남는데 이 계획에는 세 명이 필요하잖아요.”",
+      "한 지역으로 줄여 보세요. 두 명으로 검증할 것과 세 번째 인력이 올 때까지 미룰 결정을 구분합니다."
+    ],
+    "zh": [
+      "“推迟改版只能腾出两人，你要三人。”",
+      "缩至一个地区，说明两人能验证什么，什么决定需等第三人。"
+    ],
+    "ja": [
+      "「改修を延ばしても空くのは2人。計画は3人ですよね」",
+      "1地域に絞り、2人で検証できることと3人目を待つ判断を分けます。"
+    ]
+  },
+  "experiences/furious-customer": {
+    "en": [
+      "“Guests arrive at six. Photos start at five.” The useful deadline moved an hour earlier.",
+      "Repeat five back. Ask what must be in the photo before discussing substitutes."
+    ],
+    "ko": [
+      "“손님은 6시에 오지만 사진은 5시에 찍어요.” 실제 마감이 한 시간 당겨졌습니다.",
+      "5시라는 시각을 확인하고 대체품을 논하기 전에 사진에 꼭 필요한 물건부터 묻습니다."
+    ],
+    "zh": [
+      "“客人六点到，五点就拍照。”期限提前了一小时。",
+      "复述五点，先问照片中必须出现什么，再谈替代品。"
+    ],
+    "ja": [
+      "「来客は6時ですが撮影は5時です」期限が1時間早まりました。",
+      "5時と復唱し、代替案の前に写真に必要なものを聞きます。"
+    ]
+  },
+  "experiences/negotiate-your-salary": {
+    "en": [
+      "“Let’s revisit pay after probation.” Neither reviewer nor criteria are clear.",
+      "Ask for a meeting with the manager and two deliverables. A review does not guarantee a raise."
+    ],
+    "ko": [
+      "“수습이 끝나면 다시 협의하죠.” 누가 어떤 성과를 볼지는 아직 정해지지 않았습니다.",
+      "“팀장님과 검토 일정을 잡고 결과물 두 가지를 합의할 수 있을까요?” 재논의가 인상 보장을 뜻하지는 않습니다."
+    ],
+    "zh": [
+      "“试用期后再谈。”还缺评审人和标准。",
+      "试问能否约主管确定日期和两项成果。复议不代表保证加薪。"
+    ],
+    "ja": [
+      "「試用期間後に再検討します」担当者と基準は未定です。",
+      "上司との日程と成果物2件を相談します。面談は昇給の保証ではありません。"
+    ]
+  },
+  "experiences/pitch-your-startup": {
+    "en": [
+      "Ten demos, three trial requests and one unsigned order. How many customers have paid?",
+      "Say zero. Name the missing approval and when you expect an answer."
+    ],
+    "ko": [
+      "시연 열 건, 체험 신청 세 건, 미서명 발주서 한 건이 전부입니다. 투자자가 결제 고객 수를 묻습니다.",
+      "먼저 0명이라고 답하세요. 그다음 남은 승인 절차와 결과를 확인할 시점을 말합니다."
+    ],
+    "zh": [
+      "十场演示、三次试用申请和一张未签订单。投资人问付费客户数。",
+      "先说零，再说明还缺哪项批准和何时能确认。"
+    ],
+    "ja": [
+      "デモ10件、試用希望3件、未署名の注文書1件。支払い済みの顧客数は？",
+      "ゼロと答え、残る承認と結果の確認時期を伝えます。"
+    ]
+  },
+  "resources": {
+    "en": [
+      "The director wants evidence by noon. You have attendance, two scored replies and no workplace observations.",
+      "Report participation, quote the examples and schedule an observation. Leave workplace impact open."
+    ],
+    "ko": [
+      "정오까지 효과를 보고해야 합니다. 출석부와 채점한 답변 두 건은 있지만 현장 관찰은 없습니다.",
+      "참여 규모와 행동 예시를 보여주세요. 현장 관찰은 실습 가이드로 계획하고 현업 효과는 미확인으로 남겨 두세요."
+    ],
+    "zh": [
+      "中午前要汇报。只有签到表和两份评分，没有现场观察。",
+      "报告参与情况，引用回答，安排观察。现场效果待验证。"
+    ],
+    "ja": [
+      "正午までに報告。出席簿と回答2件はありますが現場観察はありません。",
+      "参加と行動例を示し、現場は未確認として観察を計画します。"
+    ]
+  },
+  "resources/blog": {
+    "en": [
+      "The presenter explains six months of history. The chair moves on before hearing the request.",
+      "Try “I need approval for one region. We risk a two-week delay.” Can a listener name the decision after ten seconds?"
+    ],
+    "ko": [
+      "발표자가 반년간의 경과를 설명하는 사이 의장은 다음 안건으로 넘어갔습니다.",
+      "“한 지역의 시범 운영 승인이 필요합니다. 일정이 2주 늦어질 위험이 있습니다.” 첫 10초만 들은 동료가 요청을 설명할 수 있는지 보세요."
+    ],
+    "zh": [
+      "讲完半年背景，主席已转到下一项。",
+      "试说“请批准一个地区试点，风险是延期两周。”看听众十秒后能否复述请求。"
+    ],
+    "ja": [
+      "半年の経緯を話す間に議長は次の議題へ。",
+      "「1地域の試行承認をお願いします。2週間遅れるリスクがあります」。10秒で要望が伝わるか確認します。"
+    ]
+  },
+  "resources/awards": {
+    "en": [
+      "Imagine a design prize cited as proof of reliable scoring.",
+      "Ask for independent ratings of identical replies. Interface design alone cannot establish scoring consistency."
+    ],
+    "ko": [
+      "가령 화면 디자인상을 받았다고 합시다. 심의위원이 이를 점수 신뢰도의 근거로 인용합니다.",
+      "같은 답변을 독립 채점한 비교 자료를 요청하세요. 디자인상만으로 채점 일관성은 판단할 수 없습니다."
+    ],
+    "zh": [
+      "假设有人用界面设计奖证明评分可靠。",
+      "请索取同一回答的独立评分对比。设计奖无法回答一致性问题。"
+    ],
+    "ja": [
+      "画面デザイン賞が採点の信頼性の根拠として挙がったとします。",
+      "同一回答の独立採点の比較を求めます。賞から一致度は分かりません。"
+    ]
+  },
+  "resources/testimonials": {
+    "en": [
+      "Ask a learner “What did you say on the next call that you would have skipped before?”",
+      "Ask the manager separately. Get permission to quote and keep any differences visible."
+    ],
+    "ko": [
+      "학습자에게 “다음 통화에서 예전 같으면 하지 않았을 말을 들려주세요”라고 묻습니다.",
+      "관리자에게도 별도로 사례를 물으세요. 인용마다 동의를 받고 두 사람이 다르게 기억하는 부분도 남깁니다."
+    ],
+    "zh": [
+      "问学员“下次通话你多说了哪句以前会省略的话？”",
+      "单独向主管取例，取得引用许可，保留差异。"
+    ],
+    "ja": [
+      "「次の電話で以前なら省いた一言は何ですか」と聞きます。",
+      "上司にも別に聞き、引用許可を得て違いも残します。"
+    ]
+  },
+  "resources/news": {
+    "en": [
+      "Compare the three scoring elements in Korean and English on the assessment page.",
+      "Before a multilingual session, check the selected scenario’s spoken languages separately from website translations."
+    ],
+    "ko": [
+      "한국어와 영어로 전환한 뒤 행동평가 예시에서 세 가지 채점 요소가 유지되는지 확인하세요.",
+      "웹페이지 번역과 음성 실습 지원 범위는 다릅니다. 일정 확정 전 시나리오의 지원 언어를 확인하세요."
+    ],
+    "zh": [
+      "切换韩英页面，核对行为评估示例的三个评分要素。",
+      "网页翻译只表明可以阅读。另行核实场景的语音支持。"
+    ],
+    "ja": [
+      "韓国語と英語を切り替え行動評価例の3要素を照合します。",
+      "ページ翻訳と音声演習の対応範囲は別です。日程確定前に確認します。"
+    ]
+  },
+  "resources/case-studies": {
+    "en": [
+      "In this fictional center, night staff missed the retest during shift change. The result mainly reflects daytime staff.",
+      "Offer a session during paid night hours. Compare each shift with its baseline before expanding."
+    ],
+    "ko": [
+      "가상 상담센터의 야간조는 교대 시간과 겹쳐 재실습에 빠졌습니다. 개선 폭은 주간조 위주로 집계됐습니다.",
+      "야간 근무 시간에 보충 기회를 마련하세요. 각 조의 첫 실습과 비교한 뒤 전사 확대 여부를 다시 논의합니다."
+    ],
+    "zh": [
+      "虚构中心夜班因交接错过复练，改善数据主要来自白班。",
+      "在夜班工作时间补练，分别对照各班基线，再讨论推广。"
+    ],
+    "ja": [
+      "架空の窓口では夜勤が交代と重なり再演習を欠席。改善は日勤中心の集計です。",
+      "夜勤の勤務中に補講し各班の初回と比較します。"
+    ]
+  },
+  "resources/webinars": {
+    "en": [
+      "Read “We’ll call soon.” Ask everyone to write down who calls and when, leaving unknowns blank.",
+      "Reveal the blanks. Change “soon” to “by five” and vote again. What remains unclear?"
+    ],
+    "ko": [
+      "“저희가 곧 연락드릴게요”를 읽고 회신 담당자와 시각을 적게 합니다. 들리지 않은 항목은 비웁니다.",
+      "빈칸을 함께 확인하고 ‘곧’을 ‘5시까지’로 바꿔 다시 투표합니다. 여전히 모호한 항목은 무엇인가요?"
+    ],
+    "zh": [
+      "读“我们很快联系您”，请写下回电人和时间，不明确就留空。",
+      "把“很快”换成“五点前”再投票。还有哪里不明确？"
+    ],
+    "ja": [
+      "「後ほどご連絡します」を読み担当と時刻を書き、不明なら空欄にします。",
+      "「後ほど」を「5時までに」に変更。まだ何が曖昧ですか。"
+    ]
+  },
+  "resources/ebooks": {
+    "en": [
+      "Week one tests late delivery. Week two tests a missed installation. Keep callback time as the shared criterion.",
+      "Hide the sample reply in week two. If learners still give a time, check the behavior at work."
+    ],
+    "ko": [
+      "첫 주에는 배송 지연, 둘째 주에는 설치 불이행을 다룹니다. 두 과제에서 회신 시각이라는 기준만 유지합니다.",
+      "둘째 주에는 예시 답변을 가리세요. 그래도 시각을 밝힌다면 실제 업무에서도 같은 행동이 나타나는지 관찰해 보세요."
+    ],
+    "zh": [
+      "首周练延迟发货，次周练安装失约。保持回电时间这一指标。",
+      "次周隐藏示范回答。仍能说清时间，就在岗位进一步观察。"
+    ],
+    "ja": [
+      "初週は配送遅延、翌週は設置遅延。折り返し時刻の基準を固定します。",
+      "翌週は回答例を隠します。それでも時刻を示せれば現場でも確認します。"
+    ]
+  },
+  "resources/one-pagers": {
+    "en": [
+      "Twelve learners practicing twice for 15 minutes need six learner-hours.",
+      "Budget preparation and scoring separately. Check for unprompted behavior in a fresh case before requesting another group."
+    ],
+    "ko": [
+      "한 팀에 실습 두 회를 요청합니다. 12명이 15분씩 두 번 참여하면 학습 시간은 총 6시간입니다.",
+      "준비와 채점 시간은 따로 더합니다. 새 과제에서 힌트 없이 행동이 나오는지 확인한 뒤 다음 기수를 제안합니다."
+    ],
+    "zh": [
+      "12人每次15分钟练两次，共6人时。",
+      "另计准备和评审时间。新场景无提示也能做出目标行为后再申请下一组。"
+    ],
+    "ja": [
+      "12人が15分ずつ2回で延べ6時間です。",
+      "準備と採点を別に加え、別課題でヒントなしに行動が出てから次期を提案します。"
+    ]
+  },
+  "resources/reports": {
+    "en": [
+      "Suppose 16 paired scores gain 6.1 points on average. If the other eight fell three points each, the full-group gain would be about 3.1.",
+      "(16 × 6.1 − 8 × 3) ÷ 24 ≈ 3.1. This sensitivity check uses hypothetical losses. The eight changes are unknown."
+    ],
+    "ko": [
+      "비교 가능한 16명이 평균 6.1점 올랐다고 가정합니다. 나머지 8명이 3점씩 하락했다면 전체 변화는 약 3.1점입니다.",
+      "(16 × 6.1 − 8 × 3) ÷ 24 ≈ 3.1. 누락된 점수가 판단에 미칠 영향을 살펴보는 가정입니다. 8명의 실제 변화는 알 수 없습니다."
+    ],
+    "zh": [
+      "假设16人平均提高6.1分，另8人各降3分，全组平均约提高3.1分。",
+      "(16 × 6.1 − 8 × 3) ÷ 24 ≈ 3.1。这是敏感性分析，8人的实际变化未知。"
+    ],
+    "ja": [
+      "16人が平均6.1点上昇し、残り8人が各3点低下したと仮定すると、全体で約3.1点上昇です。",
+      "(16 × 6.1 − 8 × 3) ÷ 24 ≈ 3.1。欠測の影響を見る仮定で、8人の実際の変化は不明です。"
+    ]
+  },
+  "resources/glossary": {
+    "en": [
+      "“I’ll call tomorrow” is the observation. “Gives a day but no time” is the judgment.",
+      "“Add a time window” is coaching. Keep all three separate so a reviewer can challenge the judgment without changing the record."
+    ],
+    "ko": [
+      "“내일 전화드리겠습니다”는 관찰 기록입니다. “날짜는 있고 시간대는 없다”는 기준에 따른 판정입니다.",
+      "“시간대를 덧붙여 보세요”는 코칭입니다. 세 줄을 구분하면 원문을 그대로 두고 판정을 재검토할 수 있습니다."
+    ],
+    "zh": [
+      "“我明天回电”是原话。“有日期，无时段”是判断。",
+      "“试着补上时段”是辅导。分开记录，复核时才能保留原话。"
+    ],
+    "ja": [
+      "「明日電話します」は観察記録。「日付あり、時間帯なし」は判定です。",
+      "「時間帯を加えましょう」は助言です。分ければ原文を残して再評価できます。"
+    ]
+  },
+  "resources/practice-guide": {
+    "en": [
+      "On Wednesday two reviewers disagree on whether “after lunch” is a deadline.",
+      "On Thursday define a window. On Friday score “between two and three” without seeing old scores."
+    ],
+    "ko": [
+      "수요일, ‘점심 이후’를 두고 한 명은 기한이 있다고, 다른 한 명은 오후 내내 열려 있다고 판단합니다.",
+      "목요일에 인정할 시간 범위를 정하세요. 금요일에는 전날 점수를 가리고 ‘2시에서 3시 사이’를 새로 채점합니다."
+    ],
+    "zh": [
+      "周三，两人对“午饭后”能否算期限意见不一。",
+      "周四定义时间范围，周五隐藏旧分数，重评“两点到三点之间”。"
+    ],
+    "ja": [
+      "水曜に「昼食後」を期限と認めるか意見が割れます。",
+      "木曜に時間幅を定義し、金曜は前の点を伏せ「2時から3時の間」を採点します。"
+    ]
+  },
+  "about": {
+    "en": [
+      "Two managers hear the same call. One writes “confident,” the other “dismissive.” What should the learner repeat?",
+      "Our first question is “Which sentence led you there?” A useful review gives someone a line they can change tomorrow."
+    ],
+    "ko": [
+      "같은 통화를 듣고 두 관리자가 각각 ‘자신감 있음’, ‘무성의함’이라고 적었습니다. 학습자는 무엇을 반복해야 할지 모릅니다.",
+      "RoleplayX가 먼저 묻는 질문은 “어느 문장에서 그렇게 느끼셨나요?”입니다. 다음 통화에서 바꿀 한 문장이 남아야 피드백을 써먹을 수 있습니다."
+    ],
+    "zh": [
+      "同一通电话，一位经理写“自信”，另一位写“敷衍”。学员无所适从。",
+      "我们先问“哪句话让你这样判断？”反馈应让人知道下次能改哪一句。"
+    ],
+    "ja": [
+      "同じ電話に「自信がある」と「そっけない」。何を続けるべきでしょう。",
+      "「どの言葉でそう感じましたか」と聞きます。次に変える一言が残る講評を目指します。"
+    ]
+  },
+  "careers": {
+    "en": [
+      "A producer needs Friday for a media booking. An engineer needs Monday to finish testing.",
+      "Write both parts and switch roles. If speaking last always wins, revise the constraints. This is a self-guided exercise."
+    ],
+    "ko": [
+      "제작자는 광고 일정을 지키려 금요일을, 엔지니어는 검증을 마치려 월요일을 원합니다.",
+      "양쪽 대사를 쓴 뒤 역할을 바꿔보세요. 나중에 말한 사람이 늘 이긴다면 조건을 다시 설계하세요. 자율 연습용 과제입니다."
+    ],
+    "zh": [
+      "制片人要赶周五广告，工程师要等周一完成测试。",
+      "写完互换角色。若后发言者总能赢，请修改限制条件。此为自练。"
+    ],
+    "ja": [
+      "広告枠を守りたい制作側は金曜、テストを終えたい技術側は月曜を希望。",
+      "役を交代し常に後手が勝つなら条件を見直します。自主練習です。"
+    ]
+  },
+  "partners": {
+    "en": [
+      "A trainer wants to replay a mistake at another client’s workshop. Permission covers this group only.",
+      "Use a fictional substitute until reuse is authorized. Agree who owns the rewrite and who sees individual notes."
+    ],
+    "ko": [
+      "강사가 다음 고객사 워크숍에서 참여자의 실수를 다시 보여주고 싶어 합니다. 기존 합의는 이번 그룹에만 해당합니다.",
+      "재사용 허가 전에는 가상 사례로 바꾸세요. 각색본의 권리와 개인별 메모 열람 범위도 정합니다."
+    ],
+    "zh": [
+      "讲师想在另一客户的课上重放一次失误，原约定仅限本组。",
+      "获准前用虚构案例，明确改编权属和记录查看范围。"
+    ],
+    "ja": [
+      "別の顧客に失敗例を再生したいものの合意は今回の班に限定。",
+      "許可までは架空例を使い改作の権利とメモの閲覧範囲を決めます。"
+    ]
+  },
+  "why-roleplayx": {
+    "en": [
+      "Compare “I’ll call by three” with “Expect my call no later than three.” Then remove the time.",
+      "Equivalent wording should keep its credit. A missing deadline should change it. Ask each vendor for all three reasons."
+    ],
+    "ko": [
+      "“제가 3시까지 전화할게요”와 “늦어도 3시에는 제가 전화드리죠”를 비교한 뒤 시각을 아예 지워 보세요.",
+      "뜻이 같은 두 답변에는 같은 점수를 주고 기한 누락은 찾아내는지 봅니다. 각 업체에 세 판단의 근거를 요청하세요."
+    ],
+    "zh": [
+      "比较“我三点前回电”和“最迟三点我会打给您”，再删除时间。",
+      "同义表达应得同分，缺失期限应被识别。请各家展示三次判断的依据。"
+    ],
+    "ja": [
+      "「3時までに私が電話します」「遅くとも3時には私からお電話します」を比べ、次に時刻を消します。",
+      "同義なら同点か、期限の欠落に気づくか。各社に3件の理由を求めます。"
+    ]
+  },
+  "technical-requirements": {
+    "en": [
+      "The example plays, but the headset mic is muted. Playback alone misses the problem.",
+      "Speak a test sentence, check input and reconnect the headset. Record device and browser versions if it fails."
+    ],
+    "ko": [
+      "예시 음성은 들리지만 헤드셋 마이크는 음소거 상태입니다. 재생 확인만 하면 놓치는 문제입니다.",
+      "테스트 문장을 말하고 입력을 확인한 뒤 헤드셋을 다시 연결하세요. 실패하면 브라우저와 기기 버전을 기록합니다."
+    ],
+    "zh": [
+      "示例声音正常，耳麦却静音。只测播放会漏检。",
+      "用测试语句检查输入后重连耳麦。失败时记录浏览器和设备版本。"
+    ],
+    "ja": [
+      "音声は再生できますがマイクはミュート。再生確認だけでは見逃します。",
+      "テスト文で入力を確認し再接続します。失敗時はブラウザーと端末の版を記録します。"
+    ]
+  },
+  "trust-security": {
+    "en": [
+      "A training lead needs trends. A coach needs an excerpt. Neither request justifies full recordings on its own.",
+      "Request a demonstration with two test accounts. Check what each can open and ask for the deletion procedure in writing."
+    ],
+    "ko": [
+      "교육 책임자는 집단 추이를, 코치는 발언 일부를 원합니다. 두 요청 모두 전체 녹음을 공유할 근거로는 부족합니다.",
+      "파일럿 전에 테스트 계정 두 개로 열람 범위를 시연해 달라고 요청하세요. 삭제 절차도 문서로 확인합니다."
+    ],
+    "zh": [
+      "培训主管要群体趋势，教练要片段。两者都不足以说明需要完整录音。",
+      "要求用两个测试账户展示访问范围，书面确认删除流程。"
+    ],
+    "ja": [
+      "研修責任者は集団の傾向、コーチは発言の一部を必要としています。全録音の共有は不要です。",
+      "2アカウントで閲覧範囲の実演を求め、削除手順を文書で確認します。"
+    ]
+  },
+  "pricing": {
+    "en": [
+      "If ten managers save 30 minutes each at $60 per hour, one round frees $300 of staff time.",
+      "Deduct preparation and review before comparing with a quote. Recovered time becomes cash savings only if spending falls."
+    ],
+    "ko": [
+      "관리자 10명이 회당 30분을 아끼고 시간당 비용이 60달러라면 확보되는 시간 가치는 회당 300달러입니다.",
+      "준비와 검토 시간을 뺀 뒤 견적과 비교하세요. 실제 지출이 줄어야 현금 절감으로 볼 수 있습니다."
+    ],
+    "zh": [
+      "十位主管每轮各省半小时，每小时60美元，释放的时间价值为300美元。",
+      "扣除准备和评审时间再比较报价。支出下降才算现金节省。"
+    ],
+    "ja": [
+      "管理者10人が各30分を確保し時給換算60ドルなら1回300ドル相当です。",
+      "準備と確認の時間を引いて見積もりと比べます。実際の支出減だけが現金の節約です。"
+    ]
+  },
+  "contact": {
+    "en": [
+      "Twelve new reps have renewal calls in three weeks. They discount before asking about switching costs.",
+      "Ask to see two responses to one objection and how each is reviewed. A fictional deal is enough."
+    ],
+    "ko": [
+      "신입 영업사원 12명이 3주 뒤 갱신 통화를 앞두고 있습니다. 전환 비용을 묻기 전에 할인을 제안합니다.",
+      "같은 반론에 두 번 대응하고 각각 어떻게 평가하는지 보여 달라고 요청하세요. 가상의 거래만으로도 충분합니다."
+    ],
+    "zh": [
+      "12名新人三周后要谈续约，常在问清转换成本前就打折。",
+      "请演示同一异议的两种回应及评价。使用虚构交易即可。"
+    ],
+    "ja": [
+      "営業新人12人が3週間後に更新交渉を控え、移行費を聞く前に値引きします。",
+      "同じ異議への二つの応答と評価を依頼します。架空の取引で十分です。"
+    ]
+  },
+  "faq": {
+    "en": [
+      "Does a strong practice score prove readiness? A familiar case may reward a memorized script.",
+      "Change the buyer and objection. Ask a supervisor to observe the same behavior at work. Record the judgments separately."
+    ],
+    "ko": [
+      "연습 점수가 높으면 고객을 맡겨도 될까요? 익숙한 한 장면에서는 대본을 외웠을 가능성이 남습니다.",
+      "구매자와 반론을 바꿔 보고 현장에서는 관리자가 같은 행동을 관찰하게 하세요. 두 판단을 따로 기록합니다."
+    ],
+    "zh": [
+      "练习高分就能接待客户吗？熟悉的场景可能只反映记住了台词。",
+      "更换买家和异议，再由主管观察岗位表现，分开记录。"
+    ],
+    "ja": [
+      "高得点なら顧客対応を任せられますか。慣れた場面では暗記の可能性も残ります。",
+      "買い手と異議を変え、職場では上司が同じ行動を観察し別々に記録します。"
+    ]
+  },
+  "home": {
+    "en": [
+      "“You’re right. I changed the deadline. Which part of the review did we lose?”",
+      "The manager acknowledged a decision and asked about impact. Who will protect the next review date?"
+    ],
+    "ko": [
+      "“맞아요. 제가 마감을 바꿨죠. 그때 어떤 검토를 못 했나요?”",
+      "팀장이 자기 결정을 인정하고 영향을 물었습니다. 이제 한 가지가 남았습니다. 다음 검토 일정을 지킬 책임은 누가 맡을까요?"
+    ],
+    "zh": [
+      "“没错，是我改了期限。当时哪项检查没能做？”",
+      "主管承认自己的决定并询问了影响。谁负责守住下次评审日期？"
+    ],
+    "ja": [
+      "「確かに私が期限を変えました。その時どの確認ができませんでしたか」",
+      "上司は自分の判断を認め影響を聞きました。次の確認日を守る責任は誰が持つでしょうか。"
+    ]
+  }
+}

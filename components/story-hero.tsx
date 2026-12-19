@@ -1,3 +1,4 @@
+import {FieldNote} from '@/components/field-note';
 import openings from '@/messages/openings.json';
 import {prefix,type Locale} from '@/lib/locales';
 import styles from './story-hero.module.css';
@@ -27,10 +28,10 @@ export function PageHero({route,label,title,copy,lang='en'}:{
 
 export function HomeStory({lang='en'}:{lang?:Locale}){
  const [line,body]=openings.home[lang];
- return <section className={styles.feature} data-opening="home">
+ return <><section className={styles.feature} data-opening="home">
    <div className="wrap">
     <div><span>{labels[lang][0]}</span><h2>{line}</h2><p>{body}</p></div>
     <a href={prefix(lang)+'/solutions/leadership-development/'}>{labels[lang][2]} →</a>
    </div>
- </section>
+ </section><FieldNote route="home" lang={lang}/></>
 }
