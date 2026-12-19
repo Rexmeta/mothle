@@ -8,7 +8,7 @@ import {TrackedLink} from './integrations';
 import {NavEntry, SiteNavigation} from './site-navigation';
 
 export function Logo({base=''}:{base?:string}={}) {
-  return <Link href={base+'/'} className="logo" aria-label="RoleplayX home"><span className="brandmark"><AudioLines size={22} strokeWidth={2.4}/></span><span>Roleplay<span className="logo-x">X</span></span></Link>;
+  return <Link href={base+'/'} className="logo" aria-label="Mothle home · More than learning"><span className="brandmark"><AudioLines size={22} strokeWidth={2.4}/></span><span className="mothle-name">Mothle<small>More than learning</small></span></Link>;
 }
 
 async function navigationLabels() {
@@ -17,7 +17,7 @@ async function navigationLabels() {
     platform:t('platform'), solutions:t('solutions'), experiences:t('experiences'),
     resources:t('resources'), company:t('company'),
   });
-  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:appLink(process.env.ROLEPLAYX_LOGIN_PATH)}};
+  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:process.env.SITES_INBOX==='1'?'/api/launch/?action=login&lang=en':appLink(process.env.ROLEPLAYX_LOGIN_PATH)}};
 }
 
 export async function Header() {
@@ -43,7 +43,7 @@ export async function Footer() {
   const signup = appLink(process.env.ROLEPLAYX_SIGNUP_PATH);
   return <footer className="footer">
     <div className="wrap">
-      <div className="footer-brand"><div><Logo/><p>AI roleplay for conversations that shape how people work.</p></div>
+      <div className="footer-brand"><div><Logo/><p>RoleplayX · AI roleplay for conversations that shape how people work.</p></div>
         <div className="footer-account">
           <NavEntry item={account} comingSoon={comingSoon}/>
           {signup && <Link className="nav-entry" href={signup}>Sign up</Link>}
@@ -59,7 +59,7 @@ export async function Footer() {
           {group.featured && <NavEntry item={group.featured} comingSoon={comingSoon}/>}
         </section>)}
       </nav>
-      <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} RoleplayX</span>
+      <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} Mothle</span>
         <nav aria-label="Legal and technical information">{legalLinks.map(item => <NavEntry key={item.label} item={item} comingSoon={comingSoon}/>)}</nav>
       </div>
     </div>

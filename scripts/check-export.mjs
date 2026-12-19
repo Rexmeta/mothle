@@ -16,6 +16,10 @@ for(const path of documents) {
   for(const [,target] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
     const {pathname,origin}=new URL(target.replaceAll('&amp;','&'),base);
     if(origin!==base)continue;
+    if(pathname==='/api/launch/'&&process.env.SITES_INBOX==='1'){
+      assert(/^\/api\/launch\/\?action=login(?:&amp;|&)lang=(ko|ja|en|zh)$/.test(target));
+      continue;
+    }
     const buildPath=join(output,decodeURIComponent(pathname));
     assert(existsSync(buildPath.endsWith('/')?join(buildPath,'index.html'):buildPath),path+' points at missing '+pathname);
   }

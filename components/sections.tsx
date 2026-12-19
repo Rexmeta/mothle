@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {BadgeCheck,BookOpen,ChartNoAxesCombined,Handshake,Headphones,MessageSquareText,ShieldCheck,Target,UsersRound} from 'lucide-react';
-import {plans,pilotsVerified} from '@/lib/config';
+import {PilotGrid} from './pilot-grid';
 import {solutions} from '@/lib/content';
 import {TrackedLink} from './integrations';
 
@@ -18,13 +18,7 @@ export function SolutionCards() {
 }
 
 export function Pricing() {
-  const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-  return <><div className="price-grid">{plans.map(plan=><article key={plan.id} className={'price-card '+(plan.id==='business'?'price-featured':'')}>
-    <h3>{plan.name}</h3><p>{plan.description}</p>
-    <div className="price"><strong>{money.format(plan.price)}</strong><span>USD</span></div>
-    <p className="price-disclosure">{pilotsVerified ? plan.entitlement : 'Proposed pilot price. Scope and usage confirmed before purchase.'}</p>
-    <TrackedLink href={pilotsVerified && plan.checkout ? plan.checkout : '/contact/?interest=pilot&plan='+plan.id} eventId={'pilot-'+plan.id} variant={plan.id==='business'?'primary':'ink'}>{pilotsVerified && plan.checkout?'Start pilot':'Discuss this pilot'}</TrackedLink>
-  </article>)}</div></>;
+  return <PilotGrid/>;
 }
 
 export function Trust() {

@@ -9,7 +9,7 @@ export function httpsUrl(input?: string) {
 }
 
 export const appBase = httpsUrl(process.env.ROLEPLAYX_APP_URL);
-export const siteUrl = (httpsUrl(process.env.SITE_URL) || new URL('https://roleplayx.ai')).origin;
+export const siteUrl = (httpsUrl(process.env.SITE_URL) || new URL('https://mothle.com')).origin;
 export const indexing = process.env.SITE_INDEXABLE === '1';
 
 export function appLink(path?: string) {
@@ -19,7 +19,7 @@ export function appLink(path?: string) {
 
 export const bookingUrl = httpsUrl(process.env.ROLEPLAYX_BOOKING_URL)?.href;
 export const leadEndpoint = process.env.SITES_STATIC === '1'
-  ? httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href
+  ? (process.env.SITES_INBOX==='1' ? '/api/lead/' : httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href)
   : (httpsUrl(process.env.ROLEPLAYX_LEAD_ENDPOINT)?.href || (httpsUrl(process.env.CRM_WEBHOOK_URL) ? '/api/lead/' : undefined));
 
 export const leadIntents = ['demo','pilot','partner','custom','contact'] as const;
@@ -35,10 +35,5 @@ export const plans = [
   return {
     ...plan,
     price: Number.isFinite(price) && price > 0 ? price : plan.defaultPrice,
-    entitlement: process.env['PILOT_'+key+'_ENTITLEMENT'],
-    checkout: process.env.PILOTS_VERIFIED === '1' && process.env['PILOT_'+key+'_ENTITLEMENT']
-      ? appLink(process.env['PILOT_'+key+'_CHECKOUT_PATH']) : undefined,
   };
 });
-
-export const pilotsVerified = process.env.PILOTS_VERIFIED === '1' && plans.every(plan => Boolean(plan.entitlement));

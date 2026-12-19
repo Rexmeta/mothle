@@ -6,6 +6,7 @@ import {useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode} 
 import type {NavGroup, NavItem} from '@/lib/navigation';
 
 export function NavEntry({item, comingSoon}: {item:NavItem; comingSoon:string}) {
+  if(item.href?.startsWith('/api/launch/'))return <a className="nav-entry" href={item.href}>{item.label}</a>;
   return item.href
     ? <Link className="nav-entry" prefetch={false} href={item.href}>{item.label}{item.status && <span className="nav-status">{item.status}</span>}</Link>
     : <span className="nav-entry nav-disabled" role="link" aria-disabled="true">{item.label}<span className="nav-status">{comingSoon}</span></span>;

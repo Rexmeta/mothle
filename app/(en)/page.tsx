@@ -1,3 +1,4 @@
+import {HomeStory} from '@/components/story-hero';
 import Link from 'next/link';
 import {getTranslations} from 'next-intl/server';
 import {AudioLines,BookOpen,Check,ClipboardCheck,Headphones,Play,ShieldCheck,Target,UsersRound} from 'lucide-react';
@@ -19,7 +20,7 @@ export default async function Home() {
   const featured = published.length ? published.slice(0,3) : [exampleExperiences[1],exampleExperiences[0],exampleExperiences[3]];
   return <>
     <Visit kind="landing_visit"/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData({'@type':'Organization',name:'RoleplayX',url:siteUrl})}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData({'@type':'Organization',name:'Mothle',slogan:'More than learning',brand:{'@type':'Brand',name:'RoleplayX'},url:siteUrl})}}/>
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
@@ -36,6 +37,7 @@ export default async function Home() {
       </div>
     </section>
     <div className="audience-strip"><div className="wrap audience-inner"><span>BUILT FOR TEAMS IN</span><Link href="/solutions/leadership-development/"><UsersRound size={19}/>Leadership</Link><Link href="/solutions/sales-enablement/"><Target size={19}/>Sales</Link><Link href="/solutions/customer-service/"><Headphones size={19}/>Customer Service</Link><Link href="/solutions/talent-development/"><BookOpen size={19}/>Learning & Development</Link></div></div>
+    <HomeStory/>
     <section className="section"><div className="wrap">
       <div className="heading-row"><SectionHeading label="PRACTICE SCENARIOS" title="Step into the conversation." description="Rehearse real workplace situations, from difficult feedback to your next sales call."/><TrackedLink href="/experiences/" eventId="browse-scenarios" variant="ink">Browse all scenarios</TrackedLink></div>
       <div className="card-grid">{featured.map(item=><ExperienceCard item={item} key={item.slug}/>)}</div>

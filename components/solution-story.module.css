@@ -28,3 +28,4 @@
 .story nav{padding-top:12px}
 .story :is(h2,h3,li,p){word-break:keep-all;overflow-wrap:anywhere}
 :global(html:lang(zh)) .story :is(h2,h3,li,p),:global(html:lang(ja)) .story :is(h2,h3,li,p){word-break:normal}
+.instructions{font-size:1.12rem;line-height:1.7}

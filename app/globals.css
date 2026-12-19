@@ -413,3 +413,30 @@ html:not(:lang(en)) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)
 html:not(:lang(en)) .hero-demo .rx-options h3{color:var(--ink)}
 html:not(:lang(en)) .price-card h2{font-size:2rem}
 @media(max-width:680px){html:not(:lang(en)) .hero h1{font-size:clamp(2rem,8vw,3rem)}}
+.inquiry-note{font-size:.9rem;line-height:1.55;margin-top:16px;color:#43556c}
+.form-panel .consent{line-height:1.5}
+.form-panel select,.form-panel textarea,.form-panel input:not([type=checkbox]){min-width:0;width:100%;font-size:1rem}
+.form-panel textarea{resize:vertical}
+.meeting-pref{display:grid;gap:8px;margin:20px 0 12px;background:#f1f6ff;border-radius:12px;padding:16px;min-width:0}
+.meeting-pref label{font-weight:650;font-size:.95rem}
+.meeting-pref small{color:#364f72;font-size:.875rem;line-height:1.5}
+.meeting-pref p{color:#9c2c19;font-size:.94rem}
+.meeting-pref input{background:#fff;max-width:100%;box-sizing:border-box}
+.mothle-name{display:grid;line-height:1.02;letter-spacing:-.045em;font-size:1.42rem}
+.mothle-name small{margin-top:4px;font:600 10px/1.1 var(--heading);letter-spacing:.015em;color:#aecbff;white-space:nowrap}
+@media(max-width:500px){.mothle-name{font-size:1.16rem}.mothle-name small{font-size:8px}}
+.practice-dir{padding-block:52px 16px;color:#132643}
+.practice-dir h2{font-size:clamp(1.75rem,3vw,2.6rem)}
+.practice-tools,.practice-grid article>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.practice-tools{margin:22px 0}
+.practice-tools :is(input,button){border:1px solid #c9d5e5;border-radius:9px;padding:11px 15px;min-height:44px}
+.practice-tools input{flex:1 1 240px;min-width:0}
+.practice-tools button[aria-pressed=true]{background:#123978;color:white}
+.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px}
+.practice-grid article{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid #d6e1f2;border-radius:14px;overflow-wrap:anywhere}
+.practice-grid small,.practice-grid article>div>a:first-child{color:#154fc4;font-weight:700}
+.practice-grid h3{font-size:1.28rem}
+.practice-grid p{color:#405371;line-height:1.55}
+.practice-grid article>div{justify-content:space-between;margin-top:auto;padding-top:12px}
+.practice-grid .button-outline{color:#123978;border:1px solid #bacdea}
+.practice-grid .button-outline:hover{color:white;background:#123978}

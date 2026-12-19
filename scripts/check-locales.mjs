@@ -8,7 +8,7 @@ for(const lang of ['en','ko','ja','zh']){
  const html=readFileSync('out/'+pre+path,'utf8');
  assert(html.includes('<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"'),pre+path);
  for(const tag of ['ko','zh-Hans','ja','en','x-default'])assert(html.toLowerCase().includes('hreflang="'+tag.toLowerCase()+'"'),path);
- if(pre)for(const [,dest] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g))assert(dest.startsWith('/'+pre),path+' '+dest)
+ if(pre)for(const [,dest] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g))assert(dest.startsWith('/'+pre)||dest==='/api/launch/?action=login&amp;lang='+lang,path+' '+dest)
  assert(!/triggerHints|npcBehavior|evaluationPrompt|personaRef|negotiationBounds/.test(html));
  }
  for(const b of briefs){
@@ -43,3 +43,47 @@ for(const lang of ['en','ko','zh','ja']){
  }
 }
 console.log('Verified 56 ordered solution stories, links, disclosures and illustrative counts.');
+
+const openings=JSON.parse(readFileSync('messages/openings.json','utf8'));
+for(const lang of ['en','ko','zh','ja']){
+ const seen=new Set();
+ for(const [route,story] of Object.entries(openings)){
+  const path=(lang==='en'?'':lang+'/')+(route==='home'?'':route+'/')+'index.html';
+  const html=readFileSync('out/'+path,'utf8').split('<script>self.__next_f')[0];
+  if(!html.includes('data-opening=')&&route.startsWith('experiences/')&&process.env.ROLEPLAYX_CATALOG_URL)continue;
+  assert.equal(html.split('data-opening="'+route+'"').length,2,path);
+  assert.equal(story[lang].length,2,path);
+  for(const line of story[lang]){
+   assert(line.trim()&&!seen.has(line)&&html.includes(line),path+' opening text');
+   seen.add(line);
+  }
+ }
+}
+console.log('Verified localized openings for '+Object.keys(openings).length+' routes.');
+
+const notes=JSON.parse(readFileSync('messages/field-notes.json','utf8'));
+assert.deepEqual(Object.keys(notes).sort(),Object.keys(openings).sort());
+for(const lang of ['en','ko','zh','ja']){
+ const unique=new Set();
+ for(const [route,note] of Object.entries(notes)){
+  const path=(lang==='en'?'':lang+'/')+(route==='home'?'':route+'/')+'index.html';
+  const html=readFileSync('out/'+path,'utf8').split('<script>self.__next_f')[0];
+  if(!html.includes('data-opening=')&&route.startsWith('experiences/')&&process.env.ROLEPLAYX_CATALOG_URL){
+   assert(!html.includes('data-note='),path);
+   continue;
+  }
+  assert.equal(html.split('data-note="'+route+'"').length,2,path);
+  const brief=briefs.find(b=>b.route===route);
+  assert.equal(note[lang].length,brief?3:2,path);
+  for(const line of note[lang]){
+   const encoded=line.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
+   assert(line.trim()&&!unique.has(line)&&html.includes(encoded),path+' note '+line);
+   unique.add(line);
+  }
+  if(brief){
+   const middle=html.split('id="'+brief.key+'-1"')[1].split('id="'+brief.key+'-2"')[0];
+   assert(middle.includes('<details')&&middle.includes('<summary'),path);
+  }
+ }
+}
+console.log('Checked 236 field notes and 56 evidence disclosures.');
