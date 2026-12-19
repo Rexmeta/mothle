@@ -128,7 +128,7 @@ test('strip extra upstream fields, reject repeated rows and malformed languages'
  const valid={key:'demo',languages:['ko','ja'],scenarioId:'abc',versionId:'xyz'};
  const read=cases=>readCatalog(setup,['demo'],async(url,init)=>{
   assert.equal(url,'https://app.example.org/api/scenarios/solution-catalog');
-  assert.equal(init.redirect,'error');assert.equal(init.credentials,'omit');
+  assert.equal(init.redirect,'manual');assert.equal(init.headers.Cookie,undefined);assert.equal(init.headers.Authorization,undefined);
   return Response.json({cases});
  });
  assert.deepEqual((await read([{...valid,hidden:'private'},{...valid,key:'unknown'}])).cases,[valid]);

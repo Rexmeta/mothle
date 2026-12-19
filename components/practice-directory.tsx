@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import cases from '@/messages/cases.json';
 import {prefix,type Locale} from '@/lib/locales';
+import {resolveCatalog} from '@/lib/public-catalog';
 import {approvedLaunch} from '@/lib/launch';
 import {TrackedLink} from './integrations';
 
@@ -22,15 +23,15 @@ export function PracticeDirectory({lang='en',live}:{lang?:Locale;live:boolean}){
    current?.abort();setLinks({});
    if(document.hidden)return;
    const controller=new AbortController();current=controller;
-   const timer=setTimeout(()=>controller.abort(),6500);
+   const timer=setTimeout(()=>controller.abort(),18500);
    try{
     const r=await fetch('/api/availability/',{redirect:'error',cache:'no-store',signal:controller.signal});
     if(!r.ok)return;
-    const data=await r.json();
+    const data=await resolveCatalog(await r.json(),controller.signal,true);
     if(!data?.page)return;
     const next:Record<string,string>={};
     for(const {key} of cases){
-     const url=approvedLaunch(data.page,data,key,lang,true);
+     const url=approvedLaunch(data.page,data,key,lang,!data.direct);
      if(url)next[key]=url;
     }
     if(!controller.signal.aborted)setLinks(next);

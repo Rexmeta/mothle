@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState,type ReactNode} from 'react';
+import {resolveCatalog} from '@/lib/public-catalog';
 import {approvedLaunch} from '@/lib/launch';
 import type {Locale} from '@/lib/locales';
 import {TrackedLink} from './integrations';
@@ -17,16 +18,16 @@ export function LiveSolution({page,live,caseKey,lang,label,children}:{
    if((!page&&!live)||document.hidden)return;
    controller=new AbortController();
    const pending=controller;
-   const timeout=setTimeout(()=>pending.abort(),5000);
+   const timeout=setTimeout(()=>pending.abort(),18500);
    try{
     const response=await fetch(live?'/api/availability/':new URL('/api/scenarios/solution-catalog',page),{
      credentials:live?'same-origin':'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:pending.signal
     });
     if(!response.ok)return;
-    const data=await response.json();
+    const data=await resolveCatalog(await response.json(),pending.signal,live);
     const home=live?data?.page:page;
     if(typeof home!=='string')return;
-    const target=approvedLaunch(home,data,caseKey,lang,live);
+    const target=approvedLaunch(home,data,caseKey,lang,live&&!data.direct);
     if(!pending.signal.aborted)setHref(target);
    }catch{/* Keep the inquiry available. */}
    finally{clearTimeout(timeout)}

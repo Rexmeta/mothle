@@ -43,7 +43,7 @@ export async function ownerInbox(request,env,readiness){
   const {catalog,pilots,briefs}=await readiness();
   const languages={ko:'한국어',en:'영어',zh:'중국어',ja:'일본어'};
   const reasons={unconfigured:'운영 앱 주소 미설정 또는 형식 오류',unreachable:'연결 실패 · 운영 주소, TLS, 리디렉션 및 외부 통신 허용 여부 확인',
- timeout:'시간 초과 · 카탈로그 응답 시간 확인 (4.5초)',
+ timeout:'시간 초과 · 카탈로그 응답 시간 확인 (9초)',
  restricted:'접근 제한 · 공개 카탈로그 경로의 인증 및 방화벽 설정 확인',
  missing:'경로 없음 · 운영 앱에 /api/scenarios/solution-catalog 배포 확인',
  limited:'요청 제한 · 잠시 뒤 다시 확인',
