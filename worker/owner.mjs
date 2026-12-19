@@ -42,7 +42,13 @@ export async function ownerInbox(request,env,readiness){
   if(!readiness)return output(503,'연동 정보를 읽을 수 없습니다.');
   const {catalog,pilots,briefs}=await readiness();
   const languages={ko:'한국어',en:'영어',zh:'중국어',ja:'일본어'};
-  const reasons={unconfigured:'운영 앱 주소 미설정 또는 형식 오류',unreachable:'운영 앱 응답 없음',invalid:'응답 형식 오류',empty:'승인된 실습 없음',ok:'공개 승인 목록 수신 완료'};
+  const reasons={unconfigured:'운영 앱 주소 미설정 또는 형식 오류',unreachable:'연결 실패 · 운영 주소, TLS, 리디렉션 및 외부 통신 허용 여부 확인',
+ timeout:'시간 초과 · 카탈로그 응답 시간 확인 (4.5초)',
+ restricted:'접근 제한 · 공개 카탈로그 경로의 인증 및 방화벽 설정 확인',
+ missing:'경로 없음 · 운영 앱에 /api/scenarios/solution-catalog 배포 확인',
+ limited:'요청 제한 · 잠시 뒤 다시 확인',
+ upstream:'운영 서버 오류 · 앱 로그와 DB 연결 확인',
+ http_error:'카탈로그 요청 실패 · 앱의 HTTP 응답 확인',invalid:'응답 형식 오류',empty:'승인된 실습 없음',ok:'공개 승인 목록 수신 완료'};
   const table=(rows,link)=>`<div style="overflow:auto"><table style="width:100%;background:white;border-spacing:12px;text-align:left;white-space:nowrap"><thead><tr><th>항목</th>${Object.values(languages).map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${escapeText(r.title)}</th>${Object.keys(languages).map(lang=>`<td>${link(r,lang)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const cell=(ready,path,lang)=>`<a href="/${lang==='en'?'':lang+'/'}${escapeText(path)}/">${ready?'연결 설정됨':'문의만 가능'}</a>`;
   const count=catalog.cases.reduce((sum,c)=>sum+c.languages.length,0);

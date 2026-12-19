@@ -48,3 +48,12 @@ for(const path of ['/api/availability/','/api/availability/?offers=ko']){
  assert.equal(res.status,200);
  assert.deepEqual(await res.json(),path.includes('?')?{offers:[]}:{page:null,cases:[]});
 }
+const current={ROLEPLAYX_APP_URL:'https://augur.kr'};
+const login=await worker.fetch(new Request('https://mothle.com/api/launch/?action=login&lang=ko'),current);
+assert.equal(login.status,302);
+assert.equal(login.headers.get('Location'),'https://augur.kr/auth?lang=ko');
+for(const locale of ['','ko/','ja/','zh/']){
+ const html=readFileSync('out/'+locale+'experiences/index.html','utf8');
+ assert(html.includes('More than learning')&&html.includes('practice-dir'));
+ assert(html.includes('href="'+(process.env.SITE_URL||'https://mothle.com').replace(/\/$/,'')+'/'+locale+'experiences/"'));
+}

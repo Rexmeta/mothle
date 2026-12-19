@@ -166,3 +166,12 @@ test('Login accepts only a configured app origin',async()=>{
  assert.equal(await handoff({ROLEPLAYX_APP_URL:'https://augur.kr'},[],q),'https://augur.kr/auth?lang=ko');
  assert.equal(await handoff({},[],q),'/ko/contact/');
 });
+
+test('catalog diagnostics distinguish deployment failures without forwarding upstream content',async()=>{
+ for(const [code,reason] of [[401,'restricted'],[403,'restricted'],[404,'missing'],[429,'limited'],[503,'upstream'],[400,'http_error']]){
+  const result=await readCatalog(setup,['demo'],async()=>new Response('sensitive details',{status:code}));
+  assert.deepEqual(result,{cases:[],reason});
+ }
+ const timeout=await readCatalog(setup,['demo'],async()=>{throw new DOMException('timeout','TimeoutError')});
+ assert.equal(timeout.reason,'timeout');
+});
