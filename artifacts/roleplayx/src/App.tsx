@@ -7,7 +7,43 @@ import Home from '@/pages/Home';
 import ContentPage from '@/pages/ContentPage';
 import {applyMetadata} from '@/lib/seo';
 
+// 'instant' overrides the smooth scrolling set on <html>.
+function scrollToHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  target?.scrollIntoView({behavior:'instant'});
+  return Boolean(target);
+}
+
+// Back/forward is left to the browser's own scroll restoration.
+function useScrollPosition() {
+  useEffect(() => {
+    let frame = 0;
+    // wouter emits pushState before React renders the new page, so wait a frame.
+    const onNavigate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!scrollToHash()) window.scrollTo({top:0,left:0,behavior:'instant'});
+      });
+    };
+    window.addEventListener('pushState',onNavigate);
+    // The browser looks for a #section before React has rendered it.
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const direct = location.hash !== '' && entry?.type === 'navigate';
+    if (direct) {
+      scrollToHash();
+      // Images and fonts above the section can still move it until load.
+      if (document.readyState !== 'complete') window.addEventListener('load',scrollToHash,{once:true});
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pushState',onNavigate);
+      window.removeEventListener('load',scrollToHash);
+    };
+  }, []);
+}
+
 function RoutedApp() {
+  useScrollPosition();
   const [location] = useLocation();
   const path = location.replace(/\/+$/, '') || '/';
   const localized = path.match(/^\/(ja|ko|zh)(?:\/(.*))?$/);
