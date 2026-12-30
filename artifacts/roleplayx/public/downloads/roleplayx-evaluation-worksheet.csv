@@ -1,0 +1,25 @@
+example_learner_id,eligible,followup_completed,baseline_score,followup_score,scenario_comparable,rubric_version,reviewer_difference_points,missing_reason
+synthetic-01,yes,yes,54,64,yes,example-v1,2,
+synthetic-02,yes,yes,63,66,yes,example-v1,4,
+synthetic-03,yes,yes,57,67,yes,example-v1,3,
+synthetic-04,yes,yes,70,76,yes,example-v1,1,
+synthetic-05,yes,yes,65,62,yes,example-v1,2,
+synthetic-06,yes,yes,58,72,yes,example-v1,5,
+synthetic-07,yes,yes,64,70,yes,example-v1,,
+synthetic-08,yes,yes,68,72,yes,example-v1,,
+synthetic-09,yes,yes,55,66,yes,example-v1,,
+synthetic-10,yes,yes,70,74,yes,example-v1,,
+synthetic-11,yes,yes,60,65,yes,example-v1,,
+synthetic-12,yes,yes,59,68,yes,example-v1,,
+synthetic-13,yes,yes,61,61,yes,example-v1,,
+synthetic-14,yes,yes,72,75,yes,example-v1,,
+synthetic-15,yes,yes,62,70,yes,example-v1,,
+synthetic-16,yes,yes,69,77,yes,example-v1,,
+synthetic-17,yes,yes,68,73,no,example-v1,,different scenario version
+synthetic-18,yes,yes,72,77,no,example-v1,,different scenario version
+synthetic-19,yes,yes,60,64,no,example-v1,,different scenario version
+synthetic-20,yes,yes,,68,no,example-v1,,missing baseline
+synthetic-21,yes,no,66,,no,example-v1,,missing follow-up
+synthetic-22,yes,no,69,,no,example-v1,,missing follow-up
+synthetic-23,yes,no,57,,no,example-v1,,missing follow-up
+synthetic-24,yes,no,63,,no,example-v1,,missing follow-up
