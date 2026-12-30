@@ -27,18 +27,6 @@ export const legalLinks = [
 
 export function getNavigation(labels: Record<string, string>): NavGroup[] {
   return [
-    {id:'experiences', label:labels.experiences, sections:[
-      {heading:'Roleplay Catalog', items:[
-        link('Browse Roleplays', '/experiences/'),
-        link('Manager coaching', '/solutions/leadership-development/'),
-        link('Sales negotiation', '/solutions/sales-enablement/'),
-        link('Customer recovery', '/solutions/customer-service/'),
-        link('Leadership Challenges', '/experiences/leadership/'),
-        link('Sales Challenges', '/experiences/sales/'),
-        link('Career Challenges', '/experiences/career/'),
-        link('Build Your Own', appLink(clientEnv('ROLEPLAYX_CUSTOM_DEMO_PATH')) || '/experiences/build/'),
-      ]},
-    ]},
     {id:'platform', label:labels.platform, sections:[
       {heading:'Products', items:[
         ...product.map(item => link(item.title, '/product/' + item.slug + '/')),
@@ -50,13 +38,22 @@ export function getNavigation(labels: Record<string, string>): NavGroup[] {
       {heading:'Industries', items:industryLinks},
       {heading:'Use Cases', items:[
         solutionLinks['sales-enablement'], solutionLinks['customer-service'], solutionLinks['talent-development'],
-        ...extendedUseCases, ...(enterprise?[enterprise]:[]), solutionLinks['leadership-development'], solutionLinks['employee-onboarding'], solutionLinks['training-providers'],
+        ...extendedUseCases, solutionLinks['leadership-development'], solutionLinks['employee-onboarding'], solutionLinks['training-providers'],
       ]},
-    ], featured:link('All use cases','/solutions/')},
+    ], featured:enterprise},
+    {id:'experiences', label:labels.experiences, sections:[
+      {heading:'Roleplay Catalog', items:[
+        link('Browse Roleplays', '/experiences/'),
+        link('Leadership Challenges', '/experiences/leadership/'),
+        link('Sales Challenges', '/experiences/sales/'),
+        link('Career Challenges', '/experiences/career/'),
+        link('Build Your Own', appLink(clientEnv('ROLEPLAYX_CUSTOM_DEMO_PATH')) || '/experiences/build/'),
+      ]},
+    ]},
     {id:'resources', label:labels.resources, sections:[
       {heading:'Explore', items:[
         link('Resource Center', '/resources/'),
-        link('Blog', '/resources/blog/'),
+        link('Blog', '/resources/blog/'), link('Awards', '/resources/awards/'), link('Customer Testimonials', '/resources/testimonials/'),
         link('Glossary', '/resources/glossary/'), link('News', '/resources/news/'),
       ]},
       {heading:'Library', items:[
@@ -66,7 +63,7 @@ export function getNavigation(labels: Record<string, string>): NavGroup[] {
       ]},
     ]},
     {id:'company', label:labels.company, sections:[
-      {heading:'Company', items:[link('About RoleplayX', '/about/'), link('Why RoleplayX', '/why-roleplayx/')]},
+      {heading:'Company', items:[link('About RoleplayX', '/about/'), link('Careers', '/careers/'), link('Why RoleplayX', '/why-roleplayx/')]},
       {heading:'Connect', items:[
         link('Contact', '/contact/'), link('Partners', '/partners/'),
         link('FAQ', '/faq/'), link('Trust & Security', '/trust-security/'),

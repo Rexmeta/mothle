@@ -1,13 +1,13 @@
 {
   "Navigation": {
-    "solutions": "Use cases",
-    "experiences": "Scenarios",
+    "solutions": "Solutions",
+    "experiences": "Experiences",
     "resources": "Resources",
     "pricing": "Pricing",
     "company": "Company",
     "login": "Log in",
     "demo": "Book a Demo",
-    "platform": "How it works",
+    "platform": "Platform",
     "comingSoon": "Coming soon",
     "tryRoleplay": "Try a Roleplay"
   },

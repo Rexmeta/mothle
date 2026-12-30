@@ -2,7 +2,6 @@
 
 import {useEffect, useRef, useState, type ComponentProps, type FormEvent} from 'react';
 import cases from '@/messages/cases.json';
-import {exampleExperiences} from '@/lib/content';
 import {CTA} from './site-cta';
 import {clientEnv, type LeadIntent} from '@/lib/config';
 
@@ -71,9 +70,7 @@ export function LeadForm({endpoint, preset='demo', booking, eligiblePlans}: {end
     const query = params.get('interest');
     if (query && Object.hasOwn(intents,query)) setIntent(query as LeadIntent);
     const entry=cases.find(e=>e.key===params.get('case'));
-    const scenario=exampleExperiences.find(e=>e.slug===params.get('scenario'));
-    const prefill=entry?.locales.en ?? (scenario&&[scenario.title,scenario.situation,scenario.objective]);
-    if(prefill&&messageRef.current&&!messageRef.current.value)messageRef.current.value=prefill.join('\n');
+    if(entry&&messageRef.current&&!messageRef.current.value)messageRef.current.value=entry.locales.en.join('\n');
     const requested = params.get('plan');
     if (requested && eligiblePlans.includes(requested)) {
       setIntent('pilot');

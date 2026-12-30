@@ -8,6 +8,7 @@ type MarketPage = {
   title: string;
   description: string;
   examples: PracticeExample[];
+  scenario: string;
 };
 
 export const marketPages = {
@@ -19,6 +20,7 @@ export const marketPages = {
       {title:'Discuss a renewal change', situation:'A long-standing customer challenges a higher premium.', behavior:'Ask what matters most, explain the change, and check that the customer understands their options.'},
       {title:'Handoff a complex claim', situation:'A case needs a specialist and the customer has already repeated their story.', behavior:'Summarize the issue and confirm accountability and the next update.'},
     ],
+    scenario: 'furious-customer',
   },
   'industries/technology': {
     title: 'Technology',
@@ -28,6 +30,7 @@ export const marketPages = {
       {title:'Reset an implementation timeline', situation:'A missed dependency puts the launch date at risk.', behavior:'Name the trade-off and agree what to change, who owns it, and when to check in.'},
       {title:'Update a customer during an incident', situation:'A customer wants an ETA before your technical team has confirmed recovery.', behavior:'Share verified facts and give a realistic time for the next update.'},
     ],
+    scenario: 'impossible-buyer',
   },
   'industries/telecommunications': {
     title: 'Telecommunications',
@@ -37,6 +40,7 @@ export const marketPages = {
       {title:'Explain an unexpected charge', situation:'A caller disputes a fee shown on their first bill.', behavior:'Verify which charge they mean, explain it clearly, and check their understanding.'},
       {title:'Discuss a retention offer', situation:'A customer asks to cancel and cites a cheaper offer.', behavior:'Explore what prompted the decision and present only eligible options.'},
     ],
+    scenario: 'furious-customer',
   },
   'industries/financial-services': {
     title: 'Financial Services',
@@ -46,6 +50,7 @@ export const marketPages = {
       {title:'De-escalate a service complaint', situation:'A customer has called twice and wants to speak with a supervisor.', behavior:'Acknowledge the history, summarize the facts, and set a credible escalation timeline.'},
       {title:'Handle an unfamiliar request', situation:'A client asks for a decision outside your authority.', behavior:'Explain your role and direct the request to the approved team.'},
     ],
+    scenario: 'furious-customer',
   },
   'industries/education': {
     title: 'Education',
@@ -55,6 +60,7 @@ export const marketPages = {
       {title:'Handle a stakeholder concern', situation:'A family questions how a student support issue was handled.', behavior:'Listen, clarify next steps, and follow the institution’s information-sharing guidelines.'},
       {title:'Make the case for a new program', situation:'A department leader wants to understand the value and resource trade-offs.', behavior:'Explain the need, address the trade-off, and ask for a clear decision.'},
     ],
+    scenario: 'underperforming-star',
   },
   'solutions/human-resources': {
     title: 'Human Resources',
@@ -64,6 +70,7 @@ export const marketPages = {
       {title:'Coach a manager before a feedback meeting', situation:'A manager wants to address missed commitments without escalating tension.', behavior:'Separate observations from judgments and define a measurable follow-up.'},
       {title:'Handle a disclosure', situation:'An employee raises a concern you need to route through the proper process.', behavior:'Listen, explain the next step, and avoid promising an outcome.'},
     ],
+    scenario: 'underperforming-star',
   },
   'solutions/contact-centers': {
     title: 'Contact Centers',
@@ -73,6 +80,7 @@ export const marketPages = {
       {title:'Explain a support policy', situation:'A caller requests an exception outside the agent’s authority.', behavior:'Explain the limit in plain language and outline the options the agent can offer.'},
       {title:'Make a warm transfer', situation:'Another team must take over a case with a long history.', behavior:'Summarize the issue and actions taken before introducing the next owner.'},
     ],
+    scenario: 'furious-customer',
   },
   'solutions/enterprise': {
     title: 'Enterprise',
@@ -82,6 +90,7 @@ export const marketPages = {
       {title:'Agree what to measure', situation:'Stakeholders want success criteria before they approve rollout.', behavior:'Choose observable behaviors, a baseline exercise, and a review procedure.'},
       {title:'Review rollout needs', situation:'A second team wants to reuse the pilot across roles or languages.', behavior:'Confirm scenario ownership, accessibility, and data requirements with the relevant teams.'},
     ],
+    scenario: 'ceo-challenge',
   },
 } satisfies Record<string, MarketPage>;
 

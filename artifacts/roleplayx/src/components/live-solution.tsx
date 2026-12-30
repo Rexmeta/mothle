@@ -33,5 +33,5 @@ export function LiveSolution({page,caseKey,lang,label,children}:{
   window.addEventListener('pageshow',refresh);
   return ()=>{controller?.abort();document.removeEventListener('visibilitychange',refresh);window.removeEventListener('pageshow',refresh)};
  },[page,caseKey,lang]);
- return href?<div className="local-links"><TrackedLink target="_blank" rel="noopener noreferrer" href={href} eventId={'launch-'+caseKey}>{label}</TrackedLink></div>:children;
+ return href?<div className="local-links"><TrackedLink href={href} eventId={'launch-'+caseKey}>{label}</TrackedLink></div>:children;
 }

@@ -42,7 +42,7 @@ export function EditorialContent({route}:{route:string}) {
     {route==='resources/case-studies'&&<EvidenceExplorer caseOnly/>}
     {route==='resources/reports'&&<EvidenceExplorer/>}
     {route==='resources/webinars'&&<Walkthrough panels={[
-      {label:'Design the practice',body:<div className="callout"><h3>Choose one coaching target</h3><p>Use the example of a manager addressing missed handoffs. Have the learner explain the visible behavior, listen to the teammate, and confirm who will follow up.</p><Link className="text-link" href="/solutions/leadership-development/">Read the example scenario</Link></div>},
+      {label:'Design the practice',body:<div className="callout"><h3>Choose one coaching target</h3><p>Use the example of a manager addressing missed handoffs. Have the learner explain the visible behavior, listen to the teammate, and confirm who will follow up.</p><Link className="text-link" href="/experiences/underperforming-star/">Read the example scenario</Link></div>},
       {label:'Review the feedback',body:<StepPreview status="Fictional attempt comparison" steps={productPreviews['product/ai-skills-coach'].steps}/>},
       {label:'Measure the pilot',body:<EvidenceExplorer caseOnly/>},
     ]}/>}

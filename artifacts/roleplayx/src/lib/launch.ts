@@ -12,7 +12,5 @@ export function approvedLaunch(page:string, data:unknown, key:string, lang:Local
  if(url.protocol!=='https:'||url.username||url.password)return;
  url.searchParams.set('scenarioId',row.scenarioId);
  url.searchParams.set('lang',lang);
- url.searchParams.set('versionId',row.versionId);
- url.searchParams.set('solutionKey',key);
  return url.href;
 }

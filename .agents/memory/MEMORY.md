@@ -1,1 +1,0 @@
-- [RoleplayBot 연동](roleplaybot.md) — 실습 운영 도메인과 승인 기준
