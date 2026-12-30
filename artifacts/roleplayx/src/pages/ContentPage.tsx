@@ -11,6 +11,7 @@ import {FinalCTA,Pricing,SectionHeading,SolutionCards,Trust} from '@/components/
 import {LeadForm,TrackedLink,Visit} from '@/components/integrations';
 import {appLink,bookingUrl,leadEndpoint,plans} from '@/lib/config';
 import {useCatalog} from '@/lib/catalog';
+import cases from '@/messages/cases.json';
 import {exampleExperiences,product,solutions,type Experience} from '@/lib/content';
 import Guide from '@/content/practice-guide.mdx';
 import {marketPageEntries, navigationPages} from '@/lib/market-pages';
@@ -70,7 +71,7 @@ function ExperiencePage({item}:{item:Experience}) {
         <h2>Your objective</h2><p>{item.objective}</p>
         <h2>Skills assessed</h2><div className="skill-tags">{item.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
         {!launch&&<p className="availability">This example shows how the scenario is framed. Live practice is currently unavailable for this scenario.</p>}
-        <div className="cta-row">{launch ? <TrackedLink href={launch} eventId={'launch-'+item.slug}>Try Roleplay</TrackedLink> : <TrackedLink href="/contact/?interest=custom" eventId="request-scenario">Request a roleplay</TrackedLink>}</div>
+        <div className="cta-row">{launch ? <TrackedLink href={launch} eventId={'launch-'+item.slug}>Try Roleplay</TrackedLink> : <TrackedLink href={'/contact/?interest=custom&scenario='+item.slug} eventId="request-scenario">Request a roleplay</TrackedLink>}</div>
       </div>
       <aside className="persona-card">
         <img src={item.portrait} alt=""/>
@@ -102,7 +103,8 @@ export default function ContentPage({parts}:{parts:string[]}) {
     return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label="EXPERIENCES"/><section className="section"><div className="wrap">{!published.length&&<p className="availability">The published catalog is currently unavailable. Browse these illustrative scenarios to explore what workplace practice can cover.</p>}<Catalog items={items} initial={initial}/></div></section><FieldSection route={key}/><FinalCTA/></>;
   }
 
-  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><SolutionStory route={key}/><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row"><TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p>{detail.slug==='learning-analytics'?<Link href="/resources/reports/" className="text-link">Inspect the sample report</Link>:<a href="#exercise" className="text-link">Open the exercise</a>}</div>}</div></section><FieldSection route={key}/><FinalCTA/></>;
+  const brief = cases.find(item=>item.route===key);
+  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><SolutionStory route={key}/><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row">{brief&&<a className="button button-ink" href="#exercise">{brief.locales.en[0]}</a>}<TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p>{detail.slug==='learning-analytics'?<Link href="/resources/reports/" className="text-link">Inspect the sample report</Link>:<a href="#exercise" className="text-link">Open the exercise</a>}</div>}</div></section><FieldSection route={key}/><FinalCTA/></>;
   
   const preview = previewEntries.find(([path])=>path===key)?.[1];
   const editorialPage = editorialEntries.find(([path])=>path===key)?.[1];

@@ -1,12 +1,13 @@
 import {Link} from 'wouter';
-import {faqs, exampleExperiences, workflow} from '@/lib/content';
+import {faqs, workflow} from '@/lib/content';
+import cases from '@/messages/cases.json';
 import {glossary, marketPageEntries} from '@/lib/market-pages';
 import {TrackedLink} from './integrations';
 
 type MarketPage = (typeof marketPageEntries)[number][1];
 
 export function MarketContent({page, route}: {page:MarketPage; route:string}) {
-  const scenario = exampleExperiences.find(item => item.slug === page.scenario);
+  const brief = cases.find(item => item.route === route);
   const enterprise = route === 'solutions/enterprise';
   return <>
     <div className="section-heading"><h2>{enterprise ? 'Design your pilot' : 'Example practice situations'}</h2></div>
@@ -20,11 +21,10 @@ export function MarketContent({page, route}: {page:MarketPage; route:string}) {
     )}</div>
     <aside className="callout market-next">
       <h3>{enterprise ? 'Scope a pilot with RoleplayX' : 'Explore a related roleplay'}</h3>
-      <p>{enterprise ? 'Bring your priority scenario and intended learner group. We can discuss what to assess and how to review results.' : 'Start with a related sample, then adapt the situation and rubric to your team’s workflow.'}</p>
+      <p>{enterprise ? 'Bring your priority scenario and intended learner group. We can discuss what to assess and how to review results.' : 'Start with the practice brief for this topic, then adapt the situation and rubric to your team’s workflow.'}</p>
       <div className="cta-row">
-        {enterprise
-          ? <Link className="button button-ink" href="/pricing/">Compare Pilot Options</Link>
-          : scenario && <Link className="button button-ink" href={'/experiences/'+scenario.slug+'/'}>{scenario.title}</Link>}
+        {brief && <a className="button button-ink" href="#exercise">{brief.locales.en[0]}</a>}
+        {enterprise && <Link className="button button-ink" href="/pricing/">Compare Pilot Options</Link>}
         <TrackedLink href={enterprise?'/contact/?interest=pilot':'/contact/?interest=custom'} eventId={enterprise?'enterprise-pilot':'industry-custom-scenario'}>{enterprise?'Discuss a Pilot':'Request a Custom Roleplay'}</TrackedLink>
       </div>
     </aside>
