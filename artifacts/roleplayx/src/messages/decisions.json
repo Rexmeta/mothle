@@ -1,0 +1,614 @@
+{
+  "product": {
+    "en": [
+      "What should a live demo show?",
+      "Follow one line from the scenario brief to the persona’s reply, then find it in feedback and replay the difficult moment."
+    ],
+    "ko": [
+      "데모에서 무엇을 봐야 하나요?",
+      "시나리오의 한 가지 제약이 상대 반응에 어떻게 드러나는지 보고, 피드백에서 근거 발언을 찾아 그 장면을 다시 연습하세요."
+    ],
+    "zh": [
+      "演示应该看什么？",
+      "从场景限制到角色反应，再从反馈中找到对应原话，重练难点。"
+    ],
+    "ja": [
+      "デモで何を見ますか？",
+      "場面の制約が相手の反応にどう表れたかを見て、根拠の発言を振り返り、その場面を再練習します。"
+    ]
+  },
+  "product/ai-roleplay": {
+    "en": [
+      "What changes when a customer pushes back?",
+      "Keep the delivery deadline fixed. Ask one person to promise a date and another to offer a check-in. Compare what the customer can safely plan around."
+    ],
+    "ko": [
+      "고객이 확답을 요구할 때 어떻게 연습하나요?",
+      "배송 기한은 그대로 두고 도착을 약속하는 답과 확인 시각을 약속하는 답을 비교하세요. 고객이 실제로 계획에 반영할 수 있는 정보를 찾아보세요."
+    ],
+    "zh": [
+      "客户坚持要承诺怎么办？",
+      "固定期限，对比承诺送达与约定回电。找出客户能据此安排的事项。"
+    ],
+    "ja": [
+      "確約を求められたら？",
+      "納期を固定し、到着の確約と折り返しの約束を比べ、顧客が予定を立てられる情報を探します。"
+    ]
+  },
+  "product/scenario-builder": {
+    "en": [
+      "How much context should a learner see?",
+      "Give the learner a deadline and an absent approver. Keep the backup contact in the counterpart’s brief so asking about escalation has a purpose."
+    ],
+    "ko": [
+      "학습자에게 어디까지 공개하나요?",
+      "기한과 승인자 부재를 알려주세요. 대체 담당자는 상대역만 알게 하면 학습자가 보고 경로를 직접 물어볼 이유가 생깁니다."
+    ],
+    "zh": [
+      "学员需要知道多少？",
+      "告知期限和审批人缺席，让对方角色掌握替补信息，学员需要主动询问。"
+    ],
+    "ja": [
+      "何を受講者に伝えますか？",
+      "期限と承認者の不在を伝え、代理担当の情報は相手役に持たせ、確認を促します。"
+    ]
+  },
+  "product/ai-personas": {
+    "en": [
+      "How do we test two different personas fairly?",
+      "Keep the disputed amount and review process identical. One owner wants an explanation, the other needs a date. Check whether the learner asks which matters first."
+    ],
+    "ko": [
+      "상대역 두 명을 어떻게 비교하나요?",
+      "차액과 검토 절차를 고정하세요. 한 고객은 사유를, 다른 고객은 일정을 원합니다. 학습자가 우선순위부터 확인하는지 보세요."
+    ],
+    "zh": [
+      "如何公平比较两个角色？",
+      "固定差额与流程，让两位顾客分别关注原因和时间，观察学员是否先问优先事项。"
+    ],
+    "ja": [
+      "相手役をどう比較しますか？",
+      "差額と手順を固定し、理由を求める人と日程を求める人を設定して、優先事項を聞けるか見ます。"
+    ]
+  },
+  "product/behavioral-assessment": {
+    "en": [
+      "When does a follow-up earn full credit?",
+      "“I’ll call” identifies the owner. “I’ll call by two” also sets a deadline. Ask two reviewers to underline each piece of evidence separately."
+    ],
+    "ko": [
+      "회신 약속은 언제 충분한가요?",
+      "“제가 연락드릴게요”에는 담당자가 있고 “제가 두 시까지 연락드릴게요”에는 시각도 있습니다. 평가자 두 명이 각각 근거를 표시해 보세요."
+    ],
+    "zh": [
+      "怎样算完整的回电承诺？",
+      "“我回电”有负责人，“我两点前回电”还有时间。让两位评审各自标出证据。"
+    ],
+    "ja": [
+      "折り返しの約束をどう評価しますか？",
+      "「私が連絡します」は担当、「私が14時までに連絡します」は期限も示します。評価者2人で根拠を確認します。"
+    ]
+  },
+  "product/learning-analytics": {
+    "en": [
+      "Which number belongs in a decision memo?",
+      "With 24 attendees, 20 completions and 16 matched attempts, coverage is 16 of 24. Calculate change only for the 16 and investigate missing attempts before expanding."
+    ],
+    "ko": [
+      "의사결정 보고서에 어떤 수치를 쓰나요?",
+      "24명 참여, 20명 이수, 16명 비교 가능이라면 분석 범위는 24명 중 16명입니다. 변화는 16명으로 계산하고 나머지 8명의 누락 사유를 확인하세요."
+    ],
+    "zh": [
+      "决策报告用哪个数字？",
+      "24人参加、20人完成、16人可比。仅计算16人的变化，扩大前检查其余8人的缺失原因。"
+    ],
+    "ja": [
+      "判断資料の母数は？",
+      "参加24人、完了20人、比較可能16人。変化は16人で算出し、残る8人の欠測理由を調べます。"
+    ]
+  },
+  "product/ai-sales-coach": {
+    "en": [
+      "How would a manager coach this deal?",
+      "Listen for a decision criterion before a concession. Ask the rep to replace the discount offer with a question about the finance review and repeat with a new buyer."
+    ],
+    "ko": [
+      "관리자는 이 거래를 어떻게 코칭하나요?",
+      "할인 제안 전에 결정 기준을 물었는지 확인하세요. 할인 대신 재무 검토 기준을 묻도록 하고 다른 구매자에게 다시 시도하세요."
+    ],
+    "zh": [
+      "主管如何辅导这笔交易？",
+      "看让步前是否问清标准，把折扣提议换成财务审核问题，再换买方练习。"
+    ],
+    "ja": [
+      "商談をどう指導しますか？",
+      "値引きの前に判断基準を聞いたかを確認し、財務審査の質問に置き換え、別の買い手で試します。"
+    ]
+  },
+  "product/ai-skills-coach": {
+    "en": [
+      "Can a learner apply feedback a week later?",
+      "In the optional Korean text pilot, compare the original reply, rehearsal and a new situation after seven days. Check the learner’s own words. A repeated line from the counterpart may leave the judgment pending."
+    ],
+    "ko": [
+      "일주일 뒤에도 같은 행동이 나올까요?",
+      "선택형 한국어 텍스트 파일럿에서는 첫 답변과 재연습, 7일 뒤 새 상황의 답변을 비교합니다. 상대의 말을 그대로 반복하면 근거 판정이 보류될 수 있습니다."
+    ],
+    "zh": [
+      "一周后能迁移吗？",
+      "可选韩语文本试点比较首次回答、重练及七天后新场景的回答。照搬对方原话可能暂缓判定。"
+    ],
+    "ja": [
+      "1週間後も応用できますか？",
+      "任意の韓国語テキスト試行では初回、再練習、7日後の新しい場面を比較します。相手の言葉の反復は判定保留の場合があります。"
+    ]
+  },
+  "product/ai-personal-assistant": {
+    "en": [
+      "Who approves a meeting summary?",
+      "In this preview, separate Friday’s proposed release from the confirmed review time. An owner checks both before sharing. The example sends no messages."
+    ],
+    "ko": [
+      "회의 요약은 누가 승인하나요?",
+      "미리보기에서는 금요일 배포 제안과 확정된 검토 시각을 나눕니다. 담당자가 확인한 뒤 공유하는 흐름이며 실제 메시지는 발송하지 않습니다."
+    ],
+    "zh": [
+      "谁确认会议摘要？",
+      "预览将拟定发布日期和已定审核时间分开，由负责人确认。示例不会发消息。"
+    ],
+    "ja": [
+      "議事録は誰が確認しますか？",
+      "公開予定と確定した確認時刻を分けて担当者が確認するプレビューです。送信は行いません。"
+    ]
+  },
+  "integrations/mcp": {
+    "en": [
+      "What should an assistant be allowed to read?",
+      "Start a design review with a published scenario title and objective. Check that private persona notes and learner replies stay out of the proposed tool response. This preview makes no tool calls."
+    ],
+    "ko": [
+      "도우미에게 어디까지 공개할까요?",
+      "공개 시나리오 제목과 목표부터 검토하세요. 비공개 상대역 메모와 개인 답변이 응답에 포함되지 않는지 확인합니다. 미리보기에서는 도구를 호출하지 않습니다."
+    ],
+    "zh": [
+      "助手可以读取什么？",
+      "从公开标题和目标开始，检查返回值不含私密角色笔记与学员回答。此预览不调用工具。"
+    ],
+    "ja": [
+      "何を読み取らせますか？",
+      "公開タイトルと目標から始め、非公開メモや個人の回答が含まれないことを確認します。ツール呼び出しはありません。"
+    ]
+  },
+  "integrations/crm": {
+    "en": [
+      "Can an exercise change a deal stage?",
+      "No CRM record changes in this preview. Use a fictional renewal date to rehearse the next meeting. Only a real customer decision should advance the opportunity."
+    ],
+    "ko": [
+      "연습 결과로 영업 단계가 바뀌나요?",
+      "미리보기는 CRM을 변경하지 않습니다. 가상 갱신일로 다음 회의를 연습하세요. 영업 단계는 실제 고객이 결정한 후 변경하세요."
+    ],
+    "zh": [
+      "练习会改变商机阶段吗？",
+      "预览不会修改 CRM。使用虚构续约日练习，仅在真实客户决策后更新阶段。"
+    ],
+    "ja": [
+      "練習で商談段階が変わりますか？",
+      "プレビューはCRMを変更しません。架空の更新日で練習し、実際の顧客判断後に更新します。"
+    ]
+  },
+  "solutions/enterprise": {
+    "en": [
+      "Where do LMS responsibilities end?",
+      "Keep enrollment, progress and completion decisions in the LMS. A configured connector reads approved completions for paired assessment. Groups below five are withheld in the impact report."
+    ],
+    "ko": [
+      "LMS와 어떻게 역할을 나누나요?",
+      "신청·진도·이수 판정은 LMS에서 관리합니다. 연동 설정 시 승인된 이수 정보를 읽어 전후 평가를 비교하고, 교육 효과 보고서에서는 5명 미만 집단을 숨깁니다."
+    ],
+    "zh": [
+      "如何与 LMS 分工？",
+      "报名、进度、结业由 LMS 管理。配置后读取授权的结业信息进行配对比较，效果报告隐藏不足五人的组。"
+    ],
+    "ja": [
+      "LMSとの分担は？",
+      "申込、進捗、修了判定はLMSで管理。連携設定後、許可された修了情報で前後比較を行い、効果レポートでは5人未満を非表示にします。"
+    ]
+  },
+  "resources/blog": {
+    "en": [
+      "How do you rewrite “show more empathy”?",
+      "Quote the moment the learner moved to a solution. Ask them to acknowledge the lost day before offering a new date. Compare both openings aloud."
+    ],
+    "ko": [
+      "“공감하세요”를 어떻게 고쳐 쓰나요?",
+      "해결책부터 제시한 문장을 찾고 새 일정을 제안하기 전에 상대가 잃은 하루를 먼저 언급하세요. 두 첫마디를 소리 내어 비교하세요."
+    ],
+    "zh": [
+      "如何改写“多共情”？",
+      "找出直接给方案的原话，先承认对方损失的一天再提新日期。朗读两版开场。"
+    ],
+    "ja": [
+      "「もっと共感を」をどう直しますか？",
+      "解決策を急いだ箇所を探し、日程の提案前に相手が失った1日に触れて、両方の冒頭を読み比べます。"
+    ]
+  },
+  "resources/awards": {
+    "en": [
+      "How should we verify a badge?",
+      "Ask for the issuer’s listing, award year, product edition and category. Keep independent recognition separate from a pilot result. No award is claimed here."
+    ],
+    "ko": [
+      "수상 배지는 어떻게 검증하나요?",
+      "주최 기관 공개 목록, 연도, 제품 버전, 분야를 대조하세요. 수상 이력과 도입 성과는 별개입니다. 현재 공개하는 수상 실적은 없습니다."
+    ],
+    "zh": [
+      "怎样核实奖项？",
+      "核查颁发方名单、年份、版本和类别。奖项与试点成效分开。本页暂无已核实奖项。"
+    ],
+    "ja": [
+      "受賞歴の確認方法は？",
+      "主催者の一覧、年度、版、部門を照合します。導入成果とは区別し、現在公表する受賞歴はありません。"
+    ]
+  },
+  "resources/testimonials": {
+    "en": [
+      "What should you ask a reference customer?",
+      "Ask which call type changed, who reviewed it and what still went wrong. Request a redacted before-and-after example. No customer endorsement is presented here."
+    ],
+    "ko": [
+      "레퍼런스 고객에게 무엇을 물을까요?",
+      "어떤 상담이 달라졌는지, 누가 검토했는지, 여전히 어려운 점은 무엇인지 물어보세요. 익명화한 전후 사례를 요청하세요. 현재 공개된 고객 추천사는 없습니다."
+    ],
+    "zh": [
+      "向客户问什么？",
+      "询问哪类通话改变了、谁评审、还存在哪些问题，并索取脱敏前后示例。本页暂无客户背书。"
+    ],
+    "ja": [
+      "導入先に何を聞きますか？",
+      "変化した通話、評価者、残る課題を聞き、匿名化した比較例を依頼します。現在掲載中の推薦文はありません。"
+    ]
+  },
+  "resources/news": {
+    "en": [
+      "What can I try today?",
+      "Select one of 14 situations on the homepage, write a reply, then revise it against the example. This browser exercise is available in four languages."
+    ],
+    "ko": [
+      "지금 새로 체험할 수 있는 것은 무엇인가요?",
+      "홈에서 14개 상황 중 하나를 골라 답을 쓰고 예시와 비교해 다시 작성하세요. 브라우저에서 네 언어로 이용할 수 있습니다."
+    ],
+    "zh": [
+      "今天可以体验什么？",
+      "首页提供14个场景，可写下回答、对照示例再修改，支持四种语言。"
+    ],
+    "ja": [
+      "今試せることは？",
+      "ホームの14場面から選び、回答例と比べて書き直せます。ブラウザ上で4言語に対応します。"
+    ]
+  },
+  "resources/case-studies": {
+    "en": [
+      "What would change the pilot decision?",
+      "In this fictional cohort, eight of 24 participants lack comparable pairs. If they share a shift, repeat the exercise on that shift before drawing conclusions about the team."
+    ],
+    "ko": [
+      "어떤 정보가 확대 판단을 바꾸나요?",
+      "가상 사례에서 24명 중 8명은 비교 자료가 없습니다. 한 교대조에 집중됐다면 그 조부터 재실습한 뒤 전체 결과를 해석하세요."
+    ],
+    "zh": [
+      "什么会改变推广决定？",
+      "虚构案例中24人有8人缺少可比数据。若集中在一个班次，应先为该班补练。"
+    ],
+    "ja": [
+      "展開判断を変える情報は？",
+      "架空の24人中8人に比較データがありません。同一シフトに偏るなら、その班で再実施してから判断します。"
+    ]
+  },
+  "resources/webinars": {
+    "en": [
+      "How can we run this in 15 minutes?",
+      "Use three minutes to read the situation, seven for independent scoring and five to agree on the line that earned credit. This is a facilitator exercise with no recording."
+    ],
+    "ko": [
+      "15분 세션을 어떻게 진행하나요?",
+      "상황 읽기 3분, 개별 채점 7분, 점수 근거 문장 합의 5분으로 진행하세요. 강사용 실습이며 녹화 영상은 없습니다."
+    ],
+    "zh": [
+      "如何开展15分钟活动？",
+      "读场景3分钟、独立评分7分钟、确认依据5分钟。这是讲师练习，暂无录像。"
+    ],
+    "ja": [
+      "15分でどう進めますか？",
+      "場面確認3分、独立採点7分、根拠の合意5分。進行用演習で録画はありません。"
+    ]
+  },
+  "resources/ebooks": {
+    "en": [
+      "How do you turn a chapter into practice?",
+      "Take one handoff rule. Remove the approver from the room, add a deadline and ask the learner to name the backup contact. Save the revised brief for your trainer."
+    ],
+    "ko": [
+      "한 장의 내용을 어떻게 실습으로 바꾸나요?",
+      "인수인계 규칙 하나에 승인자 부재와 마감 시각을 추가하세요. 대체 연락처를 말하게 하고 수정한 설계서를 강사에게 전달하세요."
+    ],
+    "zh": [
+      "如何把一章变成练习？",
+      "选一条交接规则，加入审批人缺席和截止时间，要求说出替补联系人，保存给讲师。"
+    ],
+    "ja": [
+      "章を演習にするには？",
+      "引き継ぎ規則に承認者不在と期限を加え、代理の連絡先を答えてもらい、教材を講師に渡します。"
+    ]
+  },
+  "resources/one-pagers": {
+    "en": [
+      "What fits on one page?",
+      "Write the decision, the known amount, the disputed amount and who will call back. End with the one thing the reader must approve."
+    ],
+    "ko": [
+      "한 페이지에 무엇을 담나요?",
+      "필요한 결정과 확인된 금액, 이의 금액, 회신 담당자를 적고 마지막에 승인받을 사항 하나를 남기세요."
+    ],
+    "zh": [
+      "一页写什么？",
+      "列出决策、确认金额、争议金额和回电负责人，最后写一项待批准事项。"
+    ],
+    "ja": [
+      "1枚に何を載せますか？",
+      "決定事項、確認額、争点の額、連絡担当を記し、最後に承認事項を一つ置きます。"
+    ]
+  },
+  "resources/reports": {
+    "en": [
+      "Can a score increase prove business impact?",
+      "A change in paired scores describes the observed group. Report the sample, scale and missing attempts alongside it. Check customer outcomes separately before attributing value."
+    ],
+    "ko": [
+      "점수 변화가 사업 성과를 입증하나요?",
+      "전후 점수는 관찰한 집단의 변화만 보여줍니다. 표본과 척도, 누락 건수를 병기하고 고객 성과는 따로 확인하세요."
+    ],
+    "zh": [
+      "分数提高能证明业务影响吗？",
+      "配对变化仅描述观测组。列出样本、量表和缺失数据，单独核实客户结果。"
+    ],
+    "ja": [
+      "点数上昇で事業効果が分かりますか？",
+      "比較した集団の変化です。標本、尺度、欠測数を添え、顧客成果は別に確認します。"
+    ]
+  },
+  "resources/glossary": {
+    "en": [
+      "How do evidence, a criterion and transfer differ?",
+      "Evidence is the sentence “I’ll call by two.” The criterion asks for an owner and time. Transfer means demonstrating that same behavior under different pressure."
+    ],
+    "ko": [
+      "근거·기준·전이는 어떻게 다른가요?",
+      "“제가 두 시까지 전화드릴게요”는 발언 근거입니다. 기준은 담당자와 시각을 명시하는 것이고, 전이는 다른 상황에서도 그 행동을 보이는 것입니다."
+    ],
+    "zh": [
+      "证据、标准、迁移有何区别？",
+      "“我两点前回电”是证据。明确责任人和时间是标准。换情境后仍做到就是迁移。"
+    ],
+    "ja": [
+      "根拠、基準、転移の違いは？",
+      "「私が14時までに電話します」は根拠、担当と期限の明示は基準、別の場面でも行えることが転移です。"
+    ]
+  },
+  "resources/practice-guide": {
+    "en": [
+      "What should the first week produce?",
+      "Write one scenario, two contrasting replies and a rule for scoring them. Let another facilitator test the rule without seeing your scores."
+    ],
+    "ko": [
+      "첫 주에는 무엇을 완성하나요?",
+      "시나리오 하나와 대조되는 답변 두 개, 채점 기준을 만드세요. 다른 강사에게 점수를 보여주지 않고 같은 기준을 적용하게 하세요."
+    ],
+    "zh": [
+      "第一周交付什么？",
+      "一个情境、两种回答和一条评分规则。让另一位讲师在看不到原分数时试评。"
+    ],
+    "ja": [
+      "初週の成果物は？",
+      "場面一つ、対照的な回答二つ、採点基準を作成し、別の講師に点数を伏せて試してもらいます。"
+    ]
+  },
+  "about": {
+    "en": [
+      "Why start with one sentence?",
+      "A manager may know the feedback model but freeze when someone pushes back. We build practice around that exact interruption so a team can discuss what to say next."
+    ],
+    "ko": [
+      "왜 한 문장에서 시작하나요?",
+      "면담 방법을 아는 관리자도 팀원이 반발하면 말문이 막힙니다. RoleplayX는 그 순간을 재현해 팀이 다음 한마디를 함께 연습하게 합니다."
+    ],
+    "zh": [
+      "为什么从一句话开始？",
+      "熟悉反馈方法的主管也可能在反驳面前卡住。我们重现这一刻，让团队练习下一句。"
+    ],
+    "ja": [
+      "なぜ一言から始めますか？",
+      "面談手法を知る上司も反論に戸惑います。その瞬間を再現し、次の一言をチームで練習します。"
+    ]
+  },
+  "careers": {
+    "en": [
+      "What makes a useful design sample?",
+      "Describe a fictional hiring conversation. Give the interviewer one decision and one question that tests evidence fairly. This exercise is for practice and there are no open positions listed."
+    ],
+    "ko": [
+      "설계 과제는 어떻게 연습하나요?",
+      "가상 채용 면접에서 면접관이 결정할 한 가지와 근거를 공정하게 확인할 질문을 작성하세요. 실습용 과제이며 현재 게시된 채용 공고는 없습니다."
+    ],
+    "zh": [
+      "怎样准备设计练习？",
+      "虚构一场面试，写下一项决策和一个公平核实证据的问题。仅供练习，暂无在招职位。"
+    ],
+    "ja": [
+      "設計課題の練習方法は？",
+      "架空の面接で判断事項と公平に根拠を聞く質問を一つずつ作ります。練習用で現在募集中の職種はありません。"
+    ]
+  },
+  "partners": {
+    "en": [
+      "How would we split a facilitator-led workshop?",
+      "The partner provides a fictional case and an agreed rubric. Rehearse individually, then let the facilitator compare two anonymized replies and lead the debrief."
+    ],
+    "ko": [
+      "파트너 워크숍은 어떻게 나누나요?",
+      "파트너가 가상 사례와 합의한 평가표를 준비합니다. 개별 연습 후 강사가 익명화한 답변 두 개를 비교하며 토론을 진행합니다."
+    ],
+    "zh": [
+      "合作工作坊如何分工？",
+      "伙伴提供虚构案例和量表，个人练习后由讲师比较两份匿名回答并主持复盘。"
+    ],
+    "ja": [
+      "連携研修の分担は？",
+      "パートナーが架空事例と基準を用意し、個別練習後に講師が匿名の回答二つで振り返りを進めます。"
+    ]
+  },
+  "why-roleplayx": {
+    "en": [
+      "What can we compare across vendors?",
+      "Use the same escalation twice. Change the customer’s objection, keep the criterion fixed and ask each provider to show the precise line supporting its feedback."
+    ],
+    "ko": [
+      "경쟁 제품과 무엇을 비교하나요?",
+      "같은 이관 상황에서 고객 반론만 바꿔 두 번 연습하세요. 평가 기준을 고정하고 각 제품이 피드백 근거 문장을 정확히 보여주는지 보세요."
+    ],
+    "zh": [
+      "如何比较供应商？",
+      "同一转接场景只改变客户异议，保持标准一致，请各家指出反馈依据的原句。"
+    ],
+    "ja": [
+      "各社をどう比べますか？",
+      "同じ引き継ぎ場面で顧客の反論だけを変え、共通基準でフィードバックの根拠を示せるか確認します。"
+    ]
+  },
+  "technical-requirements": {
+    "en": [
+      "What if the corporate microphone is blocked?",
+      "Run the browser exercise here without audio. For a voice pilot, check site permissions and headset input on a managed device with IT before scheduling the cohort."
+    ],
+    "ko": [
+      "회사 기기에서 마이크가 차단되면요?",
+      "이 페이지의 글쓰기 실습은 음성 없이 가능합니다. 음성 파일럿은 교육 일정 확정 전에 IT 담당자와 회사 기기의 사이트 권한과 헤드셋 입력을 확인하세요."
+    ],
+    "zh": [
+      "公司禁用麦克风怎么办？",
+      "本页可做文字练习。语音试点前请与 IT 在受管设备上检查网站权限和耳机输入。"
+    ],
+    "ja": [
+      "マイクが使えない場合は？",
+      "このページは文字で練習できます。音声試行の前にIT担当と管理端末の権限、ヘッドセット入力を確認します。"
+    ]
+  },
+  "trust-security": {
+    "en": [
+      "Which data crosses into the practice service?",
+      "The writing exercise on this page keeps drafts in the browser. A live session runs in a separate application. Agree on transcript access, retention and deletion with the pilot owner before using real cases."
+    ],
+    "ko": [
+      "어떤 데이터가 실습 서비스로 넘어가나요?",
+      "이 페이지의 작성 연습은 브라우저 안에서 처리합니다. 실시간 실습은 별도 앱에서 진행합니다. 실제 사례 사용 전 대화 기록의 열람 권한, 보관 기간과 삭제 절차를 협의하세요."
+    ],
+    "zh": [
+      "哪些数据进入练习服务？",
+      "本页草稿只在浏览器处理。实时练习运行在独立应用中，使用真实案例前需确认记录访问、保存与删除。"
+    ],
+    "ja": [
+      "どのデータがサービスに渡りますか？",
+      "このページの下書きはブラウザ内で扱います。実際の演習は別アプリで行い、事前に閲覧権限、保存期間、削除を確認します。"
+    ]
+  },
+  "pricing": {
+    "en": [
+      "How should I compare pilot costs?",
+      "For a team of 20 doing two attempts each, request a quote for 40 sessions. Confirm text or voice usage, scenario setup and facilitator time before comparing totals."
+    ],
+    "ko": [
+      "파일럿 비용을 어떻게 비교하나요?",
+      "20명이 두 번씩 실습한다면 40회 기준으로 견적을 요청하세요. 텍스트·음성 사용량, 시나리오 설계비, 강사 시간을 포함하는지 확인하세요."
+    ],
+    "zh": [
+      "怎么比较试点成本？",
+      "20人各练两次，按40次询价。确认是否含文字或语音用量、场景设计与讲师时间。"
+    ],
+    "ja": [
+      "試行費用をどう比べますか？",
+      "20人が2回ずつなら40回で見積もりを取り、文字・音声の利用料、設計費、講師時間を確認します。"
+    ]
+  },
+  "contact": {
+    "en": [
+      "What makes a useful demo request?",
+      "“Twelve managers need to address a second late handoff. Show us one defensive reply and how to assess ownership.” Use fictional roles and omit names and customer records."
+    ],
+    "ko": [
+      "데모 요청서에는 무엇을 쓰나요?",
+      "“관리자 12명이 두 번째 인수인계 지연을 다룹니다. 팀원의 방어적 반응과 책임 행동의 평가 방법을 보여주세요.” 실명이나 고객 기록은 빼세요."
+    ],
+    "zh": [
+      "如何写演示需求？",
+      "“12位主管要处理第二次交接延误。请展示员工的防御性回答及责任行为评价。”请勿填写真名和客户记录。"
+    ],
+    "ja": [
+      "デモの依頼例は？",
+      "「管理者12人が2度目の引き継ぎ遅延を扱います。反発への対応と責任行動の評価を見せてください」。実名や顧客記録は避けます。"
+    ]
+  },
+  "faq": {
+    "en": [
+      "Why can I see a sample but no live launch button?",
+      "The practice page uses a scripted example. A direct launch needs an approved published version in your language. If it is unavailable, prepare a request using the scenario brief."
+    ],
+    "ko": [
+      "예시는 보이는데 실습 버튼이 없는 이유는 무엇인가요?",
+      "이 페이지는 작성된 대화 예시입니다. 바로 실행하려면 해당 언어의 공개 버전이 승인돼야 합니다. 연결되지 않으면 실습 안내에서 데모 요청서를 준비하세요."
+    ],
+    "zh": [
+      "为什么有示例却无法直接启动？",
+      "示例是预写对话。直接启动需要获批且支持当前语言的发布版本，否则可从场景简介准备演示请求。"
+    ],
+    "ja": [
+      "例があるのに開始できないのはなぜ？",
+      "例は台本です。直接開始には選択言語で承認済みの公開版が必要です。利用できない場合は演習概要から相談を準備できます。"
+    ]
+  },
+  "resources": {
+    "en": [
+      "Which document should my team bring?",
+      "Use the practice guide to design the session, the one-page brief to ask for approval and the sample report to review results after both attempts."
+    ],
+    "ko": [
+      "단계별로 어떤 자료를 보나요?",
+      "설계할 때는 실습 가이드, 승인 요청에는 한 장 요약, 두 차례 실습이 끝나면 예시 보고서를 활용하세요."
+    ],
+    "zh": [
+      "各阶段用什么资料？",
+      "设计用练习指南，审批用单页摘要，两次练习后用报告示例复盘。"
+    ],
+    "ja": [
+      "段階ごとの資料は？",
+      "設計は演習ガイド、承認は1枚の要約、2回の演習後はレポート例を使います。"
+    ]
+  },
+  "solutions": {
+    "en": [
+      "Should we start with a job title or an industry?",
+      "Choose the decision that carries the greatest risk. A contact center can start with handoff ownership, while an insurance team can test whether agents avoid promising payment."
+    ],
+    "ko": [
+      "직무와 산업 중 어디에서 시작하나요?",
+      "실수했을 때 영향이 큰 결정부터 고르세요. 상담센터는 이관 책임을, 보험팀은 지급 확약 없이 검토 절차를 안내하는지 확인할 수 있습니다."
+    ],
+    "zh": [
+      "先选岗位还是行业？",
+      "从高风险决策开始。呼叫中心检查交接责任，保险团队检查能否在不承诺赔付时解释流程。"
+    ],
+    "ja": [
+      "職種と業種のどちらから？",
+      "失敗の影響が大きい判断から選びます。窓口なら引き継ぎ責任、保険なら支払いを確約せず手順を説明できるかです。"
+    ]
+  }
+}

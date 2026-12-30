@@ -1,0 +1,310 @@
+{
+  "insurance": {
+    "en": [
+      "Can I tell the contractor to start today?",
+      "The quote is ₩350,000 above our review. Which items account for that gap? I’ll call at three with the review status. I can’t confirm payment today.",
+      "The caller knows what will be reviewed at three."
+    ],
+    "ko": [
+      "오늘 바로 공사를 맡겨도 되죠?",
+      "견적과 검토 금액의 차이가 35만 원입니다. 어떤 항목에서 차이가 났는지 같이 볼까요? 지급 여부는 아직 미정이고, 오후 세 시에 제가 검토 상황을 알려드리겠습니다.",
+      "세 시에 확인할 내용과 미정인 지급 여부를 구분했습니다."
+    ],
+    "zh": [
+      "今天可以让师傅开工吗？",
+      "报价比审核金额高35万韩元。我们一起核对差额来自哪些项目好吗？目前还不能确认赔付，下午三点我会致电说明审核进度。",
+      "客户知道三点会收到进度说明，赔付仍待确认。"
+    ],
+    "ja": [
+      "今日、工事を発注してもいいですか？",
+      "見積額と確認額には35万ウォンの差があります。どの項目で差が出たか一緒に確認できますか。お支払いは未定ですが、15時に私から審査状況をお伝えします。",
+      "15時の連絡内容と支払いの判断を区別しています。"
+    ]
+  },
+  "technology": {
+    "en": [
+      "What if the numbers still disagree on Saturday?",
+      "If totals differ, can we keep Monday read-only and have the migration lead approve writes after reconciliation?",
+      "The team can name the stop condition and the person who can lift it."
+    ],
+    "ko": [
+      "토요일에도 합계가 안 맞으면요?",
+      "합계가 다르면 월요일엔 조회만 열고, 대사가 끝난 뒤 전환 책임자가 쓰기 권한을 승인하는 걸로 할까요?",
+      "전환을 멈출 조건과 재개를 승인할 담당자가 분명합니다."
+    ],
+    "zh": [
+      "周六合计数仍对不上怎么办？",
+      "如果合计不符，周一先开放只读模式，核对完再由迁移负责人批准写入，可以吗？",
+      "说明了暂停的条件和恢复写入的批准人。"
+    ],
+    "ja": [
+      "土曜も合計が合わなかったら？",
+      "差が残れば月曜は閲覧のみにし、照合後に移行責任者が書き込みを承認する形でいかがですか。",
+      "停止条件と再開の承認者を明示しています。"
+    ]
+  },
+  "telecommunications": {
+    "en": [
+      "Our lunch queue is growing. When will this be fixed?",
+      "Are all terminals down at both stores? I’ll check the busiest one first and call at 12:25 even if we still have no repair time.",
+      "The update has a deadline even while recovery is uncertain."
+    ],
+    "ko": [
+      "점심 손님이 줄을 섰는데 언제 복구되나요?",
+      "두 매장 모두 모든 단말기가 멈췄나요? 대기 줄이 긴 매장부터 확인하고, 복구 시각이 안 나와도 12시 25분에 제가 전화드리겠습니다.",
+      "복구 시각을 단정하지 않고 다음 연락 시각을 정했습니다."
+    ],
+    "zh": [
+      "午餐时间排着长队，何时恢复？",
+      "两家店的所有终端都停了吗？我先查排队较长的那家。即使还没有恢复时间，我也会在12点25分回电。",
+      "恢复时间未定，回电时间明确。"
+    ],
+    "ja": [
+      "昼の行列が伸びています。復旧はいつですか？",
+      "両店の全端末が止まっていますか。行列の長い店舗から確認し、復旧時刻が未定でも12時25分に私からご連絡します。",
+      "復旧時刻が未定でも次の連絡時刻を示しています。"
+    ]
+  },
+  "financial-services": {
+    "en": [
+      "Yesterday’s agent already approved it. Why wait?",
+      "I see a review request for the ₩180,000 fee. May I check the transaction with you? Our fees team will confirm the decision after review.",
+      "The answer distinguishes a request from an approval and names the reviewer."
+    ],
+    "ko": [
+      "어제 승인까지 났는데 왜 기다려야 하죠?",
+      "기록에는 18만 원 수수료 검토 요청으로 남아 있습니다. 해당 거래를 함께 확인해도 될까요? 수수료 심사팀에서 검토 후 결과를 안내드립니다.",
+      "요청과 승인을 구분하고 결과를 알릴 담당 부서를 밝혔습니다."
+    ],
+    "zh": [
+      "昨天已经批准了，为什么还要等？",
+      "记录显示已申请复核18万韩元的手续费。能和您核对这笔交易吗？费用审核组会在复核后告知结果。",
+      "区分了申请和批准，并指出了审核部门。"
+    ],
+    "ja": [
+      "昨日承認されたのに、なぜ待つのですか？",
+      "記録には18万ウォンの手数料の確認依頼とあります。取引を一緒に確認できますか。審査後に手数料担当から結果をご案内します。",
+      "依頼と承認を区別し、担当部署を伝えています。"
+    ]
+  },
+  "education": {
+    "en": [
+      "Does making every slide count for nothing?",
+      "Your slides count toward the final work. For collaboration, where in the two meeting notes did the team discuss a draft? Could you invite a review before the next deadline?",
+      "The learner can distinguish the two criteria and try one new action."
+    ],
+    "ko": [
+      "제가 슬라이드를 다 만든 건 의미가 없나요?",
+      "자료 제작은 결과물 평가에 반영돼요. 협업 항목은 회의록 두 건에서 초안을 함께 검토한 부분을 찾아볼까요? 다음엔 마감 전에 동료 검토를 요청해 보면 어떨까요?",
+      "제작과 협업을 구분하고 다음 행동을 제안했습니다."
+    ],
+    "zh": [
+      "所有幻灯片都是我做的，这不算吗？",
+      "制作计入成果分。我们能在两份纪要里找找一起审阅初稿的记录吗？下次能在截止前邀请同伴审阅吗？",
+      "区分了成果和协作，并提出下次行动。"
+    ],
+    "ja": [
+      "全スライドを作ったのに評価されないのですか？",
+      "資料作成は成果物に反映されます。協働については、議事録2件で初稿を一緒に検討した箇所を探しましょう。次回は締切前にレビューを頼めますか。",
+      "成果と協働を区別し、次の行動を提案しています。"
+    ]
+  },
+  "human-resources": {
+    "en": [
+      "We all contributed. What would you like me to explain?",
+      "Which change did you personally choose? How did you compare the two groups to establish the two-week difference?",
+      "Two questions separate individual judgment from the team’s reported result."
+    ],
+    "ko": [
+      "다 같이 했는데 어떤 걸 말씀드릴까요?",
+      "직접 선택한 변경 사항 하나를 말씀해 주시겠어요? 적응 기간이 2주 줄었다는 건 어떤 두 집단을 비교해 확인하셨나요?",
+      "본인의 결정과 팀 성과의 측정 근거를 따로 질문했습니다."
+    ],
+    "zh": [
+      "大家都参与了，您想听哪一部分？",
+      "哪一项调整由您亲自决定？为了确认缩短了两周，您比较了哪两组人？",
+      "分别询问个人决策和团队成果的依据。"
+    ],
+    "ja": [
+      "全員で進めました。何をお話しすればいいですか？",
+      "ご自身で決めた変更を一つ教えてください。2週間の短縮はどの二つの集団を比べて確認しましたか。",
+      "個人の判断とチーム成果の根拠を別々に尋ねています。"
+    ]
+  },
+  "contact-centers": {
+    "en": [
+      "Will the next person make me start over?",
+      "I see you reinstalled and signed in again. Did the same error appear at checkout? I’ll pass both steps to billing and stay on until they take the call.",
+      "Only the missing fact is requested. The agent owns the handoff."
+    ],
+    "ko": [
+      "다음 분께 또 처음부터 말해야 하나요?",
+      "재설치와 재로그인까지 하신 기록을 봤습니다. 결제 단계에서 같은 오류가 났나요? 두 조치를 결제팀에 전달하고 연결될 때까지 제가 함께 있겠습니다.",
+      "빠진 사실만 묻고 이관이 완료될 때까지 책임졌습니다."
+    ],
+    "zh": [
+      "转接后还得从头说吗？",
+      "我看到了重装和重新登录的记录。结账时还是同一个错误吗？我会把这两步告诉支付组，等对方接听后再挂断。",
+      "只确认缺失信息，并负责交接。"
+    ],
+    "ja": [
+      "また最初から説明するんですか？",
+      "再インストールと再ログインは記録で確認しました。決済時も同じエラーでしたか。決済担当に両方伝え、つながるまで私が対応します。",
+      "不足分だけを確認し、引き継ぎまで担当しています。"
+    ]
+  },
+  "enterprise": {
+    "en": [
+      "Both translations are ready. Can we launch together?",
+      "Let both regions score the same three replies independently. If they disagree on a required behavior, pause rollout and review the exact lines together.",
+      "The release decision depends on a shared behavioral standard."
+    ],
+    "ko": [
+      "번역이 끝났으니 동시에 시작해도 되죠?",
+      "두 지역이 같은 답변 세 개를 독립적으로 채점해 보죠. 필수 행동에 대한 판정이 다르면 확대를 멈추고 근거 문장을 함께 검토하겠습니다.",
+      "공통 행동 기준에 따라 확대를 보류할 조건을 정했습니다."
+    ],
+    "zh": [
+      "翻译好了，可以同步上线吗？",
+      "请两地独立评阅同样的三段回答。若对必需行为的判断不同，就暂缓推广，共同核对原话。",
+      "用共同的行为标准决定是否推广。"
+    ],
+    "ja": [
+      "翻訳済みなら同時に始められますよね？",
+      "同じ回答3件を両地域で独立採点しましょう。必須行動の判定が違えば展開を保留し、根拠の発言を一緒に確認します。",
+      "共通の行動基準で展開を保留する条件を決めています。"
+    ]
+  },
+  "leadership-development": {
+    "en": [
+      "You moved the deadline. How is this all on me?",
+      "I changed priorities and the review team lost a day. What got blocked? Which part can you own by Thursday, and can we check progress Wednesday?",
+      "The manager acknowledges their part and negotiates a checkpoint."
+    ],
+    "ko": [
+      "우선순위를 바꾸신 건 팀장님인데 왜 제 책임이죠?",
+      "제가 우선순위를 바꿨고 검토팀은 하루를 잃었어요. 어디서 막혔나요? 목요일까지 직접 맡을 수 있는 범위를 정하고 수요일에 같이 확인할까요?",
+      "관리자가 자신의 몫을 인정하고 중간 점검일을 제안했습니다."
+    ],
+    "zh": [
+      "是您改了优先级，为什么全怪我？",
+      "我调整了优先级，审核组少了一天。卡在哪里了？你周四前能负责哪部分？我们周三一起看进度好吗？",
+      "主管承认自己的影响并提议中途检查。"
+    ],
+    "ja": [
+      "優先順位を変えたのは上司なのに、私の責任ですか？",
+      "私が優先順位を変え、確認期間が1日減りました。どこで詰まりましたか。木曜までに担当できる範囲を決めて水曜に進捗を確認しませんか。",
+      "上司が自分の関与を認め、途中確認を提案しています。"
+    ]
+  },
+  "sales-enablement": {
+    "en": [
+      "Finance won’t take another call. Just email me.",
+      "Of course. Will they compare annual cost or switching risk? I’ll send one page on that today. Can we review their questions on Friday?",
+      "The buyer has a reason to reply and a date to reconnect."
+    ],
+    "ko": [
+      "재무팀은 통화할 시간 없어요. 메일만 주세요.",
+      "네. 재무팀이 비교할 건 연간 비용인가요, 전환 위험인가요? 그 기준에 맞춰 오늘 한 장으로 보내고 금요일에 나온 질문을 같이 볼까요?",
+      "자료를 고를 기준과 다음 대화 날짜를 제안했습니다."
+    ],
+    "zh": [
+      "财务没空接电话，发邮件就好。",
+      "好的。财务更关注年费还是切换风险？今天我按这个标准发一页说明，周五一起看他们的问题好吗？",
+      "提出了材料的选择依据和跟进日期。"
+    ],
+    "ja": [
+      "財務は電話に出られません。メールだけで。",
+      "承知しました。財務が比較するのは年間費用と移行リスクのどちらですか。今日1枚にまとめて送り、金曜に質問を一緒に確認しませんか。",
+      "資料の選定基準と次の対話の日を提案しています。"
+    ]
+  },
+  "customer-service": {
+    "en": [
+      "Can you promise it will arrive before the exhibition closes?",
+      "We missed yesterday’s call and you have one day left. I can check local pickup now. I’ll call by two even if the carrier hasn’t confirmed delivery.",
+      "The customer gets an immediate option and a reliable update."
+    ],
+    "ko": [
+      "전시 끝나기 전에 온다고 확답할 수 있어요?",
+      "어제 연락을 못 드려 이제 하루밖에 안 남았네요. 지금 현장 수령이 가능한지 확인하고, 배송 확답이 없어도 두 시까지 제가 연락드리겠습니다.",
+      "당장 확인할 대안과 다음 연락 시간을 제시했습니다."
+    ],
+    "zh": [
+      "能保证闭展前送到吗？",
+      "昨天我们没回电，现在只剩一天。我马上查能否自提，即使承运方还没确认，我也会在两点前联系您。",
+      "给出了可立即核实的替代方案和回电时间。"
+    ],
+    "ja": [
+      "閉幕前に必ず届きますか？",
+      "昨日ご連絡できず、残り1日ですね。今すぐ現地受け取りを確認し、配送の確約がなくても14時までに私からご連絡します。",
+      "すぐに確認できる代案と連絡時刻を示しています。"
+    ]
+  },
+  "talent-development": {
+    "en": [
+      "Twenty people finished. Can we claim twenty improved?",
+      "We can compare sixteen pairs. Could team leads check whether each rep agrees a callback time on one call before and one after training?",
+      "The denominator is explicit and a named observer checks the same behavior twice."
+    ],
+    "ko": [
+      "20명이 끝냈으니 20명이 향상됐다고 보고해도 되죠?",
+      "전후 비교가 가능한 건 16명입니다. 팀장이 교육 전후 통화 한 건씩에서 상담사가 회신 시각을 합의했는지 같은 기준으로 확인하면 어떨까요?",
+      "비교 가능한 인원과 같은 행동을 두 번 관찰할 담당자를 명시했습니다."
+    ],
+    "zh": [
+      "20人完成了，可以说20人都进步了吗？",
+      "只有16人有前后数据。请组长在培训前后各听一通电话，用同一标准检查是否约定回电时间，好吗？",
+      "明确了可比人数、观察人和重复观察的行为。"
+    ],
+    "ja": [
+      "20人が完了したので全員が改善したと言えますか？",
+      "前後を比べられるのは16人です。研修前後の通話を各1件、折り返し時刻の合意があったかリーダーに同じ基準で確認してもらいませんか。",
+      "比較人数と同じ行動を2回確認する担当者を明示しています。"
+    ]
+  },
+  "employee-onboarding": {
+    "en": [
+      "Can you publish now and get approval later?",
+      "The draft is ready. The final change still needs review. If the owner is unavailable at eleven, I’ll ask the duty lead to name a backup before release.",
+      "The learner states what is pending and when to escalate."
+    ],
+    "ko": [
+      "일단 올리고 나중에 승인받으면 안 될까요?",
+      "초안은 완성됐지만 마지막 변경은 검토 전입니다. 11시에도 담당자가 부재중이면 게시 전에 당직 리더에게 대체 승인자 지정을 요청하겠습니다.",
+      "미결 사항과 상위 보고 시점을 밝혔습니다."
+    ],
+    "zh": [
+      "可以先发再批吗？",
+      "初稿已完成，最后一项改动还没审核。如果11点负责人仍不在，我会在发布前请值班主管指定替补审批人。",
+      "说明了待审事项和升级时间。"
+    ],
+    "ja": [
+      "先に公開して後で承認を取れますか？",
+      "草案は完成していますが最終変更は未確認です。11時に担当者が不在なら、公開前に当番責任者へ代理承認者の指名を依頼します。",
+      "未確認事項と報告時刻を示しています。"
+    ]
+  },
+  "training-providers": {
+    "en": [
+      "Why not split the difference and give a six?",
+      "Which words earned the four and the eight? Let’s agree on what counts as a commitment and independently score a fresh response before Friday.",
+      "Reviewers test their revised rule on an unseen answer."
+    ],
+    "ko": [
+      "그냥 평균인 6점을 주면 안 될까요?",
+      "4점과 8점을 준 근거 문장을 각각 짚어 볼까요? 무엇을 약속으로 볼지 합의하고 금요일 전까지 새 답변을 각자 채점해 보죠.",
+      "기준을 맞춘 후 처음 보는 답변에 독립적으로 적용합니다."
+    ],
+    "zh": [
+      "取平均给6分不行吗？",
+      "4分和8分各依据哪句话？我们先约定怎样才算承诺，再在周五前各自给一份新回答评分。",
+      "对齐标准后独立评阅陌生回答。"
+    ],
+    "ja": [
+      "平均の6点でよいのでは？",
+      "4点と8点の根拠になった言葉をそれぞれ挙げませんか。約束の定義を合わせ、金曜までに別の回答を各自で採点しましょう。",
+      "基準を合わせ、初見の回答で独立して試します。"
+    ]
+  }
+}

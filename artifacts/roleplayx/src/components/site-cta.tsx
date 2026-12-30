@@ -12,5 +12,7 @@ const buttonVariants = cva('button', {
 export type CTAProps = ComponentPropsWithoutRef<'a'> & {href:string;variant?: 'primary'|'outline'|'light'|'ink'};
 
 export function CTA({variant, className, href, ...props}: CTAProps) {
+  // Cross-origin launches require a document navigation, not history.pushState.
+  if (/^https:\/\//i.test(href)) return <a href={href} className={twMerge(clsx(buttonVariants({variant}), className))} {...props} />;
   return <Link href={href} className={twMerge(clsx(buttonVariants({variant}), className))} {...props} />;
 }

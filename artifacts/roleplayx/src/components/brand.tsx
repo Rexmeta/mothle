@@ -2,7 +2,7 @@ import {Language} from './language';
 import {Link} from 'wouter';
 import {AudioLines} from 'lucide-react';
 import messages from '@/messages/en.json';
-import {appLink, clientEnv} from '@/lib/config';
+import {serviceEntry,appLink, clientEnv} from '@/lib/config';
 import {getNavigation, legalLinks} from '@/lib/navigation';
 import {TrackedLink} from './integrations';
 import {NavEntry, SiteNavigation} from './site-navigation';
@@ -18,7 +18,7 @@ function navigationLabels() {
     platform:t('platform'), solutions:t('solutions'), experiences:t('experiences'),
     resources:t('resources'), company:t('company'),
   });
-  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:appLink(clientEnv('ROLEPLAYX_LOGIN_PATH'))}};
+  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:appLink(clientEnv('ROLEPLAYX_LOGIN_PATH')) || serviceEntry}};
 }
 
 export function Header() {
@@ -47,7 +47,7 @@ export function Footer() {
       <div className="footer-brand"><div><Logo/><p>AI roleplay for conversations that shape how people work.</p></div>
         <div className="footer-account">
           <NavEntry item={account} comingSoon={comingSoon}/>
-          {signup && <Link className="nav-entry" href={signup}>Sign up</Link>}
+          {signup && <a className="nav-entry" href={signup}>Sign up</a>}
           <Link className="nav-entry" href="/pricing/">{t('pricing')}</Link>
         </div>
       </div>
