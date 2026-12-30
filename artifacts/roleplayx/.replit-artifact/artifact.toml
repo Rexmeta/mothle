@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "RoleplayX"
+description = "RoleplayX helps workplace learning teams prepare people for important conversations through realistic AI roleplay scenarios, practice tools, and behavioral feedback."
+version = "1.0.0"
+id = "artifacts/roleplayx"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22634
+
+[services.development]
+run = "pnpm --filter @workspace/roleplayx run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/roleplayx", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/roleplayx/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22634"
+BASE_PATH = "/"
