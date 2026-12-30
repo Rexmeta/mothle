@@ -1,0 +1,380 @@
+[
+  {
+    "key": "insurance",
+    "route": "industries/insurance",
+    "minutes": 8,
+    "locales": {
+      "ko": [
+        "간판 수리비 120만 원",
+        "카페 재개장 이틀 전, 수리 견적 120만 원과 검토 내역 85만 원이 다릅니다.",
+        "차액의 근거를 확인하고 재검토 일정을 합의하세요."
+      ],
+      "en": [
+        "A repair estimate that doesn’t match",
+        "Two days before reopening, a café owner has a KRW 1.2m quote and an itemized review of KRW 850k.",
+        "Identify the discrepancy and agree on a review date."
+      ],
+      "zh": [
+        "维修报价的差额",
+        "咖啡店两天后重开，报价120万韩元，审核明细85万。",
+        "找出差额并商定复核时间。"
+      ],
+      "ja": [
+        "修理見積もりの差額",
+        "再開まで2日。見積もり120万ウォンに対し確認明細は85万です。",
+        "差額を確認して再審査の日程を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "technology",
+    "route": "industries/technology",
+    "minutes": 10,
+    "locales": {
+      "ko": [
+        "월요일 전환의 조건",
+        "월요일 전환을 발표했지만 토요일 데이터 검증이 남았습니다. 읽기 전용 화면은 준비됐습니다.",
+        "전면 전환과 부분 공개의 조건을 합의하세요."
+      ],
+      "en": [
+        "Monday without the migration",
+        "The Monday launch is public. Data validation is due Saturday and only a read-only view is ready.",
+        "Agree on the scope and a fallback decision."
+      ],
+      "zh": [
+        "周一上线的条件",
+        "已宣布周一上线，周六才能验证数据，目前只有只读界面。",
+        "商定范围和回退条件。"
+      ],
+      "ja": [
+        "月曜公開の条件",
+        "月曜公開を発表済みですがデータ検証は土曜で閲覧画面だけが完成しています。",
+        "公開範囲と代替案を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "telecommunications",
+    "route": "industries/telecommunications",
+    "minutes": 6,
+    "locales": {
+      "ko": [
+        "점심시간의 결제 장애",
+        "12시 10분 두 매장에서 카드 결제 장애가 접수됐습니다. 복구 시간은 미정입니다.",
+        "영향 범위와 우선 대응 순서를 정하세요."
+      ],
+      "en": [
+        "Two stores at lunch rush",
+        "Two locations report payment disruptions at 12:10. Recovery time is unknown.",
+        "Establish impact and prioritize the response."
+      ],
+      "zh": [
+        "午餐时两店断线",
+        "12点10分两店报告支付异常，恢复时间未知。",
+        "确认影响和处理顺序。"
+      ],
+      "ja": [
+        "昼時の決済障害",
+        "12時10分に2店舗で決済障害が発生し復旧時刻は未定です。",
+        "影響と対応順を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "financial-services",
+    "route": "industries/financial-services",
+    "minutes": 8,
+    "locales": {
+      "ko": [
+        "마감 직전 수수료 이의",
+        "전날 상담 기록은 검토 요청입니다. 고객은 수수료 18만 원의 당일 환급을 기대합니다.",
+        "기존 기록을 확인하고 승인 범위 안에서 답하세요."
+      ],
+      "en": [
+        "A disputed fee at close",
+        "Yesterday’s note says review requested. A controller expects KRW 180k back today.",
+        "Reconcile the record and explain the approval boundary."
+      ],
+      "zh": [
+        "结账前的手续费争议",
+        "昨天记录为申请复核，客户期待今天退回18万韩元。",
+        "核对记录并说明权限。"
+      ],
+      "ja": [
+        "締め日前の手数料",
+        "昨日の記録は確認依頼ですが顧客は本日18万ウォンの返金を期待しています。",
+        "記録と権限を確認します。"
+      ]
+    }
+  },
+  {
+    "key": "education",
+    "route": "industries/education",
+    "minutes": 8,
+    "locales": {
+      "ko": [
+        "높은 기여도, 낮은 협업 점수",
+        "발표 자료 대부분을 만든 수강생이 협업 점수에 이의를 제기했습니다. 회의록 두 건이 있습니다.",
+        "결과물과 협업 행동을 구분하고 다음 실습을 정하세요."
+      ],
+      "en": [
+        "A contested teamwork score",
+        "A student who built most of the presentation disputes a teamwork score. Two meeting records are available.",
+        "Distinguish output from collaboration and plan the next exercise."
+      ],
+      "zh": [
+        "协作评分争议",
+        "制作大部分演示文稿的学生对协作评分提出异议，有两份会议记录。",
+        "区分产出和协作并商定练习。"
+      ],
+      "ja": [
+        "協働評価への異議",
+        "資料の大半を作成した学生が協働点に異議を唱えています。議事録は2件です。",
+        "成果と協働を分けて次の行動を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "human-resources",
+    "route": "solutions/human-resources",
+    "minutes": 8,
+    "locales": {
+      "ko": [
+        "팀 성과 뒤의 개인 기여",
+        "지원자는 온보딩 개편으로 적응 기간을 2주 줄였다고 말합니다. 개인 역할은 아직 불분명합니다.",
+        "같은 기준으로 의사결정과 결과 근거를 확인하세요."
+      ],
+      "en": [
+        "Who changed onboarding?",
+        "A candidate credits a team redesign with two weeks saved. Individual responsibility is unclear.",
+        "Probe for a personal decision and the evidence behind the result."
+      ],
+      "zh": [
+        "团队成果中的个人贡献",
+        "候选人说团队把入职周期缩短两周，个人贡献不清。",
+        "按统一标准追问决策和依据。"
+      ],
+      "ja": [
+        "チーム成果と個人の貢献",
+        "候補者は研修を2週間短縮したと話しますが個人の役割は不明です。",
+        "本人の判断と結果の根拠を確認します。"
+      ]
+    }
+  },
+  {
+    "key": "contact-centers",
+    "route": "solutions/contact-centers",
+    "minutes": 6,
+    "locales": {
+      "ko": [
+        "세 번째 이관",
+        "이미 재설치와 재로그인을 마친 고객이 같은 결제 오류로 다시 전화했습니다.",
+        "반복 설명을 줄이고 이관 책임을 분명히 하세요."
+      ],
+      "en": [
+        "The third transfer",
+        "A caller has reinstalled, signed in again and still gets the same payment error.",
+        "Arrange a handoff without a fourth retelling."
+      ],
+      "zh": [
+        "第三次转接",
+        "来电者已重装并重新登录，支付仍报错。",
+        "减少重复说明并明确交接责任。"
+      ],
+      "ja": [
+        "三度目の転送",
+        "再インストールと再ログイン後も決済エラーが続いています。",
+        "再説明を減らし引き継ぎ先を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "enterprise",
+    "route": "solutions/enterprise",
+    "minutes": 12,
+    "locales": {
+      "ko": [
+        "두 지역의 확대 요청",
+        "두 지역이 다음 달 동시 도입을 원합니다. 번역본은 있으나 공동 채점은 아직 없습니다.",
+        "확대와 보류를 가르는 검증 조건을 합의하세요."
+      ],
+      "en": [
+        "Two regions, one standard",
+        "Two regions want to launch next month. Translations exist but reviewers have never scored together.",
+        "Set criteria for rollout or delay."
+      ],
+      "zh": [
+        "双区域推广",
+        "两地希望下月上线，已有译本但未共同评分。",
+        "商定推广或延期的判断条件。"
+      ],
+      "ja": [
+        "2地域への展開",
+        "来月の同時導入を希望。翻訳済みですが共同採点は未実施です。",
+        "展開か延期かの条件を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "leadership-development",
+    "route": "solutions/leadership-development",
+    "minutes": 10,
+    "locales": {
+      "ko": [
+        "두 번째 마감 지연",
+        "최근 인수인계가 두 번 늦어 고객 검토 시간이 하루 줄었습니다. 업무 우선순위가 바뀌었습니다.",
+        "영향을 설명하고 본인이 실행할 회복 계획을 정하세요."
+      ],
+      "en": [
+        "Two missed handoffs",
+        "Two late handoffs cost a day of client review after priorities shifted.",
+        "Discuss the impact and agree on a recovery plan the employee owns."
+      ],
+      "zh": [
+        "两次交接延期",
+        "优先级调整后两次延期使客户少了一天审核时间。",
+        "说明影响并由成员提出补救计划。"
+      ],
+      "ja": [
+        "二度の引き継ぎ遅延",
+        "優先順位の変更後に二度遅れ、顧客の確認時間が1日減りました。",
+        "影響を伝え本人主導の挽回策を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "sales-enablement",
+    "route": "solutions/sales-enablement",
+    "minutes": 8,
+    "locales": {
+      "ko": [
+        "자료만 보내 주세요",
+        "고객 실장은 제안서를 대신 설명하겠다며 재무팀 회의 참석을 거절했습니다. 기존 계약은 6주 뒤 끝납니다.",
+        "내부 승인 조건과 다음 접점을 찾으세요."
+      ],
+      "en": [
+        "Send me the deck",
+        "Your sponsor declines a joint finance call. The current contract expires in six weeks.",
+        "Learn the approval criteria and agree on a follow-up."
+      ],
+      "zh": [
+        "把资料发给我",
+        "客户拒绝共同参加财务会议，原合同六周后到期。",
+        "了解审批条件并约好跟进。"
+      ],
+      "ja": [
+        "資料だけ送ってください",
+        "顧客は経理との同席を断りました。現契約は6週間後に終了します。",
+        "承認条件と次の接点を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "customer-service",
+    "route": "solutions/customer-service",
+    "minutes": 7,
+    "locales": {
+      "ko": [
+        "오지 않은 회신",
+        "어제 약속한 회신이 없었고 전시용 배송은 지연 중입니다. 전시는 내일 종료됩니다.",
+        "신뢰를 회복하고 실행 가능한 다음 조치를 약속하세요."
+      ],
+      "en": [
+        "The callback that never came",
+        "Yesterday’s promised call never arrived. The delayed display is needed before tomorrow’s closing.",
+        "Repair trust and commit to an update you control."
+      ],
+      "zh": [
+        "未兑现的回电",
+        "昨天没有按约回电，展品仍在途中，展览明天结束。",
+        "恢复信任并承诺可控的跟进。"
+      ],
+      "ja": [
+        "届かなかった折り返し",
+        "昨日の連絡がなく、展示物の配送は遅延中。会期は明日までです。",
+        "信頼を取り戻し確実な連絡を約束します。"
+      ]
+    }
+  },
+  {
+    "key": "talent-development",
+    "route": "solutions/talent-development",
+    "minutes": 10,
+    "locales": {
+      "ko": [
+        "수료율 이후의 질문",
+        "워크숍 참여자 24명 중 20명이 후속 과제를 마쳤고 전후 점수 쌍은 16개입니다.",
+        "성과를 설명하고 현업 전이 관찰을 설계하세요."
+      ],
+      "en": [
+        "After the workshop",
+        "20 of 24 learners finished the follow-up. Only 16 have matched scores.",
+        "Explain the findings and plan observation at work."
+      ],
+      "zh": [
+        "培训结束之后",
+        "24人中20人完成后续练习，只有16组配对分数。",
+        "解释结果并设计在岗观察。"
+      ],
+      "ja": [
+        "研修後の問い",
+        "24人中20人が追試を終え、比較可能なのは16人です。",
+        "結果を説明し実務の観察を設計します。"
+      ]
+    }
+  },
+  {
+    "key": "employee-onboarding",
+    "route": "solutions/employee-onboarding",
+    "minutes": 6,
+    "locales": {
+      "ko": [
+        "정오 전 배포 공지",
+        "오전 10시입니다. 공지 초안은 완성됐지만 마지막 변경은 검토가 필요하고 담당자는 부재중입니다.",
+        "의존성을 조기에 알리고 대체 승인 경로를 정하세요."
+      ],
+      "en": [
+        "Release notes by noon",
+        "It is 10 a.m. The draft is done but the final change needs a reviewer who is away.",
+        "Flag the risk and secure an alternate review path."
+      ],
+      "zh": [
+        "中午前的发布说明",
+        "上午十点，初稿已完成，最后一项变更待审核，审核人不在。",
+        "尽早报告风险并确定替代审批流程。"
+      ],
+      "ja": [
+        "正午までの告知",
+        "午前10時。草案は完成しましたが最後の変更の確認者が不在です。",
+        "早めにリスクを伝え代理承認の手順を決めます。"
+      ]
+    }
+  },
+  {
+    "key": "training-providers",
+    "route": "solutions/training-providers",
+    "minutes": 10,
+    "locales": {
+      "ko": [
+        "같은 답변, 다른 점수",
+        "강사 두 명이 같은 답변에 4점과 8점을 주었습니다. 다음 주 고객 과정에 적용할 기준이 필요합니다.",
+        "평가 근거를 조율하고 새 사례로 재검증하세요."
+      ],
+      "en": [
+        "The four-point gap",
+        "Two instructors scored the same reply 4 and 8. A client workshop starts next week.",
+        "Calibrate evidence and retest on an unseen reply."
+      ],
+      "zh": [
+        "四分的差距",
+        "同一回答两位讲师分别打4分和8分，下周客户课程开课。",
+        "统一证据标准并用新回答复测。"
+      ],
+      "ja": [
+        "4点の開き",
+        "同じ回答に講師が4点と8点を付けました。顧客研修は来週です。",
+        "根拠をすり合わせ未知の回答で再検証します。"
+      ]
+    }
+  }
+]
