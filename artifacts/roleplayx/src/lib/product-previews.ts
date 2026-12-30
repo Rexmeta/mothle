@@ -31,7 +31,7 @@ export const productPreviews = {
     brief: 'Fictional account · Renewal in six weeks · Budget owner absent',
     steps: [
       {action:'Review the call',evidence:'Buyer, 02:12 — “The team likes it. Finance won’t approve the increase this quarter.”',outcome:'The stated constraint is approval timing. Budget authority and the date of the next decision remain unverified.',next:'Practice identifying the budget owner and decision date before offering a concession.'},
-      {action:'Inspect the drill',evidence:'Buyer persona: an operations sponsor who wants to keep the tool but cannot approve a pricing change.',outcome:'Goal: acknowledge the timing constraint, ask who approves the decision, and agree to a next step with an owner and date.',next:'Use The Impossible Buyer as a related practice example.'},
+      {action:'Inspect the drill',evidence:'Buyer persona: an operations sponsor who wants to keep the tool but cannot approve a pricing change.',outcome:'Goal: acknowledge the timing constraint, ask who approves the decision, and agree to a next step with an owner and date.',next:'Practice asking an internal sponsor about the finance review.'},
       {action:'Compare attempts',evidence:'Attempt 1 — “We could discount this month.”\nAttempt 2 — “Who would need to review this, and when can we bring them in?”',outcome:'Attempt 2 asks about authority and timing. It still needs a confirmed meeting date before the next step is complete.',next:'Repeat with a buyer who can name the approver but is unwilling to book a meeting.'},
     ],
     boundary:'The website uses a scripted transcript and sample feedback. Deal import, CRM data access, and live AI coaching are planned.',
@@ -40,7 +40,7 @@ export const productPreviews = {
       ['A focused retry','Build the next roleplay around one observable behavior and compare attempts against the same rubric.'],
       ['A reviewable handoff','Let a manager review a suggested assignment or deal note before it changes another system.'],
     ],
-    related:['Try a related scenario','/experiences/impossible-buyer/'],
+    related:['Try a related scenario','/solutions/sales-enablement/'],
   },
   'product/ai-skills-coach': {
     label: 'AI Skills Coach',
@@ -61,7 +61,7 @@ export const productPreviews = {
       ['Human calibration','Make evidence, missing evidence, and disagreement visible for human review.'],
       ['Comparable progress','Compare like-for-like attempts and surface one next behavior per gap.'],
     ],
-    related:['Try the leadership scenario','/experiences/underperforming-star/'],
+    related:['Try the leadership scenario','/solutions/leadership-development/'],
   },
   'product/ai-personal-assistant': {
     label: 'AI Personal Assistant',

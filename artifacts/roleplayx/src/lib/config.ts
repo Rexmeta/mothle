@@ -11,7 +11,7 @@ export function httpsUrl(input?: string) {
   }
 }
 
-export const appBase = httpsUrl(clientEnv('ROLEPLAYX_APP_URL'));
+export const appBase = httpsUrl(clientEnv('ROLEPLAYX_APP_URL') || 'https://augur.kr');
 export const siteUrl = (httpsUrl(clientEnv('SITE_URL')) || new URL('https://roleplayx.ai')).origin;
 export const indexing = clientEnv('SITE_INDEXABLE') === '1';
 

@@ -18,7 +18,7 @@ function navigationLabels() {
     platform:t('platform'), solutions:t('solutions'), experiences:t('experiences'),
     resources:t('resources'), company:t('company'),
   });
-  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:appLink(clientEnv('ROLEPLAYX_LOGIN_PATH'))}};
+  return {t, groups, comingSoon:t('comingSoon'), account:{label:t('login'),href:appLink(clientEnv('ROLEPLAYX_LOGIN_PATH')||'/auth')}};
 }
 
 export function Header() {

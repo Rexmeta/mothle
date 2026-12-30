@@ -1,3 +1,5 @@
+import {Practice,Landing,Library,Related,Method,Feature,hasFeature} from '@/components/practice';
+import {scenarios} from '@/lib/practice-map';
 import {SolutionStory} from '@/components/solution-story';
 import {FieldSection} from '@/components/field-section';
 import {Finder} from '@/components/field-tools';
@@ -93,6 +95,10 @@ export default function ContentPage({parts}:{parts:string[]}) {
     }
   },[route?.title,route?.copy]);
   if(!route)return <PageHero title="Page not found" copy="The page you requested could not be found."/>;
+  if(hasFeature(route.key))return <Feature key={route.key} lang={"en"} route={route.key}/>;
+ const scenario=scenarios('en').find(s=>s.route===route.key);
+  if(scenario&&!route.experience?.published)return <Practice key={route.key} s={scenario} lang="en"/>;
+  if(route.key==='solutions'||route.key==='experiences')return <><Visit kind="landing_visit" subject={route.key}/><Library key={route.key} route={route.key} lang="en"/>{route.key==='experiences'&&catalog.some(e=>e.published)&&<div className="wrap"><Catalog items={catalog.filter(e=>e.published)}/></div>}<Method lang="en"/></>;
   if(route.experience) return <ExperiencePage item={route.experience}/>;
   const {key,title,copy,detail}=route;
   if(key==='experiences/build')return <><Visit kind="landing_visit" subject="build"/><PageHero title={title} copy={copy}/><FieldSection route={key}/></>;
@@ -100,18 +106,18 @@ export default function ContentPage({parts}:{parts:string[]}) {
     const published=catalog.filter(item=>item.published);
     const items=published.length?published:exampleExperiences;
     const initial=categories[parts[1]]||'All';
-    return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label="EXPERIENCES"/><section className="section"><div className="wrap">{!published.length&&<p className="availability">The published catalog is currently unavailable. Browse these illustrative scenarios to explore what workplace practice can cover.</p>}<Catalog items={items} initial={initial}/></div></section><FieldSection route={key}/><FinalCTA/></>;
+    return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label="EXPERIENCES"/><section className="section"><div className="wrap">{!published.length&&<p className="availability">These short examples let you compare replies before a full AI session.</p>}<Catalog key={key} items={items} initial={initial}/></div></section><FieldSection route={key}/><FinalCTA/></>;
   }
 
   const brief = cases.find(item=>item.route===key);
-  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><SolutionStory route={key}/><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row">{brief&&<a className="button button-ink" href="#exercise">{brief.locales.en[0]}</a>}<TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p>{detail.slug==='learning-analytics'?<Link href="/resources/reports/" className="text-link">Inspect the sample report</Link>:<a href="#exercise" className="text-link">Open the exercise</a>}</div>}</div></section><FieldSection route={key}/><FinalCTA/></>;
+  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><div className="wrap"><Related route={key} lang="en"/></div><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row">{brief&&<a className="button button-ink" href="#exercise">{brief.locales.en[0]}</a>}<TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p>{detail.slug==='learning-analytics'?<Link href="/resources/reports/" className="text-link">Inspect the sample report</Link>:<a href="#exercise" className="text-link">Open the exercise</a>}</div>}</div></section><FieldSection route={key}/><FinalCTA/></>;
   
   const preview = previewEntries.find(([path])=>path===key)?.[1];
   const editorialPage = editorialEntries.find(([path])=>path===key)?.[1];
   if(preview || editorialPage) return <>
     <Visit kind="landing_visit" subject={key.replaceAll('/','-')}/>
     <PageHero title={title} copy={copy} label={(preview?.label ?? editorialPage?.label)?.toUpperCase()}/>
-    <SolutionStory route={key}/>
+    <div className="wrap"><Related route={key} lang="en"/></div>
     <section className="section"><div className="wrap">{preview?<PreviewContent route={key}/>:<EditorialContent route={key}/>}</div></section>
     <FieldSection route={key}/><FinalCTA/>
   </>;
@@ -133,5 +139,5 @@ export default function ContentPage({parts}:{parts:string[]}) {
   if(key==='trust-security') body=<><Trust/><article className="reading trust-details"><h2><ShieldCheck size={25}/> Marketing site data handling</h2><p>Inquiry submissions, when enabled, contain the contact details, organization, team size, request type, message, and campaign fields supplied with the form. These details support follow-up on your request.</p><p>Marketing visit and attribution events, when enabled, use event names and campaign fields. The website keeps campaign attribution in session storage for the browsing session. Roleplay conversations, audio, and individual assessment data are outside the marketing analytics payload.</p><h2>Simulation and pilot data</h2><p>Confirm the applicable data processing terms, retention policy, subprocessors, and deletion procedures with the RoleplayX team before a pilot.</p><TrackedLink href="/contact/?interest=contact" eventId="security-inquiry" variant="ink">Request security information</TrackedLink></article></>;
   if(key==='solutions') body=<SolutionCards/>;
   if(key==='product') body=<><div className="solution-grid">{product.map(item=><Link className="solution-card" key={item.slug} href={'/product/'+item.slug+'/'}><h3>{item.title}</h3><p>{item.copy}</p><span className="text-link">Explore product</span></Link>)}</div><PreviewIndex/></>;
-  return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy}/><SolutionStory route={key}/><section className="section"><div className="wrap">{body}</div></section><FieldSection route={key}/>{key!=='contact'&&<FinalCTA/>}</>;
+  return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy}/><div className="wrap"><Related route={key} lang="en"/></div><section className="section"><div className="wrap">{body}</div></section><FieldSection route={key}/>{key!=='contact'&&<FinalCTA/>}</>;
 }

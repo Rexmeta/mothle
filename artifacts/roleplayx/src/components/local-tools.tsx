@@ -1,3 +1,4 @@
+import {scenarios} from '@/lib/practice-map';
 'use client';
 import cases from '@/messages/cases.json';
 import {useEffect,useState} from 'react';
@@ -30,7 +31,8 @@ export function Sheet({lang,row,build,contact=false}:{lang:Lang,row:string[],bui
  useEffect(()=>{
   if(!contact)return;
   const entry=cases.find(e=>e.key===new URLSearchParams(location.search).get('case'));
-  if(entry)set([...entry.locales[lang]]);
+  const sample=scenarios(lang).find(s=>s.sample&&s.key===new URLSearchParams(location.search).get('scenario'));
+  if(entry)set([...entry.locales[lang]]);else if(sample)set([sample.title,sample.situation,sample.goal]);
  },[contact,lang])
  const labels=t('상황,상대와 제약,실습 목표,관찰 행동,재시도|情境,对方与限制,练习目标,观察行为,再次尝试|場面,相手と制約,演習目標,観察行動,再挑戦').split(',');
  return <div className="rx-sheet"><div><span className="eyebrow">{t('편집용 양식|可编辑表单|編集用シート')}</span><h2>{title}</h2><p>{desc}</p><p>{t('수정 내용은 전송되지 않습니다. 페이지를 떠나기 전에 저장하세요.|修改不会上传。离开前请下载。|変更は送信されません。移動前に保存してください。')}</p>

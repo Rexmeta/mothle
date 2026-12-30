@@ -58,7 +58,7 @@ export const editorial = {
       {heading:'The design',text:'Invite 24 agents. Use one baseline and one comparable follow-up scenario with consistent rubric anchors. A reviewer independently scores a subset and investigates large disagreements.'},
       {heading:'The decision',text:'Use completion, matched participation, and evidence quality to decide whether the next cohort is justified. A score change alone does not establish a training effect.'},
     ],
-    related:[['Try the escalation scenario','/experiences/furious-customer/'],['See the evaluation method','/resources/reports/']],
+    related:[['Try the escalation scenario','/solutions/contact-centers/'],['See the evaluation method','/resources/reports/']],
     download:['Download the pilot case template','/downloads/roleplayx-case-template.md'],
   },
   'resources/webinars': {
