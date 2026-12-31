@@ -37,7 +37,7 @@
         [
           "Participation",
           "Separate reach from practice quality",
-          "Check participation by scenario before discussing scores. Decide who needs another invitation and who needs coaching.",
+          "Check completed sessions, recent and average scores, and the date of last practice. Decide who needs another invitation and who needs coaching.",
           "A missing attempt calls for an access check. A vague follow-up calls for rehearsal."
         ],
         [
@@ -100,7 +100,7 @@
     "intro": "Follow a missed deadline from the first draft to a second coaching conversation. Select a role to see its decisions.",
     "roles": ["Content designer", "Program manager", "System admin"],
     "example": "Illustrative workshop",
-    "note": "A suggested review process. Confirm dashboard access and reporting for your deployment during a demo.",
+    "note": "Workshop example. Available reports depend on your role and category access.",
     "setup": "Availability depends on configuration. Test your LMS with a sample account before rollout.",
     "pilot": "Change one condition for the second round",
     "first": "Opening line",
@@ -162,7 +162,7 @@
         [
           "참여 확인",
           "참여 여부에 따라 지원을 달리합니다",
-          "점수를 논의하기 전에 시나리오별 참여 현황부터 확인합니다. 재안내 대상과 코칭 대상을 나눕니다.",
+          "참석자별 완료 세션 수, 최근 점수와 평균 점수, 마지막 훈련일을 확인해 실습을 다시 안내할 사람과 코칭할 사람을 구분합니다.",
           "시도 기록이 없으면 접속 경로를 확인하고, 약속이 모호하면 후속 조치 문장을 연습합니다."
         ],
         [
@@ -225,7 +225,7 @@
     "intro": "마감을 두 번 놓친 팀원과의 면담을 예로 들어 보세요. 역할을 선택하면 실습 설계부터 두 번째 코칭까지 누가 무엇을 결정하는지 볼 수 있습니다.",
     "roles": ["콘텐츠 설계자", "교육 운영자", "시스템 관리자"],
     "example": "가상 워크숍 예시",
-    "note": "교육 운영 예시입니다. 도입 전 데모에서 대시보드 접근 권한과 보고 범위를 확인하세요.",
+    "note": "워크숍 예시입니다. 역할과 카테고리 권한에 따라 조회 가능한 보고서가 달라집니다.",
     "setup": "설정에 따라 이용 범위가 달라집니다. 확대 전 테스트 계정으로 사내 LMS 연동을 확인하세요.",
     "pilot": "두 번째 실습에서는 조건 하나만 바꿔 보세요",
     "first": "첫 대사",
@@ -287,7 +287,7 @@
         [
           "参与",
           "区分触达与练习质量",
-          "先核对各情境的参与情况，再讨论评分，确定谁需要提醒或辅导。",
+          "查看每位学员的完成次数、最近得分、平均分和最后训练日期，区分需要提醒和需要辅导的学员。",
           "没有记录先查入口，承诺含糊就重练跟进措辞。"
         ],
         [
@@ -350,7 +350,7 @@
     "intro": "以员工两次错过截止日期为例。选择角色，查看从设计到第二次辅导的具体决策。",
     "roles": ["内容设计师", "培训运营人员", "系统管理员"],
     "example": "工作坊示例",
-    "note": "以下为运营建议。请在演示中确认看板权限和报告范围。",
+    "note": "工作坊示例。可查看的报告取决于角色和分类权限。",
     "setup": "可用功能取决于配置。推广前请使用测试账号验证 LMS 对接。",
     "pilot": "第二轮只改变一个条件",
     "first": "开场白",
@@ -412,7 +412,7 @@
         [
           "参加",
           "参加状況に応じて支援を変える",
-          "点数の前にシナリオ別の参加状況を確認し、再案内と指導の対象を分けます。",
+          "参加者別の完了回数、直近と平均の得点、最終練習日を確認し、再案内と指導の対象を分けます。",
           "未実施ならアクセスを確認し、約束が曖昧なら言い方を練習します。"
         ],
         [
@@ -475,7 +475,7 @@
     "intro": "締切に二度遅れたメンバーとの面談を例に、設計から2回目の指導まで、担当ごとの判断を追います。",
     "roles": ["教材設計者", "研修運営者", "システム管理者"],
     "example": "研修の例",
-    "note": "運営の一例です。デモでダッシュボードの権限とレポート範囲をご確認ください。",
+    "note": "研修の例です。閲覧できるレポートは役割とカテゴリー権限によって異なります。",
     "setup": "利用範囲は設定によって異なります。展開前にテスト用アカウントでLMS連携を確認してください。",
     "pilot": "2回目は条件を一つだけ変えます",
     "first": "最初の一言",

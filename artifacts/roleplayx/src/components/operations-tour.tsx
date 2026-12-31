@@ -1,3 +1,4 @@
+import { TeamReview } from "./front";
 import { useState } from "react";
 import { BookOpen, Users, Settings2, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/locales";
@@ -44,6 +45,9 @@ export function OperationsTour({
   const [, headline, description, sample] = d.steps[role][step];
   return (
     <>
+      {route === "product/learning-analytics" && (
+        <TeamReview lang={lang} detail />
+      )}
       {scenario && key && (
         <section className="wrap op-round">
           <div>
