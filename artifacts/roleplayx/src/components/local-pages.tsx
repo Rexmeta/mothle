@@ -1,6 +1,7 @@
+import {Front} from './front';
 import {CaseLab,NextStep} from '@/components/case-lab';
 import {SolutionStory} from './solution-story';
-import {AudioLines,Play,ClipboardCheck} from 'lucide-react';
+import {Play} from 'lucide-react';
 import {useEffect} from 'react';
 import {Logo} from './brand';
 import {SiteNavigation,NavEntry} from './site-navigation';
@@ -41,7 +42,7 @@ export function Local({lang,path=[]}:{lang:Lang;path?:string[]}){
  const price=<><div className="price-grid">{plans.map((p,i)=><article className={'price-card '+(i===1?'price-featured':'')} key={p.id}><h3>{p.name}</h3><h2>{'$'+p.price.toLocaleString('en-US')}</h2><p>{d.pricing[i+2]}</p><a className="button button-ink" href={base+'contact/?interest=pilot&plan='+p.id}>{d.contact[0]}</a></article>)}</div><p className="local-note">{d.pricing[1]}</p></>;
  const visit=<Visit kind="landing_visit" subject={lang+'-'+(key||'home').replaceAll('/','-')}/>;
  const final=<section className="section ink-section"><div className="wrap"><h2>{title.join(' ')}</h2>{actions}</div></section>;
- if(!key)return <>{visit}<section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="hero-kicker"><AudioLines size={16}/>{row[0]}</div><h1>{title[0]}<br/>{title[1]}<br/><span>{title[2]}</span></h1><p>{row[1]}</p>{actions}<a className="lab-jump" href="#practice-lab">{t("로그인 없이 답변 써보기|免登录试写回答|ログインせずに回答を試す")} ↓</a></div><div className="hero-demo"><Scene hero lang={lang} row={d['experiences/underperforming-star']} photo="/portraits/maya.jpg"/><div className="hero-feedback"><span className="feature-icon"><ClipboardCheck size={21}/></span><div><strong>{d['product/behavioral-assessment'][0]}</strong><span>{t('다음 행동을 정하세요|确定下一步行动|次の行動を決める')}</span></div></div></div></div></section>
+ if(!key)return <>{visit}<Front lang={lang}/>
  <CaseLab lang={lang}/>
  {section(d.experiences[0],<><LibraryGrid lang={lang} items={[cards[1],cards[0],cards[3]]} featured/><div className="local-links">{['experiences','experiences/build'].map(k=><a key={k} href={base+k+'/'} className="button button-ink">{d[k][0]}</a>)}</div></>)}
  {section(d.product[0],grid(prod.slice(0,6)),true)}{section(d.solutions[0],grid(sol.slice(0,6)))}
