@@ -12,6 +12,9 @@ export function httpsUrl(input?: string) {
 }
 
 export const appBase = httpsUrl(clientEnv('ROLEPLAYX_APP_URL'));
+// The general entry can open the public sign-in screen. Specific scenarios
+// still require a configured service and an approved catalog entry.
+export const serviceEntry = appBase?.origin ?? 'https://augur.kr/';
 export const siteUrl = (httpsUrl(clientEnv('SITE_URL')) || new URL('https://roleplayx.ai')).origin;
 export const indexing = clientEnv('SITE_INDEXABLE') === '1';
 

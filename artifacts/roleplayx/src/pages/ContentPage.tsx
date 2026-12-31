@@ -1,3 +1,4 @@
+import {CaseLab,NextStep} from '@/components/case-lab';
 import {SolutionStory} from '@/components/solution-story';
 import {FieldSection} from '@/components/field-section';
 import {Finder} from '@/components/field-tools';
@@ -43,7 +44,7 @@ const categories:Record<string,string> = {leadership:'Leadership',sales:'Sales',
 const eligiblePlans=plans.map(plan=>plan.id);
 function resolveRoute(parts:string[], catalog: Experience[]) {
   const key=parts.join('/');
-  const detail = parts.length===2 ? ({product,solutions} as const)[parts[0] as 'product'|'solutions']?.find(item=>item.slug===parts[1]):undefined;
+  const detail = parts.length===2 && ['product','solutions'].includes(parts[0]) ? ({product,solutions} as const)[parts[0] as 'product'|'solutions']?.find(item=>item.slug===parts[1]):undefined;
   if (Object.hasOwn(pageMeta,key)) return {key,title:pageMeta[key][0],copy:pageMeta[key][1]};
   if (detail) return {key,title:detail.heading,copy:detail.copy,detail};
   if (parts[0]!=='experiences'||parts.length!==2) return;
@@ -79,6 +80,8 @@ function ExperiencePage({item}:{item:Experience}) {
     </div></section>
     {!item.published&&item.slug==='underperforming-star'&&<section className="section tinted"><div className="wrap narrow"><SectionHeading title="Preview the conversation" description="Choose a response and see example feedback."/><Conversation compact/></div></section>}
     {!item.published&&<FieldSection route={'experiences/'+item.slug}/>}
+    {!item.published&&<CaseLab route={'experiences/'+item.slug}/>}
+    <NextStep route={'experiences/'+item.slug}/>
     <FinalCTA/>
   </>;
 }
@@ -94,15 +97,15 @@ export default function ContentPage({parts}:{parts:string[]}) {
   if(!route)return <PageHero title="Page not found" copy="The page you requested could not be found."/>;
   if(route.experience) return <ExperiencePage item={route.experience}/>;
   const {key,title,copy,detail}=route;
-  if(key==='experiences/build')return <><Visit kind="landing_visit" subject="build"/><PageHero title={title} copy={copy}/><FieldSection route={key}/></>;
+  if(key==='experiences/build')return <><Visit kind="landing_visit" subject="build"/><PageHero title={title} copy={copy}/><CaseLab key={key} route={key}/><FieldSection route={key}/><NextStep route={key}/></>;
   if (parts[0]==='experiences') {
     const published=catalog.filter(item=>item.published);
     const items=published.length?published:exampleExperiences;
     const initial=categories[parts[1]]||'All';
-    return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label="EXPERIENCES"/><section className="section"><div className="wrap">{!published.length&&<p className="availability">The published catalog is currently unavailable. Browse these illustrative scenarios to explore what workplace practice can cover.</p>}<Catalog items={items} initial={initial}/></div></section><FieldSection route={key}/><FinalCTA/></>;
+    return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label="EXPERIENCES"/><section className="section"><div className="wrap">{!published.length&&<p className="availability">The published catalog is currently unavailable. Browse these illustrative scenarios to explore what workplace practice can cover.</p>}<Catalog key={key} items={items} initial={initial}/></div></section><CaseLab key={key} route={key}/><FieldSection route={key}/><NextStep route={key}/><FinalCTA/></>;
   }
 
-  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><SolutionStory route={key}/><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row"><TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p><Link href={detail.slug==='learning-analytics'?'/resources/reports/':'#exercise'} className="text-link">{detail.slug==='learning-analytics'?'Inspect the sample report':'Open the exercise'}</Link></div>}</div></section><FieldSection route={key}/><FinalCTA/></>;
+  if(detail) return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy} label={detail.title.toUpperCase()}/><SolutionStory route={key}/><section className="section"><div className="wrap detail-grid"><div className="detail-copy"><h2>{parts[0]==='product'?'How it works':'What your team can practice'}</h2><ul className="feature-list">{detail.steps.map(step=><li key={step}><Check size={18}/>{step}</li>)}</ul><div className="cta-row"><TrackedLink href="/experiences/" eventId="solution-roleplay">Explore scenarios</TrackedLink><TrackedLink href="/contact/" eventId="solution-demo" variant="ink">Book a Demo</TrackedLink></div></div>{detail.slug==='ai-roleplay'?<Conversation compact/>:detail.slug==='behavioral-assessment'?<Assessment/>:<div className="callout"><h3>{detail.slug==='learning-analytics'?'Follow the numbers':'Compare the next two replies'}</h3><p>{detail.slug==='learning-analytics'?'Trace an illustrative cohort from invitations through completion and paired scores.':'Use the scripted exercise below to see how different responses change the conversation. Take the facilitator notes into your next team meeting.'}</p> {detail.slug==='learning-analytics'?<Link href="/resources/reports/" className="text-link">Inspect the sample report</Link>:<a href="#exercise" className="text-link">Open the exercise</a>}</div>}</div></section><CaseLab key={key} route={key}/><FieldSection route={key}/><NextStep route={key}/><FinalCTA/></>;
   
   const preview = previewEntries.find(([path])=>path===key)?.[1];
   const editorialPage = editorialEntries.find(([path])=>path===key)?.[1];
@@ -111,7 +114,7 @@ export default function ContentPage({parts}:{parts:string[]}) {
     <PageHero title={title} copy={copy} label={(preview?.label ?? editorialPage?.label)?.toUpperCase()}/>
     <SolutionStory route={key}/>
     <section className="section"><div className="wrap">{preview?<PreviewContent route={key}/>:<EditorialContent route={key}/>}</div></section>
-    <FieldSection route={key}/><FinalCTA/>
+    <CaseLab key={key} route={key}/><FieldSection route={key}/><NextStep route={key}/><FinalCTA/>
   </>;
 
   const marketPage = marketPageEntries.find(([route])=>route===key)?.[1];
@@ -131,5 +134,5 @@ export default function ContentPage({parts}:{parts:string[]}) {
   if(key==='trust-security') body=<><Trust/><article className="reading trust-details"><h2><ShieldCheck size={25}/> Marketing site data handling</h2><p>Inquiry submissions, when enabled, contain the contact details, organization, team size, request type, message, and campaign fields supplied with the form. These details support follow-up on your request.</p><p>Marketing visit and attribution events, when enabled, use event names and campaign fields. The website keeps campaign attribution in session storage for the browsing session. Roleplay conversations, audio, and individual assessment data are outside the marketing analytics payload.</p><h2>Simulation and pilot data</h2><p>Confirm the applicable data processing terms, retention policy, subprocessors, and deletion procedures with the RoleplayX team before a pilot.</p><TrackedLink href="/contact/?interest=contact" eventId="security-inquiry" variant="ink">Request security information</TrackedLink></article></>;
   if(key==='solutions') body=<SolutionCards/>;
   if(key==='product') body=<><div className="solution-grid">{product.map(item=><Link className="solution-card" key={item.slug} href={'/product/'+item.slug+'/'}><h3>{item.title}</h3><p>{item.copy}</p><span className="text-link">Explore product</span></Link>)}</div><PreviewIndex/></>;
-  return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy}/><SolutionStory route={key}/><section className="section"><div className="wrap">{body}</div></section><FieldSection route={key}/>{key!=='contact'&&<FinalCTA/>}</>;
+  return <><Visit kind="landing_visit" subject={key.replaceAll('/','-')}/><PageHero title={title} copy={copy}/><SolutionStory route={key}/><section className="section"><div className="wrap">{body}</div></section><CaseLab key={key} route={key}/><FieldSection route={key}/><NextStep route={key}/>{key!=='contact'&&<FinalCTA/>}</>;
 }

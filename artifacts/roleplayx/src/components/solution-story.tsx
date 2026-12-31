@@ -18,7 +18,8 @@ export function SolutionStory({route,lang='en'}:{route:string;lang?:Locale}) {
     </nav>
     {topics.map(([title,detail],i)=><section key={i} id={caseKey+'-'+i}>
       <header><span>0{i+1} / {lang==='en'?detail:title}</span><h2>{lang==='en'?title:detail}</h2></header>
-      {i===0?<div className={styles.challenge}><h3>{entry.locales[lang][0]}</h3><p>{problem}</p></div>:i===1?<ol><li>{practice}</li><li>{repeat}</li></ol>:
+      {i===0?<div className={styles.challenge}><h3>{entry.locales[lang][0]}</h3><p>{problem}</p>
+        <a className="text-link" href="#practice-lab">{{en:'Try the next objection',ko:'추가 반론에 답해 보기',zh:'尝试回应新的异议',ja:'次の反論に答える'}[lang]} ↓</a></div>:i===1?<ol><li>{practice}</li><li>{repeat}</li></ol>:
         <figure data-nosnippet="">
           <figcaption>{notice}</figcaption>
           <h3>{metric}</h3>

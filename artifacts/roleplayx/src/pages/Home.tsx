@@ -1,3 +1,4 @@
+import {CaseLab,NextStep} from '@/components/case-lab';
 import {Link} from 'wouter';
 import {AudioLines,BookOpen,Check,ClipboardCheck,Headphones,Play,ShieldCheck,Target,UsersRound} from 'lucide-react';
 import messages from '@/messages/en.json';
@@ -25,6 +26,7 @@ export default function Home() {
           <h1>{t('line1')}<br/>{t('line2')}<br/><span>{t('line3')}</span></h1>
           <p>{t('description')}</p>
           <div className="cta-row"><TrackedLink href={appLink(clientEnv('ROLEPLAYX_GENERAL_TRY_PATH'))||'/experiences/'} eventId="hero-roleplay"><Play size={17} fill="currentColor"/>Try a Roleplay</TrackedLink><TrackedLink href="/contact/" eventId="hero-demo" variant="outline">Book a Demo</TrackedLink></div>
+          <a className="lab-jump" href="#practice-lab">Write a reply without signing in ↓</a>
           <div className="hero-proof"><span><Check size={16}/> Realistic scenarios</span><span><Check size={16}/> Behavior-based feedback</span></div>
         </div>
         <div className="hero-demo">
@@ -34,6 +36,7 @@ export default function Home() {
       </div>
     </section>
     <div className="audience-strip"><div className="wrap audience-inner"><span>BUILT FOR TEAMS IN</span><Link href="/solutions/leadership-development/"><UsersRound size={19}/>Leadership</Link><Link href="/solutions/sales-enablement/"><Target size={19}/>Sales</Link><Link href="/solutions/customer-service/"><Headphones size={19}/>Customer Service</Link><Link href="/solutions/talent-development/"><BookOpen size={19}/>Learning & Development</Link></div></div>
+    <CaseLab/>
     <section className="section"><div className="wrap">
       <div className="heading-row"><SectionHeading label="PRACTICE SCENARIOS" title="Step into the conversation." description="Rehearse real workplace situations, from difficult feedback to your next sales call."/><TrackedLink href="/experiences/" eventId="browse-scenarios" variant="ink">Browse all scenarios</TrackedLink></div>
       <div className="card-grid">{featured.map(item=><ExperienceCard item={item} key={item.slug}/>)}</div>
@@ -61,6 +64,7 @@ export default function Home() {
     <section className="section tinted" id="trust"><div className="wrap"><div className="heading-row"><SectionHeading label="TRUST & SECURITY" title="Plan a pilot around your data requirements."/><TrackedLink href="/trust-security/" eventId="trust" variant="ink"><ShieldCheck size={17}/>Review data handling</TrackedLink></div><Trust/></div></section>
     <section className="section" id="pricing"><div className="wrap"><SectionHeading label="PILOT PRICING" title="Start with the scope your team needs." description="Choose a starting point and discuss the right scenarios and success criteria for your organization."/><Pricing/></div></section>
     <section className="section tinted"><div className="wrap faq-layout"><SectionHeading label="FAQ" title="Questions about running a pilot?"/><div className="faq-list">{faqs.map(([question,answer])=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+    <NextStep/>
     <FinalCTA/>
   </>;
 }

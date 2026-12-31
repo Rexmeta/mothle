@@ -10,6 +10,10 @@ import {applyMetadata} from '@/lib/seo';
 function RoutedApp() {
   const [location] = useLocation();
   const path = location.replace(/\/+$/, '') || '/';
+  // A footer link should open the next story at its beginning.
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo({top:0,behavior:'instant'});
+  }, [path]);
   const localized = path.match(/^\/(ja|ko|zh)(?:\/(.*))?$/);
 
   useEffect(() => {
