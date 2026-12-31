@@ -1,3 +1,4 @@
+import { OperationsTour } from "./operations-tour";
 import decisions from "@/messages/decisions.json";
 import { useState } from "react";
 import {
@@ -385,52 +386,51 @@ export function NextStep({ route = "", lang = "en" }: Context) {
     .filter(([path]) => path !== route)
     .slice(0, 3);
   return (
-    <section className="wrap lab-next">
-      <h2>
-        {t(
-          "Take this into your team meeting",
-          "팀 회의에서 바로 활용하세요|在团队会议中使用|チームの打ち合わせで活用",
-        )}
-      </h2>
-      <div>
-        {rows.map(([path, name, copy]) => (
-          <a
-            key={path}
-            href={
-              base +
-              "/" +
-              path +
-              "/" +
-              (path === "contact" && own
-                ? "?interest=custom&case=" + own.key
-                : "")
-            }
-          >
-            <b>
-              {name}
-              <ArrowRight size={18} />
-            </b>
-            <span>{copy}</span>
-          </a>
-        ))}
-      </div>
-      <p>
-        {t(
-          "Want to practice with AI? Available scenarios depend on your account and language.",
-          "AI와 연습하려면 실습 사이트를 열어 주세요. 계정과 언어에 따라 이용 가능한 시나리오가 다릅니다.|想和 AI 练习？可用场景取决于账号和语言。|AIと練習する場合、利用できるシナリオはアカウントと言語によって異なります。",
-        )}{" "}
-        <a
-          className="text-link"
-          href={serviceEntry}
-          rel="noreferrer"
-        >
+    <>
+      <OperationsTour key={lang + route} lang={lang} route={route} />
+      <section className="wrap lab-next">
+        <h2>
           {t(
-            "Open RoleplayX",
-            "RoleplayX 실습 사이트 열기|打开 RoleplayX|RoleplayXを開く",
+            "Take this into your team meeting",
+            "팀 회의에서 바로 활용하세요|在团队会议中使用|チームの打ち合わせで活用",
+          )}
+        </h2>
+        <div>
+          {rows.map(([path, name, copy]) => (
+            <a
+              key={path}
+              href={
+                base +
+                "/" +
+                path +
+                "/" +
+                (path === "contact" && own
+                  ? "?interest=custom&case=" + own.key
+                  : "")
+              }
+            >
+              <b>
+                {name}
+                <ArrowRight size={18} />
+              </b>
+              <span>{copy}</span>
+            </a>
+          ))}
+        </div>
+        <p>
+          {t(
+            "Want to practice with AI? Available scenarios depend on your account and language.",
+            "AI와 연습하려면 실습 사이트를 열어 주세요. 계정과 언어에 따라 이용 가능한 시나리오가 다릅니다.|想和 AI 练习？可用场景取决于账号和语言。|AIと練習する場合、利用できるシナリオはアカウントと言語によって異なります。",
           )}{" "}
-          ↗
-        </a>
-      </p>
-    </section>
+          <a className="text-link" href={serviceEntry} rel="noreferrer">
+            {t(
+              "Open RoleplayX",
+              "RoleplayX 실습 사이트 열기|打开 RoleplayX|RoleplayXを開く",
+            )}{" "}
+            ↗
+          </a>
+        </p>
+      </section>
+    </>
   );
 }

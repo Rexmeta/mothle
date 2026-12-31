@@ -1,0 +1,502 @@
+{
+  "en": {
+    "steps": [
+      [
+        [
+          "Brief",
+          "Start with a decision",
+          "Draft a scenario directly, import one or use AI for a first pass. Specify what the manager knows and what only the employee knows.",
+          "The manager sees two delays. Only the employee knows the approval queue is blocked."
+        ],
+        [
+          "Persona",
+          "Test two ways of raising a concern",
+          "Use persona templates and Culture Map experiments to compare conversational styles. Check a mock variation before running a provider test.",
+          "Direct “Approval is stuck.” Indirect “Could we go over the approval steps together?”"
+        ],
+        [
+          "Difficulty",
+          "Adjust how much the other person volunteers",
+          "Use conversation difficulty settings to plan a progression. Keep the deadline fixed while making the obstacle harder to uncover.",
+          "Round one “I’m waiting for approval.” Round two “I thought I could handle it.”"
+        ],
+        [
+          "Rubric",
+          "Make a good follow-up observable",
+          "Start with a rubric template. Review translations and approval status before reusing the set across teams.",
+          "Give credit when the manager names the owner and a check-in time. “Let’s do better” leaves both open."
+        ]
+      ],
+      [
+        [
+          "Scope",
+          "Give each group a relevant version",
+          "Check the category, visibility and organization overrides with the designer before inviting a group.",
+          "Factory supervisors escalate to the shift lead. Office teams contact the project owner."
+        ],
+        [
+          "Participation",
+          "Separate reach from practice quality",
+          "Check participation by scenario before discussing scores. Decide who needs another invitation and who needs coaching.",
+          "A missing attempt calls for an access check. A vague follow-up calls for rehearsal."
+        ],
+        [
+          "Calibration",
+          "Find where reviewers disagree",
+          "Have two reviewers mark the same line independently. Resolve a disagreement by revising the criterion before the next cohort.",
+          "“I’ll check tomorrow” names an owner and a day. Does the rubric require a specific hour?"
+        ],
+        [
+          "Transfer",
+          "Check the behavior in a new setting",
+          "Review scenario trends, then change the obstacle. Ask the manager to capture a real follow-up at the next one-to-one.",
+          "The approver is now on leave. Who will request a substitute, and by when?"
+        ]
+      ],
+      [
+        [
+          "Access",
+          "Define the pilot boundary",
+          "Review the organization tree, languages and scenario scope for external agents. Check access with a pilot account before inviting more teams.",
+          "One department, one approved exercise. Check that the agent can only reach the selected scenario."
+        ],
+        [
+          "Voice",
+          "Make room for a pause",
+          "Choose models by function. Review silence and interruption settings, expression sync and avatar connectivity before voice practice.",
+          "Pause after “What happened?” Check whether the employee has time to respond and whether a clarification cuts in naturally."
+        ],
+        [
+          "Usage",
+          "See which activity drives cost",
+          "Compare requests, tokens and estimated cost by function, model and provider over 7, 30 or 90 days. Check retention settings separately.",
+          "Compare a week of scenario drafting with a week of practice. Reconcile estimates with provider invoices."
+        ],
+        [
+          "LMS",
+          "Test the handoff back to the course",
+          "Review LTI 1.3 and SCORM options with your LMS owner. For LTI, choose the starting scenario and pass threshold, then check the score and completion history.",
+          "Launch from a test course. Compare one attempt below the threshold and one above it with the LMS record."
+        ]
+      ]
+    ],
+    "variants": {
+      "insurance": "The contractor will release the slot in ten minutes. Can you guarantee payment?",
+      "technology": "Only one region passed testing. Can we still announce a global release?",
+      "telecommunications": "Cash works at one register. Which payments should we move first?",
+      "financial-services": "The waiver was promised by phone. There’s no email. What can you check today?",
+      "education": "My partner was absent for the final week. Which earlier behavior counts?",
+      "human-resources": "The project lead made the final call. How can I show my contribution?",
+      "contact-centers": "I have two minutes left and the next team is offline. Who will call me?",
+      "enterprise": "One region has no local reviewer. Can the other still start?",
+      "leadership-development": "The approver is away until Friday. What do you want me to do today?",
+      "sales-enablement": "Finance meets tomorrow and won’t take another call. What should I bring?",
+      "customer-service": "I won’t be near a phone this afternoon. How will I get an update?",
+      "talent-development": "We can observe only one meeting. Which behavior should we record?",
+      "employee-onboarding": "The backup approver is in training until noon. When should we flag the risk?",
+      "training-providers": "Both reviewers agree on the score but cite different lines. Which one counts?"
+    },
+    "title": "How teams run a role play",
+    "intro": "Follow a missed deadline from the first draft to a second coaching conversation. Select a role to see its decisions.",
+    "roles": ["Content designer", "Program manager", "System admin"],
+    "example": "Illustrative workshop",
+    "note": "A suggested review process. Confirm dashboard access and reporting for your deployment during a demo.",
+    "setup": "Availability depends on configuration. Test your LMS with a sample account before rollout.",
+    "pilot": "Change one condition for the second round",
+    "first": "Opening line",
+    "second": "New constraint",
+    "prompt": "Compare two responses",
+    "guide": "Which words changed when the constraint changed? Check both replies against the same goal, then try your own wording.",
+    "responses": {
+      "insurance": "I can’t promise payment. Can we ask for a hold while I check the disputed items and call back in ten minutes?",
+      "technology": "Let’s announce only the tested region. Can the release lead confirm the remaining checks by noon?",
+      "telecommunications": "Move cash orders first. Are cards down at both stores? I’ll update you at 12:25 even if repairs continue.",
+      "financial-services": "Do you remember the date of the call? I’ll check the notes today and refer the waiver decision to the review team.",
+      "education": "Let’s look at the draft you shared before the absence. How did you use your partner’s comments in the revision?",
+      "human-resources": "Which options did you propose, and what evidence from your analysis shaped the lead’s choice?",
+      "contact-centers": "I’ll pass on your troubleshooting notes and call you myself at nine tomorrow. Will that work?",
+      "enterprise": "Let’s pilot in the staffed region only. We’ll hold expansion until both reviewers agree on the same three replies.",
+      "leadership-development": "Can you identify a backup by noon? I’ll request delegation and we’ll check the revised schedule at three.",
+      "sales-enablement": "Is annual cost the deciding factor? I’ll send a comparison today. Could you email me the questions after tomorrow’s meeting?",
+      "customer-service": "I’m sorry we missed you. May I email you by two with the pickup options, even if delivery is still pending?",
+      "talent-development": "Record whether the owner and deadline were agreed aloud. One meeting gives us an observation, not a trend.",
+      "employee-onboarding": "I’ll alert the duty lead now and request another reviewer. We’ll hold publication until approval arrives.",
+      "training-providers": "Which line names both the owner and the time? Let’s use that rule independently on the next reply."
+    }
+  },
+  "ko": {
+    "steps": [
+      [
+        [
+          "상황 설계",
+          "팀장이 모르는 사실을 하나 남겨 두세요",
+          "직접 작성하거나 기존 시나리오를 가져오고, AI로 초안을 만들 수도 있습니다. 면담 전에 양쪽이 각각 아는 사실을 나눕니다.",
+          "팀장은 마감이 두 번 늦어진 사실만 압니다. 승인 대기가 원인이라는 사실은 팀원만 압니다."
+        ],
+        [
+          "페르소나",
+          "같은 불편을 두 가지 방식으로 표현합니다",
+          "페르소나 템플릿과 Culture Map 행동 실험으로 말하는 방식을 비교합니다. 모델을 호출하기 전에 모의 비교로 변형을 검토할 수 있습니다.",
+          "직접 표현 “승인이 멈췄습니다.” 간접 표현 “승인 절차를 같이 한번 봐 주시겠어요?”"
+        ],
+        [
+          "대화 난이도",
+          "상대가 먼저 알려주는 단서를 줄입니다",
+          "대화 난이도 설정을 활용해 연습 단계를 설계합니다. 마감일은 고정하고 질문을 해야 원인이 드러나도록 상황을 바꿉니다.",
+          "첫 연습 “승인을 기다리고 있어요.” 다음 연습 “혼자 해결할 수 있을 줄 알았어요.”"
+        ],
+        [
+          "평가기준",
+          "좋은 후속 조치를 문장으로 정의합니다",
+          "템플릿으로 평가기준 세트를 만들고 번역과 승인 상태를 확인한 뒤 여러 팀에서 활용합니다.",
+          "“앞으로 잘해 봅시다”에는 담당자와 시간이 없습니다. 두 가지가 모두 드러난 발언을 근거로 삼습니다."
+        ]
+      ],
+      [
+        [
+          "대상 설정",
+          "부서마다 다른 보고 경로를 반영합니다",
+          "교육 초대 전 설계자와 카테고리, 공개 범위, 조직별 시나리오 설정을 확인합니다.",
+          "생산 현장에서는 교대조장에게, 사무 조직에서는 프로젝트 책임자에게 상황을 공유합니다."
+        ],
+        [
+          "참여 확인",
+          "참여 여부에 따라 지원을 달리합니다",
+          "점수를 논의하기 전에 시나리오별 참여 현황부터 확인합니다. 재안내 대상과 코칭 대상을 나눕니다.",
+          "시도 기록이 없으면 접속 경로를 확인하고, 약속이 모호하면 후속 조치 문장을 연습합니다."
+        ],
+        [
+          "평가 조율",
+          "같은 답변에 점수가 갈리는 이유를 찾습니다",
+          "두 평가자가 같은 문장을 따로 읽고 근거를 표시합니다. 판단이 다르면 다음 기수 전에 기준을 구체화합니다.",
+          "“제가 내일 확인할게요.” 담당자와 날짜는 있습니다. 시각까지 약속해야 충족일까요?"
+        ],
+        [
+          "현업 전이",
+          "다른 상황에서도 같은 행동이 나오는지 확인합니다",
+          "시나리오별 추이를 검토한 뒤 장애물을 바꿔 봅니다. 다음 일대일 면담에서 실제로 합의한 행동을 기록하도록 요청합니다.",
+          "이번에는 승인자가 휴가 중입니다. 누가 언제까지 대결자를 요청할까요?"
+        ]
+      ],
+      [
+        [
+          "접근 범위",
+          "파일럿 범위를 먼저 정합니다",
+          "조직도와 언어를 확인하고 외부 에이전트의 시나리오 접근 범위를 정합니다. 참여 조직을 늘리기 전에 시험 계정으로 점검합니다.",
+          "한 부서에서 승인된 실습 하나로 시작합니다. 에이전트가 선택한 시나리오만 사용할 수 있는지 확인합니다."
+        ],
+        [
+          "음성 대화",
+          "생각할 시간을 남겨 둡니다",
+          "기능별 모델을 선택하고 침묵과 끼어들기 설정, 표정 동기화, 아바타 연결 상태를 실습 전에 점검합니다.",
+          "“어떤 일이 있었나요?” 다음에 잠시 멈춥니다. 답할 여유가 있는지, 중간에 자연스럽게 되물을 수 있는지 확인합니다."
+        ],
+        [
+          "사용량",
+          "어떤 활동에서 비용이 발생하는지 봅니다",
+          "7일·30일·90일 단위로 기능, 모델, 제공사별 요청 수와 토큰, 추정 비용을 비교합니다. 데이터 보관 기간도 별도로 확인합니다.",
+          "시나리오 제작 주간과 집중 실습 주간을 비교한 뒤 실제 청구서와 추정액을 대조합니다."
+        ],
+        [
+          "LMS 연동",
+          "사내 과정에 결과가 돌아오는지 확인합니다",
+          "LMS 담당자와 LTI 1.3 및 SCORM 옵션을 검토합니다. LTI에서는 시작 시나리오와 통과 기준을 정하고 점수와 완료 이력을 확인합니다.",
+          "시험 과정에서 실습을 시작해 기준 미달과 통과 사례를 각각 한 번씩 사내 LMS 기록과 대조합니다."
+        ]
+      ]
+    ],
+    "variants": {
+      "insurance": "시공사가 10분 뒤 예약을 취소한대요. 지급을 보장할 수 있나요?",
+      "technology": "한 지역만 테스트에 통과했어요. 그래도 전 세계 출시를 공지할까요?",
+      "telecommunications": "계산대 한 곳에서 현금 결제만 돼요. 무엇부터 옮기죠?",
+      "financial-services": "수수료 면제는 전화로 들었어요. 메일이 없는데 오늘 뭘 확인할 수 있죠?",
+      "education": "마지막 주엔 짝이 결석했어요. 그전에 한 행동 중 무엇을 보셨나요?",
+      "human-resources": "최종 결정은 프로젝트장이 내렸어요. 제 기여를 어떻게 보여 드릴까요?",
+      "contact-centers": "2분밖에 없고 담당 팀은 퇴근했다네요. 누가 전화 주실 건가요?",
+      "enterprise": "한 지역에는 현지 검토자가 없습니다. 다른 지역부터 시작할 수 있을까요?",
+      "leadership-development": "승인자가 금요일까지 자리를 비웁니다. 오늘 제가 무엇을 해야 할까요?",
+      "sales-enablement": "재무팀 회의가 내일인데 추가 통화는 어렵대요. 뭘 가져가면 될까요?",
+      "customer-service": "오후엔 전화를 못 받아요. 진행 상황을 어떻게 알려 주실 건가요?",
+      "talent-development": "회의를 한 번만 참관할 수 있어요. 어떤 행동을 기록할까요?",
+      "employee-onboarding": "대결자도 정오까지 교육 중이에요. 언제 위험을 알려야 할까요?",
+      "training-providers": "점수는 같지만 두 평가자가 고른 문장이 달라요. 어느 쪽을 근거로 삼죠?"
+    },
+    "title": "하나의 실습을 세 팀이 함께 운영하는 방법",
+    "intro": "마감을 두 번 놓친 팀원과의 면담을 예로 들어 보세요. 역할을 선택하면 실습 설계부터 두 번째 코칭까지 누가 무엇을 결정하는지 볼 수 있습니다.",
+    "roles": ["콘텐츠 설계자", "교육 운영자", "시스템 관리자"],
+    "example": "가상 워크숍 예시",
+    "note": "교육 운영 예시입니다. 도입 전 데모에서 대시보드 접근 권한과 보고 범위를 확인하세요.",
+    "setup": "설정에 따라 이용 범위가 달라집니다. 확대 전 테스트 계정으로 사내 LMS 연동을 확인하세요.",
+    "pilot": "두 번째 실습에서는 조건 하나만 바꿔 보세요",
+    "first": "첫 대사",
+    "second": "추가 조건",
+    "prompt": "두 답변 비교하기",
+    "guide": "조건이 바뀌자 어떤 표현이 달라졌나요? 같은 목표로 두 답변을 검토하고 자신의 말로 다시 연습해 보세요.",
+    "responses": {
+      "insurance": "지급 확답은 어렵습니다. 예약 보류를 요청해 주실 수 있을까요? 제가 차액 항목을 확인하고 10분 안에 연락드리겠습니다.",
+      "technology": "통과한 지역만 공지하죠. 출시 책임자가 정오까지 나머지 지역의 검증 항목을 확인해 줄 수 있나요?",
+      "telecommunications": "현금 주문부터 옮겨 주세요. 두 매장 모두 카드 결제가 안 되나요? 복구 중이라도 12시 25분에 알려 드리겠습니다.",
+      "financial-services": "통화 날짜가 기억나시나요? 오늘 상담 기록을 확인하고 면제 판단은 심사팀에 요청하겠습니다.",
+      "education": "결석 전에 공유한 초안을 보죠. 동료 의견을 수정본에 어떻게 반영했나요?",
+      "human-resources": "직접 제안한 대안은 무엇이었나요? 분석하신 자료 중 어떤 근거가 프로젝트장의 결정에 영향을 줬나요?",
+      "contact-centers": "조치 기록을 제가 전달하고 내일 아침 9시에 직접 전화드려도 될까요?",
+      "enterprise": "검토자가 있는 지역만 시험 운영하죠. 양쪽이 같은 답변 세 건을 검토해 판정이 일치할 때까지 확대는 보류하겠습니다.",
+      "leadership-development": "정오까지 대결 후보를 찾아 주시겠어요? 권한 위임은 제가 요청하고 3시에 수정 일정을 함께 보죠.",
+      "sales-enablement": "연간 비용이 결정 기준인가요? 오늘 비교표를 보낼 테니 내일 회의 뒤 질문을 메일로 주실 수 있나요?",
+      "customer-service": "연락이 늦어 죄송합니다. 배송이 미정이어도 두 시까지 수령 방법을 이메일로 안내드려도 될까요?",
+      "talent-development": "담당자와 기한을 말로 합의했는지 기록해 주세요. 한 번의 관찰로 변화 추세를 판단하기는 어렵습니다.",
+      "employee-onboarding": "지금 당직 리더에게 위험을 알리고 다른 검토자를 요청하겠습니다. 승인 전까지 공지는 보류하겠습니다.",
+      "training-providers": "어떤 문장에 담당자와 시간이 모두 있나요? 그 기준으로 다음 답변을 각자 평가해 보죠."
+    }
+  },
+  "zh": {
+    "steps": [
+      [
+        [
+          "情境",
+          "保留一条隐情",
+          "手写、导入或用 AI 起草情境，区分双方各自掌握的信息。",
+          "主管知道两次延期，只有员工知道审批卡住了。"
+        ],
+        [
+          "角色",
+          "同一顾虑，两种表达",
+          "用角色模板和 Culture Map 行为实验比较沟通风格。调用模型前先模拟对比。",
+          "直接说“审批停了”，或委婉地问“可以一起看一下审批流程吗？”"
+        ],
+        [
+          "难度",
+          "逐步减少主动提示",
+          "设置对话难度，保持截止日期不变，让学员通过追问找到障碍。",
+          "第一轮“我在等审批。”第二轮“我以为自己能解决。”"
+        ],
+        [
+          "评分标准",
+          "明确跟进动作",
+          "从模板创建评分标准集，跨团队使用前检查翻译和审批状态。",
+          "记录同时包含负责人和回访时间的发言。“下次加油”缺少两项信息。"
+        ]
+      ],
+      [
+        [
+          "范围",
+          "按部门匹配情境",
+          "邀请前与设计师核对分类、可见范围和组织专属设置。",
+          "车间向班长报告，办公室联系项目负责人。"
+        ],
+        [
+          "参与",
+          "区分触达与练习质量",
+          "先核对各情境的参与情况，再讨论评分，确定谁需要提醒或辅导。",
+          "没有记录先查入口，承诺含糊就重练跟进措辞。"
+        ],
+        [
+          "校准",
+          "找到评分分歧",
+          "两位评审独立标出同一句话的证据，下一期前修订有歧义的标准。",
+          "“我明天确认。”有负责人和日期，是否还要具体时间？"
+        ],
+        [
+          "迁移",
+          "换个情况再观察",
+          "查看情境趋势，再变更障碍。请主管在下次面谈中记录实际约定。",
+          "审批人休假了，谁在何时申请代理？"
+        ]
+      ],
+      [
+        [
+          "权限",
+          "划定试点范围",
+          "核对组织架构、语言及外部智能体可访问的情境，推广前用测试账号验证。",
+          "先选一个部门和一项已批准的练习，检查智能体是否只能访问该项。"
+        ],
+        [
+          "语音",
+          "给思考留出时间",
+          "按功能选择模型，检查静默、打断、表情同步和虚拟人连接。",
+          "问“发生了什么？”后稍停，确认对方有时间回答，也能自然插话。"
+        ],
+        [
+          "用量",
+          "定位成本来源",
+          "按功能、模型及供应商查看7、30或90天内的请求、令牌和预估费用。另行检查保留期限。",
+          "比较编写周和演练周，再与供应商账单核对。"
+        ],
+        [
+          "LMS 对接",
+          "核对课程回传结果",
+          "与 LMS 管理员检查 LTI 1.3 和 SCORM 选项。为 LTI 选择起始情境及合格线，核对成绩和完成记录。",
+          "从测试课程启动，分别核对未达标和达标记录。"
+        ]
+      ]
+    ],
+    "variants": {
+      "insurance": "施工方十分钟后会取消预约。能保证赔付吗？",
+      "technology": "只有一个地区通过测试，还要宣布全球上线吗？",
+      "telecommunications": "只有一台收银机能收现金。先分流哪些订单？",
+      "financial-services": "免手续费是电话里说的。没有邮件，今天能查什么？",
+      "education": "搭档最后一周缺席了。之前哪些行为算数？",
+      "human-resources": "最终由项目负责人拍板。我怎么说明自己的贡献？",
+      "contact-centers": "只剩两分钟，下一组已下班。谁会回电？",
+      "enterprise": "一个地区没有本地审核人，另一个能先启动吗？",
+      "leadership-development": "审批人周五才回来。我今天要做什么？",
+      "sales-enablement": "财务明天开会，没法再通话。我该带什么？",
+      "customer-service": "下午无法接电话。怎么通知我进度？",
+      "talent-development": "只能旁听一次会议，记录什么行为？",
+      "employee-onboarding": "代理审批人也要培训到中午。何时上报风险？",
+      "training-providers": "两位评审同分却引用不同原话。以哪句为准？"
+    },
+    "title": "三个团队如何协作开展演练",
+    "intro": "以员工两次错过截止日期为例。选择角色，查看从设计到第二次辅导的具体决策。",
+    "roles": ["内容设计师", "培训运营人员", "系统管理员"],
+    "example": "工作坊示例",
+    "note": "以下为运营建议。请在演示中确认看板权限和报告范围。",
+    "setup": "可用功能取决于配置。推广前请使用测试账号验证 LMS 对接。",
+    "pilot": "第二轮只改变一个条件",
+    "first": "开场白",
+    "second": "新增条件",
+    "prompt": "对比两次回答",
+    "guide": "条件变化后，哪些措辞变了？用同一个目标检查两次回答，再用自己的话练习。",
+    "responses": {
+      "insurance": "暂时无法保证赔付。能请施工方保留预约吗？我核对差额后十分钟内回复。",
+      "technology": "先公布通过的地区。发布负责人能在中午前确认其余检查项吗？",
+      "telecommunications": "先转现金订单。两家店都无法刷卡吗？即使还在维修，我也会在12点25分更新。",
+      "financial-services": "还记得通话日期吗？我今天核对记录，交由审核组决定能否减免。",
+      "education": "看看缺席前分享的草稿。你在修改时如何采用搭档的意见？",
+      "human-resources": "你提出了哪些方案？你的哪项分析影响了负责人的决定？",
+      "contact-centers": "我会转交处理记录，明早九点由我回电，可以吗？",
+      "enterprise": "先在有审核人的地区试点。两地对相同三份回答的判断一致后再推广。",
+      "leadership-development": "中午前能找到代理人选吗？我负责申请授权，三点一起核对新进度。",
+      "sales-enablement": "年费是决定因素吗？今天我发对比表，明天会后能把问题发邮件给我吗？",
+      "customer-service": "抱歉回复迟了。即使配送未定，我也会在两点前发邮件说明自取方式，可以吗？",
+      "talent-development": "记录是否口头确认了负责人和期限。一次观察还无法判断趋势。",
+      "employee-onboarding": "我现在向值班负责人说明风险并申请其他审核人。获批前暂停发布。",
+      "training-providers": "哪一句同时说明了负责人和时间？用这条标准各自评下一份回答吧。"
+    }
+  },
+  "ja": {
+    "steps": [
+      [
+        [
+          "場面",
+          "上司が知らない事情を一つ残す",
+          "直接作成、インポート、AIによる下書きから始め、双方が知っている事実を分けます。",
+          "上司が知るのは二度の遅延。承認待ちを知るのは本人だけです。"
+        ],
+        [
+          "ペルソナ",
+          "同じ懸念を二つの言い方で試す",
+          "テンプレートとCulture Mapの行動実験で話し方を比較。モデル実行前に模擬比較で確認します。",
+          "「承認が止まっています」と「承認手順を一緒に見ていただけますか」。"
+        ],
+        [
+          "難易度",
+          "相手が先に話す手掛かりを減らす",
+          "会話の難易度を設定し、締切は固定したまま質問で事情を引き出す練習へ進みます。",
+          "初回「承認待ちです」。次回「自分で解決できると思っていました」。"
+        ],
+        [
+          "評価基準",
+          "次の行動を発言で確かめる",
+          "テンプレートから評価基準を作り、翻訳と承認状態を確認して他チームで使います。",
+          "「次は頑張ろう」では担当と時刻が不明です。両方を含む発言を根拠にします。"
+        ]
+      ],
+      [
+        [
+          "対象",
+          "部門ごとの報告先を反映する",
+          "招待前に設計者とカテゴリー、公開範囲、組織別設定を確認します。",
+          "工場はシフト責任者、オフィスはプロジェクト責任者に報告します。"
+        ],
+        [
+          "参加",
+          "参加状況に応じて支援を変える",
+          "点数の前にシナリオ別の参加状況を確認し、再案内と指導の対象を分けます。",
+          "未実施ならアクセスを確認し、約束が曖昧なら言い方を練習します。"
+        ],
+        [
+          "評価調整",
+          "採点が分かれた理由を探る",
+          "二人が同じ発言を独立に評価し、判断が分かれた基準を次の研修前に見直します。",
+          "「明日、私が確認します」。担当と日付に加え、時刻も必要でしょうか。"
+        ],
+        [
+          "実務への応用",
+          "別の場面でも行動を確かめる",
+          "シナリオ別の推移を確認して障害を変え、次の面談で実際の合意を記録します。",
+          "承認者は休暇中。誰がいつまでに代理を依頼しますか。"
+        ]
+      ],
+      [
+        [
+          "アクセス",
+          "試行範囲を決める",
+          "組織図と言語を確認し、外部エージェントの対象シナリオを設定。拡大前に試験用アカウントで確認します。",
+          "一部門で承認済みの演習を一つ選び、対象外にアクセスできないことを確かめます。"
+        ],
+        [
+          "音声",
+          "考える間をつくる",
+          "機能別にモデルを選び、沈黙や割り込み、表情の同期、アバター接続を点検します。",
+          "「何がありましたか」と聞いて一呼吸置き、回答や聞き返しのタイミングを確かめます。"
+        ],
+        [
+          "利用量",
+          "費用の発生源を確認する",
+          "7日、30日、90日で機能、モデル、提供元別のリクエスト数、トークン、推定費用を比較。保存期間も確認します。",
+          "教材作成週と集中演習週を比べ、請求書と照合します。"
+        ],
+        [
+          "LMS連携",
+          "結果がコースに戻るか確認する",
+          "LTI 1.3とSCORMの選択肢を担当者と確認。LTIの開始シナリオと合格基準を決め、得点と完了履歴を確認します。",
+          "試験コースから開始し、基準未満と合格の記録をLMSと照合します。"
+        ]
+      ]
+    ],
+    "variants": {
+      "insurance": "業者が10分後に予約を取り消すそうです。支払いを保証できますか。",
+      "technology": "テストに通ったのは一地域だけです。全世界への公開を告知しますか。",
+      "telecommunications": "レジ一台で現金だけ使えます。どの会計から移しますか。",
+      "financial-services": "手数料免除は電話で聞きました。メールがなくても今日確認できますか。",
+      "education": "最後の週は相手が欠席しました。それ以前のどの行動が評価対象ですか。",
+      "human-resources": "決めたのは責任者です。私の貢献をどう示せばいいですか。",
+      "contact-centers": "あと2分で担当は退勤済みです。誰が折り返しますか。",
+      "enterprise": "一地域に現地の確認者がいません。もう一方から始められますか。",
+      "leadership-development": "承認者は金曜まで不在です。今日は何をすればいいですか。",
+      "sales-enablement": "財務会議は明日で追加の電話は無理です。何を持参しますか。",
+      "customer-service": "午後は電話に出られません。進捗はどう知らせてもらえますか。",
+      "talent-development": "会議を一度しか見られません。どの行動を記録しますか。",
+      "employee-onboarding": "代理の承認者も正午まで研修です。いつリスクを報告しますか。",
+      "training-providers": "点数は同じでも根拠の発言が違います。どちらを採用しますか。"
+    },
+    "title": "一つの演習を支える3つの役割",
+    "intro": "締切に二度遅れたメンバーとの面談を例に、設計から2回目の指導まで、担当ごとの判断を追います。",
+    "roles": ["教材設計者", "研修運営者", "システム管理者"],
+    "example": "研修の例",
+    "note": "運営の一例です。デモでダッシュボードの権限とレポート範囲をご確認ください。",
+    "setup": "利用範囲は設定によって異なります。展開前にテスト用アカウントでLMS連携を確認してください。",
+    "pilot": "2回目は条件を一つだけ変えます",
+    "first": "最初の一言",
+    "second": "追加条件",
+    "prompt": "二つの回答を比べる",
+    "guide": "条件が変わるとどの表現が変わりましたか。同じ目標で両方の回答を確認し、自分の言葉で練習しましょう。",
+    "responses": {
+      "insurance": "支払いは未確定です。予約の保留をお願いできますか。差額を調べて10分以内に連絡します。",
+      "technology": "合格した地域だけ告知しましょう。正午までに責任者が残りの確認項目を示せますか。",
+      "telecommunications": "現金の注文から移してください。両店でカードが使えませんか。復旧前でも12時25分に連絡します。",
+      "financial-services": "通話日は分かりますか。今日中に記録を確認し、免除の判断は審査担当に依頼します。",
+      "education": "欠席前に共有した原稿を見ましょう。相手の意見をどう反映しましたか。",
+      "human-resources": "ご自身が提案した選択肢と、責任者の判断に影響した分析結果を教えてください。",
+      "contact-centers": "対応記録を引き継ぎ、明朝9時に私からお電話してもよろしいですか。",
+      "enterprise": "確認者のいる地域だけで試行し、同じ三件の回答で両地域の判定が一致するまで拡大は保留しましょう。",
+      "leadership-development": "正午までに代理候補を探せますか。私が権限委譲を依頼し、3時に日程を見直しましょう。",
+      "sales-enablement": "年間費用が判断基準ですか。今日比較表を送るので、明日の会議後に質問をメールでいただけますか。",
+      "customer-service": "連絡が遅れ申し訳ありません。配送未定でも2時までに受取方法をメールでお伝えしてよろしいですか。",
+      "talent-development": "担当者と期限を口頭で合意したか記録しましょう。一度の観察では傾向までは分かりません。",
+      "employee-onboarding": "今すぐ当番責任者にリスクを伝え、別の確認者を依頼します。承認までは公開を保留します。",
+      "training-providers": "担当と時刻の両方があるのはどの発言ですか。その基準で次の回答を別々に採点しましょう。"
+    }
+  }
+}
